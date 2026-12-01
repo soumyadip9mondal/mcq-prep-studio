@@ -1932,6 +1932,414 @@ body[data-v="home"] .sticky-top > header {
   }
 }
 
+/* Cloud Computing Scoped: Wrong Counter, Modal, Retake Mode & Reset */
+.wrong-badge {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surf2);
+  border: 1px solid var(--line-strong);
+  color: var(--mut);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.wrong-badge:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.wrong-badge:focus-visible,
+.wrong-modal-close:focus-visible,
+.wrong-item:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.wrong-badge.has-wrong {
+  background: var(--badbg);
+  border-color: var(--bad-line);
+  color: var(--bad);
+}
+
+.wrong-badge.has-wrong:hover {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.wrong-badge-icon {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mobile-pills-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (min-width: 641px) {
+  .mobile-pills-group {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar-left .score-pill,
+  .topbar-left .wrong-badge {
+    display: none;
+  }
+  .mobile-pills-group {
+    margin-right: auto;
+  }
+  .mobile-score-slot {
+    margin-right: 0;
+  }
+  .mobile-wrong-slot {
+    padding: 4px 10px;
+    font-size: 12.5px;
+  }
+}
+
+body[data-v="home"] .wrong-badge,
+body[data-quiz-mode="read"] .wrong-badge {
+  display: none !important;
+}
+
+.opt-tile.is-correct:hover {
+  background: var(--okbg);
+  border-color: var(--ok-line);
+}
+
+.opt-tile.is-wrong:hover {
+  background: var(--badbg);
+  border-color: var(--bad-line);
+}
+
+.retake-banner[hidden],
+.retake-result-badge[hidden],
+.retake-result-summary[hidden],
+.quiz-wrong-action[hidden],
+.home-reset-wrap[hidden] {
+  display: none !important;
+}
+
+.retake-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surf);
+  border: 1px solid var(--line-strong);
+}
+
+.retake-banner-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.retake-label,
+.retake-result-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surf2);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.retake-result-badge {
+  margin-bottom: 14px;
+}
+
+.retake-back-btn,
+.retake-wrong-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.quiz-wrong-action {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.quiz-wrong-action .secondary-btn {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 13.5px;
+}
+
+.retake-result-summary {
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-reset-wrap {
+  margin-top: 12px;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.wrong-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.wrong-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: var(--overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.wrong-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wrong-modal {
+  width: min(560px, 100%);
+  max-height: min(82vh, 720px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surf);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  transform: scale(0.96) translateY(8px);
+  opacity: 0;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+  outline: none;
+}
+
+.wrong-modal-backdrop.open .wrong-modal {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.wrong-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wrong-modal-title {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.wrong-modal-sub {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+
+.wrong-modal-close {
+  appearance: none;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surf2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.wrong-modal-close:hover {
+  background: var(--acc2);
+  border-color: var(--ink);
+}
+
+.wrong-modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wrong-empty {
+  margin: 24px 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.wrong-item {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surf2);
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.wrong-item:hover {
+  border-color: var(--ink);
+  background: var(--surf);
+}
+
+.wrong-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wrong-item-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.wrong-item-jump {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.wrong-item-q {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wrong-item-ans {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.wrong-item-your {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.wrong-item-correct {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.wrong-modal-foot {
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.wrong-modal-retake {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .wrong-modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .wrong-modal {
+    width: 100%;
+    max-height: 85dvh;
+    border-radius: 16px 16px 0 0;
+    border-bottom: none;
+    transform: translateY(24px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .wrong-modal-backdrop.open .wrong-modal {
+    transform: translateY(0);
+  }
+  .wrong-modal-head {
+    padding: 16px 16px 12px;
+  }
+  .wrong-modal-body {
+    padding: 12px 16px;
+  }
+  .wrong-modal-foot {
+    padding: 12px 16px;
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .wrong-modal-foot button {
+    width: 100%;
+    min-height: 46px;
+  }
+}
+
 </style>
 </head>
 <body data-v="home">
@@ -2004,10 +2412,20 @@ body[data-v="home"] .sticky-top > header {
       </div>
       <button type="button" class="brand" id="brandBtn">Cloud Computing</button>
       <span class="score-pill" id="desktopScore">0 / 0</span>
+      <button type="button" class="wrong-badge" id="desktopWrongBadge" aria-label="0 wrong answers. View wrong answers" aria-haspopup="dialog">
+        <span class="wrong-badge-icon" aria-hidden="true">✕</span>
+        <span id="desktopWrongText">0 Wrong</span>
+      </button>
     </div>
     <div class="topbar-right">
       <div class="nav-actions">
-        <span class="score-pill mobile-score-slot" id="mobileScore">0 / 0</span>
+        <div class="mobile-pills-group">
+          <span class="score-pill mobile-score-slot" id="mobileScore">0 / 0</span>
+          <button type="button" class="wrong-badge mobile-wrong-slot" id="mobileWrongBadge" aria-label="0 wrong answers. View wrong answers" aria-haspopup="dialog">
+            <span class="wrong-badge-icon" aria-hidden="true">✕</span>
+            <span id="mobileWrongText">0 Wrong</span>
+          </button>
+        </div>
         <button type="button" class="ghost-btn" id="btnQuestions">Questions</button>
         <button type="button" class="ghost-btn" id="btnFinish">Finish</button>
         <button type="button" class="ghost-btn" id="btnMenu">Menu</button>
@@ -2062,7 +2480,11 @@ body[data-v="home"] .sticky-top > header {
         <div class="resume-actions">
           <button type="button" class="primary-btn" id="btnResumeContinue" style="min-height:44px;padding:0 20px;font-size:14px;">Continue</button>
           <button type="button" class="secondary-btn" id="btnResumeResults">See results</button>
+          <button type="button" class="secondary-btn" id="btnResetResume">Reset progress</button>
         </div>
+      </div>
+      <div class="home-reset-wrap" id="homeResetWrap" hidden>
+        <button type="button" class="secondary-btn" id="btnResetHome">Reset progress</button>
       </div>
 
 
@@ -2110,6 +2532,13 @@ body[data-v="home"] .sticky-top > header {
   <!-- Quiz View -->
   <section class="view" id="viewQuiz" aria-label="Quiz questions">
     <div class="quiz-wrap">
+      <div class="retake-banner" id="retakeBanner" hidden>
+        <span class="retake-label" id="retakeBannerLabel">Retake Mode – Wrong Questions Only</span>
+        <div class="retake-banner-actions">
+          <button type="button" class="primary-btn retake-wrong-btn" id="btnRetakeWrongBanner">Retake Wrong</button>
+          <button type="button" class="secondary-btn retake-back-btn" id="btnBackToFull">Back to Full Quiz</button>
+        </div>
+      </div>
       <div class="cards-stack" id="cardsHost"></div>
       <div class="mobile-pager" id="mobilePager" hidden>
         <button type="button" class="secondary-btn" id="btnPrev">Previous</button>
@@ -2117,6 +2546,9 @@ body[data-v="home"] .sticky-top > header {
         <button type="button" class="primary-btn" id="btnNext" style="min-height:44px;padding:0 20px;font-size:14px;">Next</button>
       </div>
       <p class="slide-hint">Use Next and Previous, arrow keys, or swipe (touch or touchpad) left and right to change questions.</p>
+      <div class="quiz-wrong-action" id="quizWrongAction" hidden>
+        <button type="button" class="secondary-btn" id="btnQuizRetakeWrong">Retake Wrong Questions</button>
+      </div>
       <div class="desktop-finish-wrap" id="desktopFinishWrap">
         <button type="button" class="primary-btn" id="btnFinishBottom">Finish and see marks</button>
       </div>
@@ -2127,6 +2559,7 @@ body[data-v="home"] .sticky-top > header {
   <section class="view" id="viewResult" aria-label="Quiz results">
     <div class="result-wrap">
       <div class="result-card">
+        <div class="retake-result-badge" id="retakeResultBadge" hidden>Retake Mode – Wrong Questions Only</div>
         <div class="ring-box">
           <svg viewBox="0 0 164 164" aria-hidden="true">
             <circle class="ring-bg" cx="82" cy="82" r="70"></circle>
@@ -2135,6 +2568,7 @@ body[data-v="home"] .sticky-top > header {
           <div class="ring-label" id="ringPct">0%</div>
         </div>
         <h2 class="marks-title" id="marksTitle">0 out of 150 marks</h2>
+        <p class="retake-result-summary" id="retakeResultSummary" hidden></p>
         <p class="band-line" id="bandLine"></p>
         <div class="stat-grid">
           <div class="stat-tile ok">
@@ -2181,13 +2615,31 @@ body[data-v="home"] .sticky-top > header {
   <div class="drawer-grid" id="drawerGrid"></div>
 </aside>
 
+<!-- Wrong Answers Pop-up Card -->
+<div class="wrong-modal-backdrop" id="wrongModalBackdrop" hidden aria-hidden="true">
+  <div class="wrong-modal" id="wrongModal" role="dialog" aria-modal="true" aria-labelledby="wrongModalTitle" tabindex="-1">
+    <div class="wrong-modal-head">
+      <div>
+        <h2 class="wrong-modal-title" id="wrongModalTitle">Wrong Answers</h2>
+        <p class="wrong-modal-sub" id="wrongModalSub">You got 0 questions wrong</p>
+      </div>
+      <button type="button" class="wrong-modal-close" id="btnCloseWrongX" aria-label="Close wrong answers">✕</button>
+    </div>
+    <div class="wrong-modal-body" id="wrongModalBody"></div>
+    <div class="wrong-modal-foot">
+      <button type="button" class="primary-btn wrong-modal-retake" id="btnModalRetake">Retake Wrong Questions</button>
+      <button type="button" class="secondary-btn" id="btnModalClose">Close</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const QUESTIONS = [{"q": "Identify which of the following is an essential concept related to Cloud?", "o": ["Reliability", "Availability", "Abstraction", "Productivity"], "c": ["C"], "n": "Cloud computing abstracts underlying physical hardware and network details so users access pooled virtual resources without managing physical infrastructure."}, {"q": "State which of the following can be identified as cloud?", "o": ["Web application", "Hadoop", "Intranet", "All of these"], "c": ["B"], "n": "`Hadoop` is a distributed cloud-scale data-processing framework that abstracts storage and computation across commodity clusters."}, {"q": "Define cloud computing as an abstraction based on the notion of pooling physical resources and presenting them as a ____ resource.", "o": ["Real", "Cloud", "Virtual", "None of these"], "c": ["C"], "n": "Cloud computing pools physical compute, storage, and networking hardware and exposes them to consumers as virtualized resources."}, {"q": "Identify the type of computing which refers to applications and services that run on a distributed network using virtualized resources.", "o": ["Distributed", "Soft", "Parallel", "Cloud"], "c": ["D"], "n": "Cloud computing delivers applications and services over a distributed network using virtualized, dynamically provisioned resources."}, {"q": "Recall which of the following is owned by an organization selling cloud services?", "o": ["Public", "Private", "Hybrid", "Community"], "c": ["A"], "n": "A public cloud infrastructure is owned, operated, and hosted by a third-party cloud service provider selling services to the general public."}, {"q": "Identify which type of cloud combines multiple clouds where those clouds retain their unique identities but are bound together as a unit.", "o": ["Public", "Community", "Private", "Hybrid"], "c": ["D"], "n": "By NIST definition, a hybrid cloud composes two or more distinct cloud infrastructures (private, community, or public) bound together for data and application portability."}, {"q": "Select which of the following is one of the unique attributes of Cloud Computing?", "o": ["Utility type of delivery", "Elasticity", "Low barrier to entry", "All of these"], "c": ["D"], "n": "Metered utility delivery, rapid elasticity, and a low upfront capital barrier to entry are all defining characteristics of cloud computing."}, {"q": "Identify applications that work with cloud computing that have low margins and usually low risk are called ____.", "o": ["High touch", "Moderate touch", "Low touch", "None of these"], "c": ["C"], "n": "Low-touch applications require minimal custom onboarding or high-margin support, making them ideal candidates for automated self-service cloud deployment."}, {"q": "Identify which among the following has many of the characteristics of what is now being called cloud computing.", "o": ["Internet", "Web services", "Software", "All of these"], "c": ["A"], "n": "The Internet itself operates as a decentralized, abstracted network of networks sharing many foundational traits of modern cloud computing."}, {"q": "Identify an internal cloud is ____.", "o": ["An overhanging threat", "A career risk for a CIO", "A cloud that sits behind a corporate firewall", "The group of knowledge workers who use a social network for water cooler gossip"], "c": ["C"], "n": "An internal (private) cloud operates on dedicated infrastructure located behind an organization's corporate firewall."}, {"q": "Identify which of these is not an antecedent of the cloud?", "o": ["Grid computing", "Utility computing", "Desktop computing", "Software as a service"], "c": ["C"], "n": "Grid computing, utility computing, and early SaaS directly shaped cloud architecture, whereas standalone desktop computing did not."}, {"q": "Identify cloud computing to be a ____.", "o": ["Unreliable system", "Stateless system", "Stateful system", "None of these"], "c": ["B"], "n": "Cloud services are designed around stateless request-response interactions so nodes can scale horizontally and recover seamlessly from failure."}, {"q": "Select which of the following is related to the service provided by Cloud?", "o": ["Sourcing", "Ownership", "Reliability", "AaaS"], "c": ["A"], "n": "Service models (`IaaS`, `PaaS`, `SaaS`) define how IT capabilities are sourced, whereas deployment models define infrastructure ownership and location."}, {"q": "Select how many types of service model are mainly present in Cloud?", "o": ["2", "3", "4", "6"], "c": ["B"], "n": "The three foundational cloud service models are Infrastructure as a Service (`IaaS`), Platform as a Service (`PaaS`), and Software as a Service (`SaaS`)."}, {"q": "Identify which of the following is most important area of concern in cloud computing?", "o": ["Security", "Storage", "Scalability", "None of these"], "c": ["A"], "n": "Data confidentiality, multi-tenant isolation, and compliance make security the foremost concern in cloud adoption."}, {"q": "Select the definition of cloud computing:", "o": ["The use of on-premise servers to store and manage data", "The use of a network of remote servers hosted on the intranet to store, manage, and process data", "The use of a network of remote servers hosted on the internet to store, manage and process data", "None of these"], "c": ["C"], "n": "Cloud computing uses remote servers hosted on the Internet to store, manage, and process data on demand rather than relying solely on local machines."}, {"q": "Identify the three main types of cloud deployment models:", "o": ["Public, local, hybrid", "Public, private, hybrid", "Public, private, local", "Private, local, hybrid"], "c": ["B"], "n": "The three primary cloud deployment models are Public, Private, and Hybrid clouds (alongside Community clouds)."}, {"q": "Select the three main cloud service models:", "o": ["Infrastructure as a Service (`IaaS`), Platform as a Service (`PaaS`), and Middleware as Service (`MaaS`)", "Platform as a Service (`PaaS`), Software as a Service (`SaaS`), and Application as a Service (`AaaS`)", "Infrastructure as a Service (`IaaS`), Platform as a Service (`PaaS`), and Software as a Service (`SaaS`)", "None of these"], "c": ["C"], "n": "NIST standardizes the three core cloud service delivery layers as `IaaS`, `PaaS`, and `SaaS`."}, {"q": "Identify a characteristic of cloud computing:", "o": ["Limited network access", "On-demand self service", "Fixed hardware", "All of these"], "c": ["B"], "n": "On-demand self-service lets consumers provision compute and storage automatically without human intervention from the provider."}, {"q": "Select the definition of a private cloud:", "o": ["A cloud infrastructure that is shared by multiple organizations", "A cloud infrastructure that is only accessible by a single user", "A cloud infrastructure that is only accessible by a single organization", "None of these"], "c": ["C"], "n": "A private cloud is provisioned for exclusive use by a single organization comprising multiple internal business units."}, {"q": "Identify the cloud deployment model that provides the highest level of security:", "o": ["Public cloud", "Hybrid cloud", "Private cloud", "Local cloud"], "c": ["C"], "n": "A private cloud offers dedicated single-tenant hardware and direct perimeter control, providing the highest security isolation."}, {"q": "Select the purpose of migrating into a cloud:", "o": ["To decrease cost", "To decrease flexibility", "To increase complexity", "None of these"], "c": ["A"], "n": "Migrating to the cloud replaces upfront capital expenditure with pay-as-you-go operational pricing, lowering overall IT costs."}, {"q": "Identify a cloud-based communication service:", "o": ["Skype", "Telegram", "WhatsApp", "All of these"], "c": ["D"], "n": "Skype, Telegram, and WhatsApp all rely on cloud-hosted messaging and real-time media relay infrastructure."}, {"q": "Identify a characteristic of a public cloud:", "o": ["It is only accessible within an organization", "It is managed by a third party provider", "It is hosted on-premise", "None of these"], "c": ["B"], "n": "Public cloud infrastructure is owned and managed off-premises by a third-party provider and delivered over the public Internet."}, {"q": "Identify a common cloud-based file sharing service:", "o": ["Dropbox", "Adobe Acrobat", "MS PowerPoint", "None of these"], "c": ["A"], "n": "`Dropbox` is a cloud file-hosting and synchronization service, whereas Adobe Acrobat and MS PowerPoint are desktop authoring applications."}, {"q": "Identify a benefit of using a cloud-based development environment:", "o": ["Reduced complexity", "Moderate cost", "Increased collaboration", "None of these"], "c": ["C"], "n": "Cloud development environments centralize workspaces, repositories, and test deployments so distributed teams can collaborate seamlessly."}, {"q": "Identify the father of cloud computing.", "o": ["Sharon B. Codd", "Edgar Frank Codd", "Charles Bachman", "J.C.R. Licklider"], "c": ["D"], "n": "`J.C.R. Licklider` envisioned the Intergalactic Computer Network in the 1960s, laying the conceptual foundation for cloud computing."}, {"q": "Identify the correct cloud computing service?", "o": ["Software-and-a-Server (`SaaS`)", "Software-as-a-Server (`SaaS`)", "Software-as-a-Service (`SaaS`)", "Service-as-a-Software (`SaaS`)"], "c": ["C"], "n": "`SaaS` stands for Software-as-a-Service, delivering hosted applications over the web on a subscription or usage basis."}, {"q": "Identify which is an example of an `IaaS` Cloud service?", "o": ["DigitalOcean", "Rackspace", "Linode", "All of these"], "c": ["D"], "n": "DigitalOcean, Rackspace, and Linode all provide virtualized compute servers, block storage, and networking as `IaaS` offerings."}, {"q": "Identify the correct statement about cloud computing?", "o": ["Cloud computing is nothing more than the Internet", "The use of the word \"cloud\" makes reference to the two essential concepts", "Cloud computing abstracts systems by pooling and sharing resources", "All of these"], "c": ["C"], "n": "Cloud computing abstracts underlying physical systems by pooling and dynamically sharing virtualized resources across users."}, {"q": "Select the transparency that enables accessing local and remote resources using identical operations:", "o": ["Concurrency Transparency", "Migration Transparency", "Access Transparency", "Scaling Transparency"], "c": ["C"], "n": "Access transparency hides differences in data representation and invocation mechanisms so local and remote resources are accessed identically."}, {"q": "Select the dynamic connection that grows into dynamic networks of networks:", "o": ["Cyber cycle", "IoT", "Cyber-physical systems", "Multithreading"], "c": ["B"], "n": "The Internet of Things (`IoT`) interconnects billions of embedded sensors and devices into a dynamic network of networks."}, {"q": "Recall the architecture in which no special machines manage network resources is known as:", "o": ["Peer-to-Peer", "Master-slave", "Tightly-coupled", "Loosely-coupled"], "c": ["A"], "n": "In a Peer-to-Peer (`P2P`) architecture, all nodes share equal responsibility without centralized controller machines."}, {"q": "Select the architecture that creates virtualization of one single address space:", "o": ["Peer-to-Peer", "Tightly-coupled", "Space-based", "Loosely-coupled"], "c": ["C"], "n": "Space-based architecture uses a distributed tuple space to present a single virtualized shared memory address space across nodes."}, {"q": "Choose the transparency that allows movement of resources and clients within a system:", "o": ["Concurrency Transparency", "Performance Transparency", "Mobility Transparency", "Replication Transparency"], "c": ["C"], "n": "Mobility transparency enables resources and clients to relocate within a distributed system without affecting ongoing operations."}, {"q": "Choose the computing paradigm of multiple autonomous computers, having a private memory, communicating through a computer network:", "o": ["Cloud computing", "Distributed computing", "Network computing", "All of these"], "c": ["B"], "n": "Distributed computing coordinates multiple independent computers with private local memory via message passing over a network."}, {"q": "Select logical extension of computation migration is:", "o": ["Process Migration", "System Migration", "Thread Migration", "Data migration"], "c": ["A"], "n": "Process migration extends computation migration by transferring an entire running process—including its execution state—to another node."}, {"q": "Choose, in distributed systems, link and site failure is detected by:", "o": ["Token Passing", "Polling", "Handshaking", "None of these"], "c": ["C"], "n": "Periodic handshaking exchanges confirmation signals between nodes so link or host failures are promptly detected."}, {"q": "Select which among following is being provided by Internet for remote login:", "o": ["RPC", "FTP", "Telnet", "HTTP"], "c": ["C"], "n": "`Telnet` is the classic Internet protocol designed for interactive remote terminal login sessions."}, {"q": "Recall which is not a major reason for building distributed systems?", "o": ["Resource sharing", "Reliability", "Computation speed-up", "Simplicity"], "c": ["D"], "n": "Distributed systems are built for resource sharing, reliability, and parallel speed-up; they actually increase rather than simplify software complexity."}, {"q": "Classify which are the design issues in distributed system structure?", "o": ["Clustering", "Fault tolerance", "Scalability", "All of these"], "c": ["D"], "n": "Clustering, fault tolerance, and horizontal scalability are all core architectural concerns when designing distributed systems."}, {"q": "Classify which of these techniques is vital for creating cloud computing centers?", "o": ["Transubstantiation", "Cannibalization", "Insubordination", "Virtualization"], "c": ["D"], "n": "Virtualization decouples operating systems and workloads from physical servers, enabling multi-tenancy and elastic resource pooling."}, {"q": "Classify communication between services is done widely using ____ protocol.", "o": ["REST", "RESTful", "SOAP", "None of these"], "c": ["C"], "n": "`SOAP` (Simple Object Access Protocol) is a formal messaging protocol for web services, whereas `REST` is an architectural style rather than a protocol."}, {"q": "Classify which of the following is Virtual machine conversion cloud?", "o": ["Amazon CloudWatch", "AbiCloud", "BMC Cloud Computing Initiative", "None of these"], "c": ["B"], "n": "`AbiCloud` supports converting and managing virtual machine instances across heterogeneous hypervisors."}, {"q": "Classify what is true about an application service provider?", "o": ["It offers access to the Internet", "It offers metered service to the customer", "It offers software as a service", "None of these"], "c": ["C"], "n": "An Application Service Provider (`ASP`) hosts and delivers software applications over a network—the direct precursor to modern `SaaS`."}, {"q": "Classify which of the following provides access for developers to charge Amazon's customers for their purchases?", "o": ["FWS", "FPS", "FAS", "All of these"], "c": ["B"], "n": "Amazon Flexible Payments Service (`FPS`) provided APIs enabling developers to accept payments from Amazon customers."}, {"q": "Identify which among the following provides AWS EC2 virtual computing environments:", "o": ["Chunks", "Messages", "Instances", "None of these"], "c": ["C"], "n": "In Amazon `EC2`, virtual server environments provisioned with CPU, memory, and storage are called instances."}, {"q": "Identify which of the following is most important feature of cloud storage listed below:", "o": ["Bare file", "Logon authentication", "Multiplatform support", "Adequate bandwidth"], "c": ["B"], "n": "Strong logon authentication verifies user identity before granting access to remotely hosted cloud storage buckets and files."}, {"q": "Associate random writes into files in GFS (Google File System) are:", "o": ["Frequent", "Very frequent", "Very less", "None of these"], "c": ["C"], "n": "`GFS` is optimized for large sequential reads and record appends; in-place random writes are extremely rare."}, {"q": "Indicate, in GFS (Google File System) files are divided in ____ chunks.", "o": ["Variable size", "Fixed size", "Both fixed and variable sized chunks", "None of these"], "c": ["B"], "n": "`GFS` partitions every file into fixed-size 64 MB chunks identified by immutable 64-bit chunk handles."}, {"q": "Interpret which of the following service is provided by Google for online storage?", "o": ["Drive", "SkyDrive", "Dropbox", "All of these"], "c": ["A"], "n": "Google Drive is Google's cloud file storage and synchronization service (`SkyDrive` was Microsoft's, and `Dropbox` is independent)."}, {"q": "Interpret which of the following is Apple's cloud service for hosted email service?", "o": ["MobApp", "MobileCloud", "MobileMe", "None of these"], "c": ["C"], "n": "`MobileMe` was Apple's subscription cloud suite offering hosted email, contacts, and calendar sync prior to `iCloud`."}, {"q": "Indicate which of the following is a billing and account management service?", "o": ["Amazon Mechanical Turk", "Multi-Factor Authentication", "Amazon Elastic MapReduce", "Amazon DevPay"], "c": ["D"], "n": "`Amazon DevPay` was a billing and account-management layer allowing developers to meter and bill customers for AWS-built applications."}, {"q": "Identify which of the following is also referred to edge computing?", "o": ["CloudWave", "CloudFront", "CloudSpot", "All of these"], "c": ["B"], "n": "Amazon `CloudFront` caches and serves content from globally distributed edge locations close to end users."}, {"q": "Identify the name of the organization helping to foster security standards for cloud computing?", "o": ["Security in the Cloud Alliance", "Cloud Security Watchdog", "Cloud Security Alliance", "None of these"], "c": ["C"], "n": "The Cloud Security Alliance (`CSA`) publishes best-practice frameworks, controls matrices, and security guidance for cloud environments."}, {"q": "Determine which of the following statements about Google App Engine is incorrect?", "o": ["It's a PaaS model", "Automatic scalability is built-in with GAE", "The applications deployed on GAE have the same security, privacy and data protection policies as that of Google's applications", "You can decide on how many physical servers required for hosting your applications"], "c": ["D"], "n": "Because Google App Engine (`GAE`) is a managed `PaaS` platform, underlying physical server provisioning is completely abstracted from the developer."}, {"q": "Choose which second programming language did Google add for App Engine development?", "o": ["C++", "Java", "Flash", "Visual Basic"], "c": ["B"], "n": "Google App Engine launched with Python support first and added `Java` as its second supported runtime language."}, {"q": "Determine grid and cloud platforms are regarded as:", "o": ["Parallelized Services", "Innovative Services", "Utility service providers", "Cyber Services"], "c": ["C"], "n": "Both grid and cloud platforms deliver computing cycles and storage on demand like metered public utilities."}, {"q": "Determine which of the following allows you to create instances of the MySQL database to support your Web sites?", "o": ["Amazon Elastic Compute Cloud", "Amazon Simple Queue Service", "Amazon Simple Storage System", "Amazon Relational Database Service"], "c": ["D"], "n": "Amazon Relational Database Service (`RDS`) provisions and manages relational database instances such as `MySQL`."}, {"q": "Choose Google ____ is a collection of applications and utilities under development and testing.", "o": ["Code", "Hash", "Labs", "All of these"], "c": ["C"], "n": "Google Labs served as Google's public incubator for experimental web applications and features under active testing."}, {"q": "Determine which layer in the grid architecture is the placeholder for QoS implementation?", "o": ["Grid core middleware", "Development", "Fabrication", "Application"], "c": ["D"], "n": "In standard grid-computing reference models, application-level quality of service (`QoS`) requirements are specified at the Application layer."}, {"q": "Predict which of the following is commonly used to describe the service interface, how to bind information, and the nature of the component's service or endpoint?", "o": ["WSDL", "XML", "SCDL", "None of these"], "c": ["A"], "n": "`WSDL` (Web Services Description Language) formally specifies operations, message formats, protocol bindings, and endpoint addresses."}, {"q": "Predict which delivery model is an example of a cloud computing environment that provides users with a web based email service?", "o": ["SaaS", "PaaS", "IaaS", "AaaS"], "c": ["A"], "n": "Web-based email (such as Gmail or Outlook on the web) is a complete end-user application delivered as `SaaS`."}, {"q": "Interpret which of the following computing emphasizes proximity to end user?", "o": ["Cloud computing", "Edge computing", "Fog computing", "None of these"], "c": ["C"], "n": "By Cisco's definition, fog computing emphasizes proximity to end users, dense geographical distribution, and local resource pooling."}, {"q": "`QoS` stands for:", "o": ["Quality of storage", "Quality of service", "Quality of security", "None of these"], "c": ["B"], "n": "`QoS` stands for Quality of Service, measuring guarantees on latency, bandwidth, jitter, and availability."}, {"q": "____ computing is the extension of cloud computing.", "o": ["Mist", "Parallel", "Fog", "None of these"], "c": ["C"], "n": "Fog computing extends cloud compute, storage, and networking capabilities closer to the edge of the network."}, {"q": "Lack of broadband ____ and connectivity is a major issue in establishing smart cities.", "o": ["Storage", "Bandwidth", "Address", "Services"], "c": ["B"], "n": "Dense urban `IoT` deployments generate continuous telemetry that strains limited broadband bandwidth and backhaul connectivity."}, {"q": "Identify that building automation demonstrates the need for:", "o": ["Edge intelligence", "Sensors", "Control function", "Local operations"], "c": ["A"], "n": "Smart building HVAC, lighting, and safety systems require low-latency local decision-making via edge intelligence."}, {"q": "`IoT` devices use ____ for security.", "o": ["Cloud", "Software", "Fog node", "Immutable root of trust"], "c": ["D"], "n": "An immutable hardware root of trust anchors cryptographic keys and secure boot verification on constrained `IoT` devices."}, {"q": "Determine Fog computing has ____ and ____ plane.", "o": ["Control and data", "Control and barcode", "Barcode and data", "Data and cloud"], "c": ["A"], "n": "Fog architectures separate policy orchestration in the control plane from packet and telemetry forwarding in the data plane."}, {"q": "Examine that Fog computing is utilized to ____ all debris into a single platform.", "o": ["Integrate", "Store", "Group", "None of these"], "c": ["A"], "n": "Fog computing integrates heterogeneous edge devices, protocols, and fragmented data streams onto a unified platform."}, {"q": "State which of the following is highest degree of integration in cloud computing:", "o": ["CaaS", "AaaS", "PaaS", "SaaS"], "c": ["D"], "n": "`SaaS` delivers a fully integrated, ready-to-use application stack where infrastructure, middleware, and software are all managed by the vendor."}, {"q": "State which of the architectural layer is used as front end in cloud computing:", "o": ["Client", "Cloud", "Soft", "All of these"], "c": ["A"], "n": "Cloud architecture divides into the Client front end (browsers, thin clients, local interfaces) and the Cloud back end (servers, storage, hypervisors)."}, {"q": "Select which of the following is associated with considerable lock-in.", "o": ["PaaS", "IaaS", "CaaS", "SaaS"], "c": ["A"], "n": "`PaaS` environments couple application code tightly to vendor-specific runtime APIs, databases, and deployment workflows, causing high lock-in."}, {"q": "Select which of the following can be considered as `PaaS` offering.", "o": ["Google Maps", "Google Earth", "Gmail", "All of these"], "c": ["A"], "n": "Google Maps APIs provide developer platform building blocks (`PaaS`) for embedding geospatial services, whereas Gmail and Google Earth are end-user `SaaS`."}, {"q": "State Amazon Web Services offers a classic Service Oriented Architecture approach to:", "o": ["IaaS", "SaaS", "PaaS", "All of the mentioned"], "c": ["C"], "n": "AWS exposes modular, API-driven platform building blocks (`SQS`, `SNS`, `SimpleDB`, `RDS`) in a Service-Oriented Architecture style for `PaaS` development."}, {"q": "Select the most commonly used set of protocols which is used as a messaging format:", "o": ["XML", "JSON", "BSON", "All of the mentioned"], "c": ["A"], "n": "`XML` serves as the foundational structured messaging format underlying `SOAP` and classic enterprise web services."}, {"q": "State the technology used to distribute service requests to resources:", "o": ["Load balancing", "Load scheduling", "Load performing", "All of the mentioned"], "c": ["A"], "n": "Load balancing distributes incoming network and service traffic across multiple backend instances to maximize throughput and availability."}, {"q": "Select which of the following resources can be load balanced:", "o": ["Connections through intelligent switches", "DNS", "Storage resources", "All of these"], "c": ["D"], "n": "Load balancing can operate across intelligent network switches, `DNS` round-robin/geo-routing, and distributed storage pools."}, {"q": "Select which among the following was one of the weaker aspects of early cloud computing service offerings.", "o": ["Logging", "Integrity checking", "Consistency checking", "None of the mentioned"], "c": ["A"], "n": "Early cloud offerings exposed limited low-level infrastructure logging and audit visibility to tenants."}, {"q": "State which of the following service provider provides the least amount of built-in security:", "o": ["SaaS", "PaaS", "IaaS", "All of the mentioned"], "c": ["C"], "n": "Under the shared responsibility model, `IaaS` secures only physical facilities and hypervisors, leaving OS, network, and application security to the customer."}, {"q": "Identify which of the following benefit is provided by `PaaS` service provider:", "o": ["A larger pool of qualified developers", "More reliable operation", "A logical design methodology", "All of the mentioned"], "c": ["D"], "n": "`PaaS` standardizes languages, runtimes, and lifecycle tooling, broadening developer availability while improving operational reliability."}, {"q": "Identify the component which allows different operating systems to run in their own memory space:", "o": ["VMM", "VMC", "VAM", "All of the mentioned"], "c": ["A"], "n": "The Virtual Machine Monitor (`VMM` / hypervisor) isolates CPU and memory spaces so multiple guest OS instances run concurrently on one host."}, {"q": "Select which of the following players play video formats as well as audio formats:", "o": ["Apple QuickTime", "Adobe Audio", "Microsoft Live", "None of the mentioned"], "c": ["A"], "n": "Apple QuickTime is a multimedia framework and player supporting both digital video and audio streams."}, {"q": "In the Cloud Data Management Interface (`CDMI`), the storage space is partitioned into units called:", "o": ["Containers", "Workspace", "Replicas", "None of these"], "c": ["A"], "n": "The SNIA `CDMI` standard organizes stored data objects inside logical groupings called containers."}, {"q": "Identify which of the following factors might offset the cost of offline access in hybrid application:", "o": ["Scalability", "Costs", "Ubiquitous access", "All of the mentioned"], "c": ["D"], "n": "Elastic scalability, lower infrastructure costs, and ubiquitous connectivity help offset the added complexity of offline sync in hybrid apps."}, {"q": "Identify which of the following is a key cloud service attribute:", "o": ["Abstraction", "User interface", "Infrastructure", "All of the mentioned"], "c": ["C"], "n": "Virtualized, metered underlying infrastructure is a core foundational attribute of cloud service delivery."}, {"q": "Select which of the following mechanisms are contained by Cloud API for accessing cloud services:", "o": ["Abstraction", "Authentication", "Replication", "All of the mentioned"], "c": ["B"], "n": "Cloud APIs enforce authentication (such as API keys, tokens, or `IAM` signatures) to verify callers before granting access to cloud resources."}, {"q": "An application that needed ____ storage alone might not benefit from a cloud deployment at all.", "o": ["Online", "Offline", "Virtual", "None of these"], "c": ["B"], "n": "Workloads requiring strictly local offline storage gain little value from remote Internet-hosted cloud infrastructure."}, {"q": "Identify which of the attributes is required for best user interface.", "o": ["User interaction", "Ease of use", "Interface features", "All of the mentioned"], "c": ["D"], "n": "Effective user interfaces combine responsive user interaction, intuitive ease of use, and rich functional features."}, {"q": "Identify which of the following standard does Azure use.", "o": ["XML", "REST", "HTML", "All of the mentioned"], "c": ["D"], "n": "Microsoft Azure services expose and consume open web standards including `XML`, `REST` APIs, and `HTML`."}, {"q": "Select which of the following web applications can be deployed with Azure:", "o": ["ASP.NET", "PHP", "WCF", "All of the mentioned"], "c": ["D"], "n": "Microsoft Azure supports hosting `ASP.NET`, `PHP`, and Windows Communication Foundation (`WCF`) web applications and services."}, {"q": "Identify which is the most refined and restricted service model:", "o": ["IaaS", "PaaS", "CaaS", "All of the mentioned"], "c": ["B"], "n": "Compared with `IaaS` and `CaaS`, `PaaS` imposes the most structured, restricted runtime environment in exchange for managed scaling."}, {"q": "Select Rackspace Cloud Service is an example of:", "o": ["IaaS", "SaaS", "PaaS", "All of the mentioned"], "c": ["A"], "n": "Rackspace Cloud provides virtualized cloud servers, block storage, and networking as an `IaaS` platform."}, {"q": "Select open source software used in `SaaS` is called:", "o": ["Closed SaaS", "Open SaaS", "Free SaaS", "All of the mentioned"], "c": ["B"], "n": "`Open SaaS` refers to software-as-a-service applications built on open-source software stacks."}, {"q": "____ is a cloud service model in which hardware is virtualized in cloud:", "o": ["IaaS", "CaaS", "PaaS", "None of the mentioned"], "c": ["A"], "n": "Infrastructure as a Service (`IaaS`) virtualizes physical compute, storage, and networking hardware for on-demand provisioning."}, {"q": "Communication between services is done widely using ____ protocol.", "o": ["REST", "RESTful", "SOAP", "None of the mentioned"], "c": ["C"], "n": "`SOAP` is a standardized XML-based messaging protocol widely used for structured service-to-service communication."}, {"q": "Predict the correct statement:", "o": ["Cloud architectures can couple software running on virtualized hardware in multiple locations to provide an on-demand service", "Cloud computing relies on a set of protocols needed to manage interprocess communications", "Platforms are used to create more complex software", "All of the mentioned"], "c": ["D"], "n": "All three statements accurately describe distributed cloud architecture, interprocess communication protocols, and `PaaS` development platforms."}, {"q": "Predict the wrong statement:", "o": ["A cloud cannot be created within an organization's own infrastructure or outsourced to another datacenter", "A composable component must be modular", "A composable component must be stateless", "None of the mentioned"], "c": ["A"], "n": "Statement (A) is false because private clouds can be deployed either on-premises within an organization's own datacenter or hosted externally."}, {"q": "____ serves as a `PaaS` vendor within Google App Engine system.", "o": ["Google", "Microsoft", "Amazon", "All of the mentioned"], "c": ["A"], "n": "Google owns, operates, and manages the Google App Engine `PaaS` runtime environment."}, {"q": "Predict `SaaS` supports multiple users and provides a shared data model through ____ model.", "o": ["Single-tenancy", "Multi-tenancy", "Multiple-instance", "All of the mentioned"], "c": ["B"], "n": "Multi-tenancy enables a single `SaaS` application and database architecture to securely serve multiple isolated customers simultaneously."}, {"q": "A service provider reselling an ____ may have the option to offer one module to customize the information.", "o": ["CaaS", "AaaS", "PaaS", "SaaS"], "c": ["D"], "n": "`SaaS` resellers and white-label partners often configure or customize individual application modules for specific tenant needs."}, {"q": "Predict the full form of `WSDL`:", "o": ["Wired Services Description Language", "Web Services Description Language", "Wired Services Development Language", "Web Services Development Language"], "c": ["B"], "n": "`WSDL` stands for Web Services Description Language, an XML grammar for describing network web services."}, {"q": "Predict the full form of `SOAP`:", "o": ["Simple Object Access Protocol", "Sample Object Access Protocol", "Similar Object Access Protocol", "None of the mentioned"], "c": ["A"], "n": "`SOAP` stands for Simple Object Access Protocol, a protocol for exchanging structured XML messages in web services."}, {"q": "Interpret which among the following is not a benefit of `SaaS`:", "o": ["No requirement for complex software packages at client side", "Little or no risk of configuration at client side", "High distribution cost", "None of the mentioned"], "c": ["C"], "n": "`SaaS` eliminates physical media and per-seat installation overhead, drastically lowering rather than increasing distribution costs."}, {"q": "Interpret which of the following factor can be considered to determine WAN capacity:", "o": ["Routing and switching protocols", "Overall system traffic", "Network interconnect technologies", "All of the mentioned"], "c": ["D"], "n": "Wide-area network capacity planning accounts for routing/switching overhead, aggregate traffic volume, and physical interconnect technologies."}, {"q": "____ scaling allows you to use a virtual system to run more virtual machines.", "o": ["Horizontal", "Vertical", "Out", "All of the mentioned"], "c": ["B"], "n": "Vertical scaling (scaling up) adds CPU, RAM, or I/O capacity to an existing host system so it can run larger or additional virtual machines."}, {"q": "Predict which of the following language is used to manage transactions.", "o": ["WSDL", "SOAP", "XML", "All of the mentioned"], "c": ["A"], "n": "`WSDL` interface definitions specify web-service operation bindings and transactional message exchange patterns."}, {"q": "A ____ cloud requires virtualized storage to support the staging and storage of data.", "o": ["Soft", "Compute", "Local", "None of the mentioned"], "c": ["B"], "n": "A compute cloud relies on attached or networked virtualized storage volumes to stage VM images, inputs, and output datasets."}, {"q": "Predict which of the following type of virtualization is also characteristic of cloud computing:", "o": ["Storage", "Application", "CPU", "All of the mentioned"], "c": ["D"], "n": "Cloud platforms routinely virtualize CPUs, storage pools, networks, and application runtimes."}, {"q": "Interpret which of the following is a more sophisticated load balancer.", "o": ["Workload manager", "Rackserve manager", "Workspace manager", "All of the mentioned"], "c": ["A"], "n": "A workload manager goes beyond simple round-robin traffic routing by inspecting server health, queue depth, and resource capacity."}, {"q": "____ has many of the characteristics of what is now being called cloud computing.", "o": ["Internet", "Softwares", "Web services", "All of the mentioned"], "c": ["A"], "n": "The Internet embodies distributed resource sharing, layered abstraction, and ubiquitous network access characteristic of cloud computing."}, {"q": "Predict the cloud platform by Amazon:", "o": ["Cloudera", "Anaconda", "Azure", "None of the mentioned"], "c": ["D"], "n": "Amazon's cloud platform is Amazon Web Services (`AWS`), which is not listed among Cloudera, Anaconda, or Microsoft Azure."}, {"q": "____ as a utility is a dream that dates back from the beginning of the computing industry itself.", "o": ["Model", "Software", "Computing", "Cloud"], "c": ["C"], "n": "John McCarthy famously predicted in 1961 that computing would someday be organized as a metered public utility."}, {"q": "Predict which of the following packet sniffer was formerly called Ethereal:", "o": ["Wireshark", "TCPdump", "Ntop", "None of the mentioned"], "c": ["A"], "n": "`Wireshark` was originally developed under the name `Ethereal` before being renamed in 2006 due to trademark issues."}, {"q": "Predict the full form of `VMM`:", "o": ["Virtual Machine Monitor", "Variable Machine Manager", "Volatile Memory Manager", "Virtual Memory Manager"], "c": ["A"], "n": "`VMM` stands for Virtual Machine Monitor, the hypervisor software layer that creates and runs virtual machines."}, {"q": "Select which of the following is also referred to as edge computing:", "o": ["CloudWave", "CloudFront", "CloudSpot", "All of these"], "c": ["B"], "n": "Amazon `CloudFront` delivers cached content from geographically distributed edge locations nearest to end users."}, {"q": "Select which of the following database should be used for a solution that has a very high availability:", "o": ["SimpleDB", "RDS", "Amazon EC2", "None of the mentioned"], "c": ["A"], "n": "Amazon `SimpleDB` automatically replicates data across multiple geographically distributed data centers for built-in high availability."}, {"q": "Locate which of the following can be considered as distributed caching system:", "o": ["CND", "CDN", "CWD", "All of the mentioned"], "c": ["B"], "n": "A Content Delivery Network (`CDN`) is a geographically distributed caching system that serves assets from edge nodes near users."}, {"q": "Recall Amazon Relational Database Service is a variant of ____ 5.1 database system.", "o": ["Oracle", "MySQL", "SQL Server", "All of the mentioned"], "c": ["B"], "n": "When Amazon `RDS` first launched, it provided managed cloud instances of the `MySQL` 5.1 relational database engine."}, {"q": "Recall which of the following is relational database service provided by Amazon:", "o": ["SimpleDB", "SQL Server", "Oracle", "RDS"], "c": ["D"], "n": "Amazon `RDS` (Relational Database Service) is AWS's managed relational database service (`SimpleDB` is a non-relational key-value/attribute store)."}, {"q": "Recall CloudFront supports ____ data by performing static data transfers and streaming content from one CloudFront location to another.", "o": ["Table caching", "Geo caching", "Index caching", "Windows Media Server"], "c": ["B"], "n": "`CloudFront` performs geographic caching (geo-caching) across regional edge locations to minimize content delivery latency."}, {"q": "Recall VirtualBox is a ____ hypervisor.", "o": ["Type I", "Type II", "Type III", "None of the mentioned"], "c": ["B"], "n": "Oracle `VirtualBox` runs as an application on top of an existing host operating system, making it a Type II (hosted) hypervisor."}, {"q": "State virtual machines in Amazon `EC2` service is called as:", "o": ["Tenants", "Chunks", "Instances", "None of the mentioned"], "c": ["C"], "n": "Virtual compute servers launched on Amazon Elastic Compute Cloud (`EC2`) are termed instances."}, {"q": "State who is the market leader in providing cloud based solutions:", "o": ["GCP", "Azure", "AWS", "None of the mentioned"], "c": ["C"], "n": "Amazon Web Services (`AWS`) holds the largest global market share among public cloud infrastructure providers."}, {"q": "Select which among the following is a billing and account management service in AWS:", "o": ["Amazon Elastic MapReduce", "Amazon Mechanical Turk", "Amazon DevPay", "None of the mentioned"], "c": ["C"], "n": "`Amazon DevPay` handles customer billing, payment processing, and account management for applications built on AWS."}, {"q": "Select which of the following allows you to create instances of the MySQL database to support your web sites:", "o": ["Amazon Elastic Compute Cloud", "Amazon Simple Queue Service", "Amazon Relational Database Service", "Amazon Simple Storage System"], "c": ["C"], "n": "Amazon Relational Database Service (`RDS`) automates provisioning, backups, and patching for `MySQL` database instances."}, {"q": "Select which of the following feature is used for scaling of `EC2` sites.", "o": ["Auto Replica", "Auto Ruling", "Auto Scaling", "All of the mentioned"], "c": ["C"], "n": "AWS `Auto Scaling` automatically adds or terminates `EC2` instances in response to traffic and utilization policies."}, {"q": "Select the correct statement:", "o": ["Amazon Elastic Cloud is a system for creating virtual disks (volume)", "SimpleDB interoperates with both Amazon EC2 and Amazon S3", "EC3 is an Analytics as a Service provider", "None of the mentioned"], "c": ["B"], "n": "`SimpleDB` integrates directly with `EC2` compute instances and `S3` object storage (`EBS`, not `EC2`, provides virtual block volumes)."}, {"q": "State which of the following is a message queue or transaction system for distributed Internet-based applications:", "o": ["Amazon Elastic Compute Cloud", "Amazon Simple Queue Service", "Amazon Simple Notification Service", "Amazon Simple Storage System"], "c": ["B"], "n": "Amazon Simple Queue Service (`SQS`) provides reliable, decoupled message queuing between distributed application components."}, {"q": "State which of the following is a means for accessing human researchers or consultants to help solve problems on a contractual or temporary basis:", "o": ["Amazon DevPay", "Amazon Elastic MapReduce", "Amazon Mechanical Turk", "None of the mentioned"], "c": ["C"], "n": "`Amazon Mechanical Turk` is a crowdsourcing marketplace connecting requesters with human workers for Human Intelligence Tasks (`HIT`s)."}, {"q": "State which of the following is an edge-storage or content delivery system that caches data in different physical locations.", "o": ["Amazon Relational Database Service", "Amazon Simple Storage Service", "Amazon CloudFront", "None of the mentioned"], "c": ["C"], "n": "`Amazon CloudFront` is a global Content Delivery Network (`CDN`) that caches copies of objects at edge locations worldwide."}, {"q": "State which of the following is a structured data store that supports indexing and data queries to both `EC2` and `S3`:", "o": ["CloudWatch", "Amazon SimpleDB", "CloudFront", "None of the mentioned"], "c": ["B"], "n": "`Amazon SimpleDB` stores structured attribute-value items with automatic indexing and query support alongside `EC2` and `S3`."}, {"q": "State which of the following system does not provision storage to most users.", "o": ["PaaS", "IaaS", "CaaS", "SaaS"], "c": ["B"], "n": "As per the sheet's key (in Sosinsky's taxonomy, raw compute-centric `IaaS` is distinguished from dedicated Storage-as-a-Service offerings)."}, {"q": "Select how many categories of storage devices broadly exist in cloud:", "o": ["1", "2", "3", "None of the mentioned"], "c": ["B"], "n": "Cloud storage devices broadly fall into two categories: block storage devices and file/object storage servers."}, {"q": "Recall which of the following is storage data interchange interface for stored data objects.", "o": ["OCC", "OCMI", "OCCI", "All of the mentioned"], "c": ["C"], "n": "The Open Cloud Computing Interface (`OCCI`) defines open protocol and API specifications for managing cloud compute, network, and storage resources."}, {"q": "Predict which of the following is a compliance standard:", "o": ["PCI-DSS", "HIPAA", "GLBA", "All of the mentioned"], "c": ["D"], "n": "`PCI-DSS` (payment cards), `HIPAA` (healthcare), and `GLBA` (financial privacy) are all major regulatory compliance standards."}, {"q": "Which of the following is considered an essential element in cloud computing by `CSA`?", "o": ["Scalability", "Flexibility", "Portability", "None of the mentioned"], "c": ["C"], "n": "The Cloud Security Alliance (`CSA`) highlights workload and data portability as essential to avoiding vendor lock-in and ensuring resilience."}, {"q": "Predict which of the following services that need to be negotiated in Service Level Agreements?", "o": ["Logging", "Auditing", "Regulatory compliance", "All of the mentioned"], "c": ["D"], "n": "Enterprise cloud `SLA`s must explicitly define responsibilities for logging, third-party auditing, and regulatory compliance."}, {"q": "Predict which of the following initiative tries to provide a way of measuring cloud computing services along dimension like cost?", "o": ["CCE", "OCCI", "SMI", "All of the mentioned"], "c": ["C"], "n": "The Service Measurement Index (`SMI`), developed by `CSMIC`, provides standardized metrics for comparing cloud services across cost, agility, and risk."}, {"q": "Identify which of the following service provider provides the least amount of built-in security?", "o": ["IaaS", "PaaS", "SaaS", "None of the mentioned"], "c": ["A"], "n": "`IaaS` provides only foundational physical and hypervisor security, requiring tenants to configure OS hardening, firewalls, and encryption."}, {"q": "Predict which of the following is an industry organization that develops industry system management standards for platform interoperability?", "o": ["DMTF", "DMS", "EBS", "All of the mentioned"], "c": ["A"], "n": "The Distributed Management Task Force (`DMTF`) develops open management standards such as `OVF` (Open Virtualization Format) and `CIMI`."}, {"q": "Identify which of the following is Virtual machine conversion cloud?", "o": ["BMC Cloud Computing Initiative", "Amazon CloudWatch", "AbiCloud", "None of the mentioned"], "c": ["C"], "n": "`AbiCloud` provides virtual infrastructure management with cross-hypervisor virtual machine conversion capabilities."}, {"q": "Identify which of the following is a standard protocol for network monitoring and discovery?", "o": ["SNMP", "CMDB", "WMI", "All of the mentioned"], "c": ["D"], "n": "`SNMP`, `CMDB` federation interfaces, and `WMI` are all used in enterprise network monitoring, inventory discovery, and management."}, {"q": "____ is a framework tool for managing cloud infrastructure.", "o": ["IBM Tivoli Service Automation Manager", "Google Service Automation Manager", "Windows Live Hotmail", "None of the mentioned"], "c": ["A"], "n": "IBM Tivoli Service Automation Manager automates the provisioning, orchestration, and lifecycle management of cloud infrastructure."}, {"q": "Identify which of the following is not the feature of Network management systems?", "o": ["Accounting", "Security", "Performance", "None of the mentioned"], "c": ["D"], "n": "The ISO `FCAPS` network management model includes Fault, Configuration, Accounting, Performance, and Security—so all listed options are features."}, {"q": "Choose which of the following area of cloud computing is uniquely troublesome?", "o": ["Auditing", "Data integrity", "e-Discovery for legal compliance", "All of the mentioned"], "c": ["D"], "n": "Multi-tenant shared infrastructure complicates physical auditing, cross-region data integrity verification, and legal e-Discovery."}, {"q": "Choose which of the following service provider provides the highest level of service?", "o": ["SaaS", "PaaS", "IaaS", "None of the mentioned"], "c": ["A"], "n": "`SaaS` sits at the top of the cloud stack, managing everything from physical hardware up to the complete end-user application."}, {"q": "Choose what is a region in `AWS`:", "o": ["A geographical area or collection of data centers", "An isolated logical data center", "End-points for AWS", "None of the mentioned"], "c": ["A"], "n": "An `AWS` Region is a distinct physical geographical area containing multiple isolated Availability Zones (data center clusters)."}, {"q": "Choose the full form of `IAM`:", "o": ["Identity Access Manager", "Identity Access Management", "Information Access Manager", "None of the mentioned"], "c": ["B"], "n": "`IAM` stands for Identity and Access Management, controlling authentication and fine-grained authorization across cloud resources."}];
 
 (function() {
   const LETTERS = ["A", "B", "C", "D"];
   const STORE_THEME = "cc_mcq_theme_v2";
-  const STORE_STATE = "cc_mcq_progress_v2";
+  const CC_STORE_KEY = "cloudComputing_quizState_v1";
 
   // 1. Seeded Misty-Mountain SVG
   function mulberry32(seed) {
@@ -2297,7 +2749,7 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
     return escaped.replace(/`([^`]+)`/g, "<code>$1</code>");
   }
 
-  // 4. Sets & State
+  // 4. Sets, State & Scoped Persistence (cloudComputing_quizState_v1)
   const SETS = [
     { id: "all", label: `All ${QUESTIONS.length}`, start: 0, end: QUESTIONS.length },
     { id: "1-50", label: "1–50", start: 0, end: 50 },
@@ -2306,94 +2758,242 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
   ];
 
   let selectedSetId = "all";
+  let currentView = "home";
+  let fullQuizSnapshot = null;
+  let wrongList = [];
   let state = {
+    mode: "test",
     order: [],
     pos: 0,
     answers: {},
     setName: `All ${QUESTIONS.length}`
   };
 
-  function saveState() {
-    try {
-      localStorage.setItem(STORE_STATE, JSON.stringify(state));
-    } catch (e) {}
+  function isValidIdx(idx) {
+    return Number.isInteger(idx) && idx >= 0 && idx < QUESTIONS.length;
   }
 
-  function loadSavedState() {
+  function normalizeAnswersMap(raw) {
+    const clean = {};
+    if (!raw || typeof raw !== "object") return clean;
+    Object.keys(raw).forEach(k => {
+      const idx = Number(k);
+      const val = raw[k];
+      if (isValidIdx(idx) && LETTERS.includes(val)) {
+        clean[idx] = val;
+      }
+    });
+    return clean;
+  }
+
+  function formatOptionText(qIdx, letter) {
+    const item = QUESTIONS[qIdx];
+    const optIdx = LETTERS.indexOf(letter);
+    const txt = optIdx >= 0 && item.o[optIdx] !== undefined ? item.o[optIdx] : "";
+    return `${letter}. ${txt}`;
+  }
+
+  function formatCorrectAnswer(qIdx) {
+    const item = QUESTIONS[qIdx];
+    return item.c.map(ltr => formatOptionText(qIdx, ltr)).join(" or ");
+  }
+
+  function normalizeWrongList(raw) {
+    if (!Array.isArray(raw)) return [];
+    const seen = new Set();
+    const out = [];
+    raw.forEach(entry => {
+      if (!entry || typeof entry !== "object") return;
+      const qId = Number(entry.questionId);
+      const qIdx = qId - 1;
+      if (!isValidIdx(qIdx) || seen.has(qId)) return;
+      seen.add(qId);
+      out.push({
+        questionId: qId,
+        questionText: typeof entry.questionText === "string" ? entry.questionText : QUESTIONS[qIdx].q,
+        userAnswer: typeof entry.userAnswer === "string" ? entry.userAnswer : "",
+        correctAnswer: typeof entry.correctAnswer === "string" ? entry.correctAnswer : formatCorrectAnswer(qIdx)
+      });
+    });
+    out.sort((a, b) => a.questionId - b.questionId);
+    return out;
+  }
+
+  function sanitizeSnapshot(raw) {
+    if (!raw || typeof raw !== "object" || !Array.isArray(raw.order) || raw.order.length === 0) return null;
+    if (!raw.order.every(isValidIdx)) return null;
+    const order = raw.order.slice();
+    const pos = Math.max(0, Math.min(Number.isInteger(raw.pos) ? raw.pos : 0, order.length - 1));
+    return {
+      order,
+      pos,
+      answers: normalizeAnswersMap(raw.answers),
+      preAnswers: normalizeAnswersMap(raw.preAnswers || raw.answers),
+      setName: typeof raw.setName === "string" && raw.setName ? raw.setName : `All ${order.length}`
+    };
+  }
+
+  function loadSavedBundle() {
     try {
-      const raw = localStorage.getItem(STORE_STATE);
+      const raw = localStorage.getItem(CC_STORE_KEY);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
-      if (
-        parsed &&
-        Array.isArray(parsed.order) &&
-        parsed.order.length > 0 &&
-        parsed.order.every(idx => Number.isInteger(idx) && idx >= 0 && idx < QUESTIONS.length) &&
-        parsed.answers &&
-        typeof parsed.answers === "object"
-      ) {
-        return parsed;
-      }
+      if (!parsed || typeof parsed !== "object") return null;
+      const orderValid = Array.isArray(parsed.order) && parsed.order.every(isValidIdx);
+      const order = orderValid ? parsed.order.slice() : [];
+      const pos = order.length > 0
+        ? Math.max(0, Math.min(Number.isInteger(parsed.pos) ? parsed.pos : 0, order.length - 1))
+        : 0;
+      const mode = parsed.mode === "retake" ? "retake" : "test";
+      const view = parsed.view === "quiz" || parsed.view === "result" ? parsed.view : "home";
+      return {
+        version: 1,
+        view,
+        mode,
+        order,
+        pos,
+        answers: normalizeAnswersMap(parsed.answers),
+        setName: typeof parsed.setName === "string" && parsed.setName ? parsed.setName : `All ${order.length || QUESTIONS.length}`,
+        wrongList: normalizeWrongList(parsed.wrongList),
+        fullQuizSnapshot: sanitizeSnapshot(parsed.fullQuizSnapshot)
+      };
     } catch (e) {}
     return null;
   }
 
-
-  // 4B. Wrong Answers Persistence & Mode Helpers
-  const WRONG_KEY = "cc_mcq_wrong_v1";
-
-  function loadWrongIds() {
+  function hasSavedBundleKey() {
     try {
-      const raw = localStorage.getItem(WRONG_KEY);
-      if (!raw) return [];
-      const arr = JSON.parse(raw);
-      if (!Array.isArray(arr)) return [];
-      const seen = new Set();
-      return arr.filter(i => Number.isInteger(i) && i >= 0 && i < QUESTIONS.length && !seen.has(i) && seen.add(i));
+      return localStorage.getItem(CC_STORE_KEY) !== null;
     } catch (e) {
-      return [];
+      return false;
     }
   }
 
-  let wrongIds = loadWrongIds();
-
-  function saveWrongIds() {
+  function saveState(viewOverride) {
+    if (state.mode === "read") return;
     try {
-      localStorage.setItem(WRONG_KEY, JSON.stringify(wrongIds));
+      const payload = {
+        version: 1,
+        view: viewOverride || currentView || "home",
+        mode: state.mode === "retake" ? "retake" : "test",
+        order: state.order.slice(),
+        pos: state.pos,
+        answers: Object.assign({}, state.answers),
+        setName: state.setName,
+        wrongList: wrongList.map(w => ({
+          questionId: w.questionId,
+          questionText: w.questionText,
+          userAnswer: w.userAnswer,
+          correctAnswer: w.correctAnswer
+        })),
+        fullQuizSnapshot: fullQuizSnapshot
+          ? {
+              order: fullQuizSnapshot.order.slice(),
+              pos: fullQuizSnapshot.pos,
+              answers: Object.assign({}, fullQuizSnapshot.answers),
+              preAnswers: Object.assign({}, fullQuizSnapshot.preAnswers),
+              setName: fullQuizSnapshot.setName
+            }
+          : null
+      };
+      localStorage.setItem(CC_STORE_KEY, JSON.stringify(payload));
     } catch (e) {}
   }
 
-  function recordWrong(qIdx) {
-    if (!wrongIds.includes(qIdx)) {
-      wrongIds.push(qIdx);
-      saveWrongIds();
+  // 4B. Wrong Answers Tracking Helpers
+  function upsertWrong(qIdx, userLetter) {
+    const qId = qIdx + 1;
+    const record = {
+      questionId: qId,
+      questionText: QUESTIONS[qIdx].q,
+      userAnswer: formatOptionText(qIdx, userLetter),
+      correctAnswer: formatCorrectAnswer(qIdx)
+    };
+    const existingIdx = wrongList.findIndex(w => w.questionId === qId);
+    if (existingIdx !== -1) {
+      wrongList[existingIdx] = record;
+    } else {
+      wrongList.push(record);
+      wrongList.sort((a, b) => a.questionId - b.questionId);
     }
   }
 
   function removeWrong(qIdx) {
-    const next = wrongIds.filter(i => i !== qIdx);
-    if (next.length !== wrongIds.length) {
-      wrongIds = next;
-      saveWrongIds();
+    const qId = qIdx + 1;
+    const next = wrongList.filter(w => w.questionId !== qId);
+    if (next.length !== wrongList.length) {
+      wrongList = next;
     }
   }
 
-  function clearWrongIds() {
-    wrongIds = [];
-    saveWrongIds();
+  function clearWrongList() {
+    wrongList = [];
+  }
+
+  function updateWrongBadges() {
+    const count = wrongList.length;
+    const labelText = `${count} Wrong`;
+    const aria = `${count} wrong ${count === 1 ? "answer" : "answers"}. View wrong answers`;
+    const pairs = [
+      { btn: document.getElementById("desktopWrongBadge"), txt: document.getElementById("desktopWrongText") },
+      { btn: document.getElementById("mobileWrongBadge"), txt: document.getElementById("mobileWrongText") }
+    ];
+    pairs.forEach(({ btn, txt }) => {
+      if (!btn || !txt) return;
+      txt.textContent = labelText;
+      btn.classList.toggle("has-wrong", count > 0);
+      btn.setAttribute("aria-label", aria);
+    });
+    const bannerRetakeBtn = document.getElementById("btnRetakeWrongBanner");
+    if (bannerRetakeBtn) {
+      bannerRetakeBtn.disabled = count === 0;
+      bannerRetakeBtn.textContent = count > 0 ? `Retake Wrong (${count})` : "Retake Wrong (0)";
+    }
+    const quizWrongWrap = document.getElementById("quizWrongAction");
+    const quizWrongBtn = document.getElementById("btnQuizRetakeWrong");
+    if (quizWrongWrap && quizWrongBtn) {
+      quizWrongWrap.hidden = state.mode !== "test" || count === 0;
+      quizWrongBtn.textContent = `Retake Wrong Questions (${count})`;
+    }
+    updateHomeWrongUI();
   }
 
   function updateHomeWrongUI() {
     const btnWrong = document.getElementById("btnWrong");
     const hint = document.getElementById("homeHint");
     if (!btnWrong) return;
-    const count = wrongIds.length;
+    const count = wrongList.length;
     btnWrong.disabled = count === 0;
     btnWrong.textContent = count > 0 ? `Test wrong answers (${count})` : "Test wrong answers";
     if (hint) {
       hint.textContent = count > 0
         ? `${count} wrong ${count === 1 ? "answer" : "answers"} saved. Test these again until you get all right.`
         : "This option unlocks after you get any answer wrong in a test.";
+    }
+  }
+
+  function resetProgress() {
+    try {
+      localStorage.removeItem(CC_STORE_KEY);
+    } catch (e) {}
+    closeWrongModal(false);
+    closeDrawer();
+    wrongList = [];
+    fullQuizSnapshot = null;
+    state = {
+      mode: "test",
+      order: [],
+      pos: 0,
+      answers: {},
+      setName: `All ${QUESTIONS.length}`
+    };
+    updateWrongBadges();
+    updateHeaderMetrics();
+    setView("home", { skipSave: true });
+    refreshResumeCard();
+    const hint = document.getElementById("homeHint");
+    if (hint) {
+      hint.textContent = "Progress cleared. This option unlocks after you get any answer wrong in a test.";
     }
   }
 
@@ -2415,10 +3015,12 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
   }
 
   function refreshResumeCard() {
-    const saved = loadSavedState();
+    const saved = loadSavedBundle();
     const card = document.getElementById("resumeCard");
-    if (!saved) {
+    const resetWrap = document.getElementById("homeResetWrap");
+    if (!saved || saved.order.length === 0) {
       card.hidden = true;
+      if (resetWrap) resetWrap.hidden = !hasSavedBundleKey();
       return;
     }
     const total = saved.order.length;
@@ -2431,14 +3033,18 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
         if (QUESTIONS[qIdx].c.includes(pick)) correct++;
       }
     });
-    if (answered === 0 && saved.pos === 0) {
+    if (answered === 0 && saved.pos === 0 && saved.mode !== "retake" && saved.wrongList.length === 0) {
       card.hidden = true;
+      if (resetWrap) resetWrap.hidden = !hasSavedBundleKey();
       return;
     }
-    document.getElementById("resumeSetLabel").textContent = saved.setName || `All ${total}`;
+    document.getElementById("resumeSetLabel").textContent = saved.mode === "retake"
+      ? `Retake Mode (${total} wrong)`
+      : (saved.setName || `All ${total}`);
     document.getElementById("resumeStats").textContent = `${answered} of ${total} answered, ${correct} correct`;
-    document.getElementById("resumeBar").style.width = `${Math.round((answered / total) * 100)}%`;
+    document.getElementById("resumeBar").style.width = `${total > 0 ? Math.round((answered / total) * 100) : 0}%`;
     card.hidden = false;
+    if (resetWrap) resetWrap.hidden = true;
   }
 
   // 6. View Switching
@@ -2448,8 +3054,11 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
     result: document.getElementById("viewResult")
   };
 
-  function setView(name) {
+  function setView(name, opts) {
+    const skipSave = Boolean(opts && opts.skipSave);
+    currentView = name;
     document.body.dataset.v = name;
+    document.body.dataset.quizMode = state.mode || "test";
     const ox = name === "quiz" ? "none" : "";
     document.documentElement.style.overscrollBehaviorX = ox;
     document.body.style.overscrollBehaviorX = ox;
@@ -2457,7 +3066,33 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
       views[k].classList.toggle("active", k === name);
     });
     if (name === "home") {
-      updateHomeWrongUI();
+      if (state.mode === "read") {
+        const saved = loadSavedBundle();
+        if (saved) {
+          wrongList = saved.wrongList;
+          fullQuizSnapshot = saved.fullQuizSnapshot;
+          state = {
+            mode: saved.mode,
+            order: saved.order,
+            pos: saved.pos,
+            answers: saved.answers,
+            setName: saved.setName
+          };
+        } else {
+          state = {
+            mode: "test",
+            order: [],
+            pos: 0,
+            answers: {},
+            setName: `All ${QUESTIONS.length}`
+          };
+        }
+        document.body.dataset.quizMode = state.mode || "test";
+      }
+      if (!skipSave && hasSavedBundleKey()) {
+        saveState("home");
+      }
+      updateWrongBadges();
       refreshResumeCard();
     }
     if (window.__navRecord) window.__navRecord(name);
@@ -2493,6 +3128,7 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
   let pendingSlide = null;
 
   function updateHeaderMetrics() {
+    document.body.dataset.quizMode = state.mode || "test";
     if (state.mode === "read") {
       const total = state.order.length;
       const readText = `Read · ${total}`;
@@ -2500,6 +3136,7 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
       document.getElementById("mobileScore").textContent = readText;
       const pct = total > 0 ? ((state.pos + 1) / total) * 100 : 0;
       document.getElementById("progFill").style.width = `${pct}%`;
+      updateWrongBadges();
       return;
     }
     const { total, answered, correct } = computeStats();
@@ -2508,6 +3145,7 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
     document.getElementById("mobileScore").textContent = scoreText;
     const pct = total > 0 ? (answered / total) * 100 : 0;
     document.getElementById("progFill").style.width = `${pct}%`;
+    updateWrongBadges();
   }
 
   // 9. Build a Single Question Card
@@ -2569,6 +3207,7 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
         } else {
           btn.classList.add("is-dim");
         }
+        if (!isRead) btn.setAttribute("aria-pressed", isPickedOpt ? "true" : "false");
       } else {
         btn.addEventListener("click", () => handleAnswer(orderPos, letter));
       }
@@ -2624,15 +3263,37 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
   function handleAnswer(orderPos, letter) {
     if (state.mode === "read") return;
     const qIdx = state.order[orderPos];
+    if (!isValidIdx(qIdx)) return;
     if (state.answers[qIdx]) return; // Locked answer never changes
     state.answers[qIdx] = letter;
     state.pos = orderPos;
-    if (QUESTIONS[qIdx].c.includes(letter)) {
-      removeWrong(qIdx);
+    const isCorrect = QUESTIONS[qIdx].c.includes(letter);
+
+    if (state.mode === "retake") {
+      if (isCorrect) {
+        removeWrong(qIdx);
+        if (fullQuizSnapshot) {
+          fullQuizSnapshot.answers[qIdx] = letter;
+        }
+      } else {
+        upsertWrong(qIdx, letter);
+        if (fullQuizSnapshot) {
+          if (fullQuizSnapshot.preAnswers && Object.prototype.hasOwnProperty.call(fullQuizSnapshot.preAnswers, qIdx)) {
+            fullQuizSnapshot.answers[qIdx] = fullQuizSnapshot.preAnswers[qIdx];
+          } else {
+            delete fullQuizSnapshot.answers[qIdx];
+          }
+        }
+      }
     } else {
-      recordWrong(qIdx);
+      if (isCorrect) {
+        removeWrong(qIdx);
+      } else {
+        upsertWrong(qIdx, letter);
+      }
     }
-    saveState();
+
+    saveState("quiz");
     updateHeaderMetrics();
     pendingSlide = null;
 
@@ -2647,8 +3308,12 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
   // 10. Render Paginated Slide View (1 MCQ per page)
   function renderQuizView() {
     const isRead = state.mode === "read";
+    const isRetake = state.mode === "retake";
     const fTop = document.getElementById("btnFinish");
     if (fTop) fTop.textContent = isRead ? "Take test" : "Finish";
+
+    const retakeBanner = document.getElementById("retakeBanner");
+    if (retakeBanner) retakeBanner.hidden = !isRetake;
 
     const host = document.getElementById("cardsHost");
     const pager = document.getElementById("mobilePager");
@@ -2677,18 +3342,18 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
   }
 
   function stepQuestion(delta) {
-    if (document.body.dataset.v !== "quiz") return;
+    if (document.body.dataset.v !== "quiz") return false;
     const target = state.pos + delta;
     if (target < 0 || target >= state.order.length) return false;
     pendingSlide = delta > 0 ? "next" : "prev";
     state.pos = target;
-    if (state.mode !== "read") saveState();
+    if (state.mode !== "read") saveState("quiz");
     renderQuizView();
     window.scrollTo({ top: 0, behavior: "smooth" });
     return true;
   }
 
-  // 11. Read / Test / Wrong-Only Flows
+  // 11. Read / Test / Retake Flows
   function startReadMode() {
     const order = [];
     for (let i = 0; i < QUESTIONS.length; i++) {
@@ -2702,7 +3367,7 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
       setName: `Read all ${QUESTIONS.length}`
     };
     pendingSlide = null;
-    setView("quiz");
+    setView("quiz", { skipSave: true });
     renderQuizView();
   }
 
@@ -2715,7 +3380,10 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
     const isFullReset = Boolean(options.resetWrongs) || (!order && setObj.id === SETS[0].id && mode === "test");
 
     if (isFullReset) {
-      clearWrongIds();
+      clearWrongList();
+      fullQuizSnapshot = null;
+    } else if (mode === "test") {
+      fullQuizSnapshot = null;
     }
 
     if (!order) {
@@ -2742,7 +3410,7 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
       setName: name
     };
     pendingSlide = null;
-    saveState();
+    saveState("quiz");
     setView("quiz");
     renderQuizView();
   }
@@ -2764,31 +3432,106 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
     startNewQuiz(order, shuffled ? `${SETS[0].label} (Shuffled)` : SETS[0].label, { mode: "test", resetWrongs: true });
   }
 
-  function startWrongTest() {
-    if (wrongIds.length === 0) return;
-    const order = wrongIds.slice();
-    startNewQuiz(order, `Wrong answers (${order.length})`, { mode: "wrong", resetWrongs: false });
+  function startRetakeMode() {
+    if (wrongList.length === 0) return;
+
+    if (state.mode !== "retake") {
+      if (state.mode === "test" && state.order.length > 0) {
+        fullQuizSnapshot = {
+          order: state.order.slice(),
+          pos: state.pos,
+          answers: Object.assign({}, state.answers),
+          preAnswers: Object.assign({}, state.answers),
+          setName: state.setName || `All ${state.order.length}`
+        };
+      } else {
+        const saved = loadSavedBundle();
+        if (saved && saved.fullQuizSnapshot) {
+          fullQuizSnapshot = saved.fullQuizSnapshot;
+        } else if (saved && saved.mode === "test" && saved.order.length > 0) {
+          fullQuizSnapshot = {
+            order: saved.order.slice(),
+            pos: saved.pos,
+            answers: Object.assign({}, saved.answers),
+            preAnswers: Object.assign({}, saved.answers),
+            setName: saved.setName || `All ${saved.order.length}`
+          };
+        }
+      }
+    }
+
+    const retakeOrder = wrongList.map(w => w.questionId - 1);
+    startNewQuiz(retakeOrder, "Retake Mode – Wrong Questions Only", { mode: "retake", resetWrongs: false });
+  }
+
+  function backToFullQuiz() {
+    if (fullQuizSnapshot && Array.isArray(fullQuizSnapshot.order) && fullQuizSnapshot.order.length > 0) {
+      state = {
+        mode: "test",
+        order: fullQuizSnapshot.order.slice(),
+        pos: Math.max(0, Math.min(fullQuizSnapshot.pos || 0, fullQuizSnapshot.order.length - 1)),
+        answers: Object.assign({}, fullQuizSnapshot.answers),
+        setName: fullQuizSnapshot.setName || `All ${fullQuizSnapshot.order.length}`
+      };
+    } else {
+      const order = [];
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        order.push(i);
+      }
+      state = {
+        mode: "test",
+        order,
+        pos: 0,
+        answers: {},
+        setName: `All ${QUESTIONS.length}`
+      };
+    }
+    fullQuizSnapshot = null;
+    pendingSlide = null;
+    saveState("quiz");
+    setView("quiz");
+    renderQuizView();
   }
 
   document.getElementById("btnRead").addEventListener("click", startReadMode);
   document.getElementById("btnStart").addEventListener("click", () => startNewQuiz());
-  document.getElementById("btnWrong").addEventListener("click", startWrongTest);
+  document.getElementById("btnWrong").addEventListener("click", startRetakeMode);
+  document.getElementById("btnRetakeWrongBanner").addEventListener("click", startRetakeMode);
+  document.getElementById("btnQuizRetakeWrong").addEventListener("click", startRetakeMode);
+  document.getElementById("btnBackToFull").addEventListener("click", backToFullQuiz);
+  document.getElementById("btnResetResume").addEventListener("click", resetProgress);
+  document.getElementById("btnResetHome").addEventListener("click", resetProgress);
 
   document.getElementById("btnResumeContinue").addEventListener("click", () => {
-    const saved = loadSavedState();
-    if (!saved) return startNewQuiz();
-    state = saved;
-    if (!state.mode || state.mode === "read") state.mode = "test";
+    const saved = loadSavedBundle();
+    if (!saved || saved.order.length === 0) return startNewQuiz();
+    wrongList = saved.wrongList;
+    fullQuizSnapshot = saved.fullQuizSnapshot;
+    state = {
+      mode: saved.mode === "retake" ? "retake" : "test",
+      order: saved.order,
+      pos: saved.pos,
+      answers: saved.answers,
+      setName: saved.setName
+    };
     pendingSlide = null;
+    saveState("quiz");
     setView("quiz");
     renderQuizView();
   });
 
   document.getElementById("btnResumeResults").addEventListener("click", () => {
-    const saved = loadSavedState();
-    if (!saved) return;
-    state = saved;
-    if (!state.mode || state.mode === "read") state.mode = "test";
+    const saved = loadSavedBundle();
+    if (!saved || saved.order.length === 0) return;
+    wrongList = saved.wrongList;
+    fullQuizSnapshot = saved.fullQuizSnapshot;
+    state = {
+      mode: saved.mode === "retake" ? "retake" : "test",
+      order: saved.order,
+      pos: saved.pos,
+      answers: saved.answers,
+      setName: saved.setName
+    };
     showResults();
   });
 
@@ -2819,23 +3562,43 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
   document.getElementById("brandBtn").addEventListener("click", () => setView("home"));
 
   // 12. Result Screen
-  function showResults() {
+  function showResults(opts) {
+    const skipSave = Boolean(opts && opts.skipSave);
     closeDrawer();
     const { total, correct, wrong, skipped } = computeStats();
     const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+    const isRetake = state.mode === "retake";
+    const wrongCount = wrongList.length;
 
-    setView("result");
+    if (!skipSave && state.mode !== "read") {
+      saveState("result");
+    }
+    setView("result", { skipSave: true });
+    updateHeaderMetrics();
+
+    const retakeBadge = document.getElementById("retakeResultBadge");
+    const retakeSummary = document.getElementById("retakeResultSummary");
+    if (retakeBadge) retakeBadge.hidden = !isRetake;
+    if (retakeSummary) {
+      retakeSummary.hidden = !isRetake;
+      if (isRetake) {
+        retakeSummary.textContent = `Correct: ${correct} | Still wrong: ${wrongCount}`;
+      }
+    }
+
     document.getElementById("marksTitle").textContent = `${correct} out of ${total} marks`;
     document.getElementById("statCorrect").textContent = correct;
-    document.getElementById("statWrong").textContent = wrong;
+    document.getElementById("statWrong").textContent = isRetake ? wrongCount : wrong;
     document.getElementById("statSkipped").textContent = skipped;
     document.getElementById("statTotal").textContent = total;
 
     let band = "Read all the answers first, then take the test again.";
-    if (wrongIds.length === 0 && pct === 100) {
-      band = state.mode === "wrong"
-        ? "You fixed all the wrong answers. Take the full test again or go back to the menu."
-        : "Full marks. Zero wrong answers.";
+    if (isRetake) {
+      band = wrongCount === 0
+        ? "You fixed all the wrong answers. Head back to the full quiz or menu."
+        : "Some wrong questions remain. Retake the remaining wrong questions or return to the full quiz.";
+    } else if (wrongCount === 0 && pct === 100) {
+      band = "Full marks. Zero wrong answers.";
     } else if (pct >= 85) {
       band = "Good score. Check any missed questions below if needed.";
     } else if (pct >= 70) {
@@ -2876,52 +3639,77 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
     const actionsHost = document.getElementById("resultActions");
     actionsHost.innerHTML = "";
 
-    const wrongCount = wrongIds.length;
+    if (isRetake) {
+      const btnRetakeRem = document.createElement("button");
+      btnRetakeRem.type = "button";
+      btnRetakeRem.id = "btnRetakeRemaining";
+      btnRetakeRem.className = "primary-btn";
+      btnRetakeRem.textContent = "Retake Remaining Wrong Questions";
+      btnRetakeRem.disabled = wrongCount === 0;
+      btnRetakeRem.addEventListener("click", startRetakeMode);
+      actionsHost.appendChild(btnRetakeRem);
 
-    if (wrongCount > 0) {
-      const btnWrongRes = document.createElement("button");
-      btnWrongRes.type = "button";
-      btnWrongRes.className = skipped === 0 ? "primary-btn" : "secondary-btn";
-      btnWrongRes.textContent = `Test wrong answers (${wrongCount})`;
-      btnWrongRes.addEventListener("click", startWrongTest);
-      actionsHost.appendChild(btnWrongRes);
+      const btnBackFull = document.createElement("button");
+      btnBackFull.type = "button";
+      btnBackFull.id = "btnResultBackToFull";
+      btnBackFull.className = wrongCount === 0 ? "primary-btn" : "secondary-btn";
+      btnBackFull.textContent = "Back to Full Quiz";
+      btnBackFull.addEventListener("click", backToFullQuiz);
+      actionsHost.appendChild(btnBackFull);
+    } else {
+      if (wrongCount > 0) {
+        const btnWrongRes = document.createElement("button");
+        btnWrongRes.type = "button";
+        btnWrongRes.className = skipped === 0 ? "primary-btn" : "secondary-btn";
+        btnWrongRes.textContent = `Test wrong answers (${wrongCount})`;
+        btnWrongRes.addEventListener("click", startRetakeMode);
+        actionsHost.appendChild(btnWrongRes);
+      }
+
+      if (skipped > 0) {
+        const btnCont = document.createElement("button");
+        btnCont.type = "button";
+        btnCont.className = "primary-btn";
+        btnCont.textContent = "Continue test";
+        btnCont.addEventListener("click", () => {
+          const firstUnanswered = state.order.findIndex(qIdx => !state.answers[qIdx]);
+          if (firstUnanswered !== -1) state.pos = firstUnanswered;
+          pendingSlide = null;
+          saveState("quiz");
+          setView("quiz");
+          renderQuizView();
+        });
+        actionsHost.appendChild(btnCont);
+      }
+
+      const btnFull = document.createElement("button");
+      btnFull.type = "button";
+      btnFull.className = wrongCount === 0 && skipped === 0 ? "primary-btn" : "secondary-btn";
+      btnFull.textContent = "Take full test again";
+      btnFull.addEventListener("click", startFullTestAgain);
+      actionsHost.appendChild(btnFull);
+
+      const btnReadRes = document.createElement("button");
+      btnReadRes.type = "button";
+      btnReadRes.className = "secondary-btn";
+      btnReadRes.textContent = "Read answers";
+      btnReadRes.addEventListener("click", startReadMode);
+      actionsHost.appendChild(btnReadRes);
+
+      const btnResetRes = document.createElement("button");
+      btnResetRes.type = "button";
+      btnResetRes.className = "secondary-btn";
+      btnResetRes.textContent = "Reset progress";
+      btnResetRes.addEventListener("click", resetProgress);
+      actionsHost.appendChild(btnResetRes);
+
+      const btnMenuRes = document.createElement("button");
+      btnMenuRes.type = "button";
+      btnMenuRes.className = "secondary-btn";
+      btnMenuRes.textContent = "Menu";
+      btnMenuRes.addEventListener("click", () => setView("home"));
+      actionsHost.appendChild(btnMenuRes);
     }
-
-    if (skipped > 0) {
-      const btnCont = document.createElement("button");
-      btnCont.type = "button";
-      btnCont.className = "primary-btn";
-      btnCont.textContent = "Continue test";
-      btnCont.addEventListener("click", () => {
-        const firstUnanswered = state.order.findIndex(qIdx => !state.answers[qIdx]);
-        if (firstUnanswered !== -1) state.pos = firstUnanswered;
-        pendingSlide = null;
-        setView("quiz");
-        renderQuizView();
-      });
-      actionsHost.appendChild(btnCont);
-    }
-
-    const btnFull = document.createElement("button");
-    btnFull.type = "button";
-    btnFull.className = wrongCount === 0 && skipped === 0 ? "primary-btn" : "secondary-btn";
-    btnFull.textContent = "Take full test again";
-    btnFull.addEventListener("click", startFullTestAgain);
-    actionsHost.appendChild(btnFull);
-
-    const btnReadRes = document.createElement("button");
-    btnReadRes.type = "button";
-    btnReadRes.className = "secondary-btn";
-    btnReadRes.textContent = "Read answers";
-    btnReadRes.addEventListener("click", startReadMode);
-    actionsHost.appendChild(btnReadRes);
-
-    const btnMenuRes = document.createElement("button");
-    btnMenuRes.type = "button";
-    btnMenuRes.className = "secondary-btn";
-    btnMenuRes.textContent = "Menu";
-    btnMenuRes.addEventListener("click", () => setView("home"));
-    actionsHost.appendChild(btnMenuRes);
 
     // Missed Review Cards
     const missedOrder = state.order.filter(qIdx => {
@@ -2930,8 +3718,8 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
     });
 
     const missedSection = document.getElementById("missedSection");
-    const missedList = document.getElementById("missedList");
-    missedList.innerHTML = "";
+    const missedListEl = document.getElementById("missedList");
+    missedListEl.innerHTML = "";
 
     if (missedOrder.length === 0) {
       missedSection.hidden = true;
@@ -2975,9 +3763,200 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
 
         frag.appendChild(card);
       });
-      missedList.appendChild(frag);
+      missedListEl.appendChild(frag);
     }
   }
+
+  // 12B. Wrong Answers Pop-up Card (Accessible Dialog + Focus Trap)
+  const wrongModalBackdrop = document.getElementById("wrongModalBackdrop");
+  const wrongModal = document.getElementById("wrongModal");
+  let wrongModalTrigger = null;
+  let wrongModalCloseTimer = 0;
+
+  function isWrongModalOpen() {
+    return Boolean(wrongModalBackdrop && wrongModalBackdrop.classList.contains("open"));
+  }
+
+  function getModalFocusableElements() {
+    if (!wrongModal) return [];
+    const selector = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    return Array.from(wrongModal.querySelectorAll(selector)).filter(el => el.offsetParent !== null || el === document.activeElement);
+  }
+
+  function jumpToQuestionFromModal(qIdx) {
+    closeWrongModal(false);
+    if (!isValidIdx(qIdx)) return;
+
+    if (state.mode === "read") {
+      const saved = loadSavedBundle();
+      if (saved && saved.order.length > 0) {
+        wrongList = saved.wrongList;
+        fullQuizSnapshot = saved.fullQuizSnapshot;
+        state = {
+          mode: saved.mode === "retake" ? "retake" : "test",
+          order: saved.order,
+          pos: saved.pos,
+          answers: saved.answers,
+          setName: saved.setName
+        };
+      } else {
+        const order = [];
+        for (let i = 0; i < QUESTIONS.length; i++) order.push(i);
+        state = { mode: "test", order, pos: 0, answers: {}, setName: `All ${QUESTIONS.length}` };
+      }
+    }
+
+    let targetPos = state.order.indexOf(qIdx);
+    if (targetPos === -1) {
+      if (state.mode === "retake" && fullQuizSnapshot) {
+        backToFullQuiz();
+        targetPos = state.order.indexOf(qIdx);
+      }
+      if (targetPos === -1) {
+        const order = [];
+        for (let i = 0; i < QUESTIONS.length; i++) order.push(i);
+        state.mode = "test";
+        state.order = order;
+        state.setName = `All ${QUESTIONS.length}`;
+        targetPos = qIdx;
+      }
+    }
+
+    state.pos = Math.max(0, targetPos);
+    pendingSlide = null;
+    saveState("quiz");
+    setView("quiz");
+    renderQuizView();
+
+    const card = document.querySelector("#cardsHost .q-card");
+    if (card) {
+      card.setAttribute("tabindex", "-1");
+      card.focus({ preventScroll: true });
+    }
+  }
+
+  function renderWrongModal() {
+    const count = wrongList.length;
+    const sub = document.getElementById("wrongModalSub");
+    const body = document.getElementById("wrongModalBody");
+    const btnRetake = document.getElementById("btnModalRetake");
+
+    if (sub) {
+      sub.textContent = count === 0
+        ? "0 questions wrong"
+        : (count === 1 ? "You got 1 question wrong" : `You got ${count} questions wrong`);
+    }
+    if (btnRetake) {
+      btnRetake.disabled = count === 0;
+    }
+
+    body.innerHTML = "";
+    if (count === 0) {
+      const empty = document.createElement("p");
+      empty.className = "wrong-empty";
+      empty.textContent = "No wrong answers yet 🎉";
+      body.appendChild(empty);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    wrongList.forEach(entry => {
+      const itemBtn = document.createElement("button");
+      itemBtn.type = "button";
+      itemBtn.className = "wrong-item";
+
+      const top = document.createElement("div");
+      top.className = "wrong-item-top";
+      const num = document.createElement("span");
+      num.className = "wrong-item-num";
+      num.textContent = `Question ${entry.questionId}`;
+      const jump = document.createElement("span");
+      jump.className = "wrong-item-jump";
+      jump.textContent = "Jump →";
+      top.appendChild(num);
+      top.appendChild(jump);
+      itemBtn.appendChild(top);
+
+      const qText = document.createElement("p");
+      qText.className = "wrong-item-q";
+      qText.innerHTML = formatRichText(entry.questionText);
+      itemBtn.appendChild(qText);
+
+      const ansWrap = document.createElement("div");
+      ansWrap.className = "wrong-item-ans";
+
+      const yourLine = document.createElement("span");
+      yourLine.className = "wrong-item-your";
+      yourLine.innerHTML = `Your answer: ${formatRichText(entry.userAnswer)}`;
+      ansWrap.appendChild(yourLine);
+
+      const okLine = document.createElement("span");
+      okLine.className = "wrong-item-correct";
+      okLine.innerHTML = `Correct answer: ${formatRichText(entry.correctAnswer)}`;
+      ansWrap.appendChild(okLine);
+
+      itemBtn.appendChild(ansWrap);
+      itemBtn.addEventListener("click", () => jumpToQuestionFromModal(entry.questionId - 1));
+      frag.appendChild(itemBtn);
+    });
+    body.appendChild(frag);
+  }
+
+  function openWrongModal(triggerEl) {
+    if (!wrongModalBackdrop || !wrongModal) return;
+    closeDrawer();
+    clearTimeout(wrongModalCloseTimer);
+    wrongModalTrigger = triggerEl || document.activeElement;
+    renderWrongModal();
+    wrongModalBackdrop.hidden = false;
+    wrongModalBackdrop.setAttribute("aria-hidden", "false");
+    void wrongModalBackdrop.offsetWidth;
+    wrongModalBackdrop.classList.add("open");
+    document.body.classList.add("modal-open");
+    const closeBtn = document.getElementById("btnCloseWrongX");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeWrongModal(restoreFocus) {
+    if (!wrongModalBackdrop) return;
+    const wasOpen = isWrongModalOpen() || !wrongModalBackdrop.hidden;
+    wrongModalBackdrop.classList.remove("open");
+    wrongModalBackdrop.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    clearTimeout(wrongModalCloseTimer);
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      wrongModalBackdrop.hidden = true;
+    } else {
+      wrongModalCloseTimer = setTimeout(() => {
+        if (!isWrongModalOpen()) wrongModalBackdrop.hidden = true;
+      }, 190);
+    }
+    if (wasOpen && restoreFocus !== false && wrongModalTrigger && typeof wrongModalTrigger.focus === "function") {
+      wrongModalTrigger.focus();
+    }
+  }
+
+  const desktopWrongBadge = document.getElementById("desktopWrongBadge");
+  const mobileWrongBadge = document.getElementById("mobileWrongBadge");
+  if (desktopWrongBadge) {
+    desktopWrongBadge.addEventListener("click", () => openWrongModal(desktopWrongBadge));
+  }
+  if (mobileWrongBadge) {
+    mobileWrongBadge.addEventListener("click", () => openWrongModal(mobileWrongBadge));
+  }
+  document.getElementById("btnCloseWrongX").addEventListener("click", () => closeWrongModal(true));
+  document.getElementById("btnModalClose").addEventListener("click", () => closeWrongModal(true));
+  document.getElementById("btnModalRetake").addEventListener("click", () => {
+    if (wrongList.length === 0) return;
+    closeWrongModal(false);
+    startRetakeMode();
+  });
+  wrongModalBackdrop.addEventListener("click", e => {
+    if (e.target === wrongModalBackdrop) {
+      closeWrongModal(true);
+    }
+  });
 
   // 13. Questions Drawer
   const drawer = document.getElementById("drawer");
@@ -3006,7 +3985,7 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
       btn.addEventListener("click", () => {
         pendingSlide = orderPos > state.pos ? "next" : (orderPos < state.pos ? "prev" : null);
         state.pos = orderPos;
-        if (!isRead) saveState();
+        if (!isRead) saveState("quiz");
         closeDrawer();
         renderQuizView();
       });
@@ -3031,6 +4010,36 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
 
   // 14. Keyboard, Swipe, Drag & Touchpad Horizontal Slide Gestures
   document.addEventListener("keydown", e => {
+    if (isWrongModalOpen()) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeWrongModal(true);
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = getModalFocusableElements();
+        if (focusables.length === 0) {
+          e.preventDefault();
+          wrongModal.focus();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !wrongModal.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last || !wrongModal.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+      return;
+    }
+
     if (e.key === "Escape" && drawer.classList.contains("open")) {
       closeDrawer();
       return;
@@ -3060,7 +4069,7 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
     if (!stage || !dragTarget) return;
 
     const reducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isQuizActive = () => document.body.dataset.v === "quiz" && !drawer.classList.contains("open");
+    const isQuizActive = () => document.body.dataset.v === "quiz" && !drawer.classList.contains("open") && !isWrongModalOpen();
     const getCard = () => stage.querySelector(".q-card");
     const canStep = delta => {
       const t = state.pos + delta;
@@ -3197,7 +4206,7 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
       if (!isQuizActive()) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const tgt = e.target && e.target.nodeType === 1 ? e.target : null;
-      if (tgt && tgt.closest("#subjSidebar, #questionDrawer, input, textarea, select")) return;
+      if (tgt && tgt.closest("#subjSidebar, #questionDrawer, #drawer, #wrongModal, input, textarea, select")) return;
 
       const unit = e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? window.innerWidth : 1);
       let dx = e.deltaX * unit;
@@ -3364,7 +4373,7 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
     }
 
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape" && document.body.classList.contains("sb-open")) {
+      if (e.key === "Escape" && !isWrongModalOpen() && document.body.classList.contains("sb-open")) {
         setSidebarOpen(false);
       }
     });
@@ -3432,11 +4441,37 @@ const QUESTIONS = [{"q": "Identify which of the following is an essential concep
     syncNavBtns();
   })();
 
-  // Init
-  buildMountainScene();
-  updateHomeWrongUI();
-  renderSetChips();
-  refreshResumeCard();
+  // Init & Restore State
+  function restoreOnLoad() {
+    buildMountainScene();
+    renderSetChips();
+    const saved = loadSavedBundle();
+    if (saved) {
+      wrongList = saved.wrongList;
+      fullQuizSnapshot = saved.fullQuizSnapshot;
+      state = {
+        mode: saved.mode === "retake" ? "retake" : "test",
+        order: saved.order,
+        pos: saved.pos,
+        answers: saved.answers,
+        setName: saved.setName
+      };
+      if (saved.view === "quiz" && state.order.length > 0) {
+        setView("quiz", { skipSave: true });
+        renderQuizView();
+        return;
+      }
+      if (saved.view === "result" && state.order.length > 0) {
+        showResults({ skipSave: true });
+        return;
+      }
+    }
+    setView("home", { skipSave: true });
+    updateWrongBadges();
+    refreshResumeCard();
+  }
+
+  restoreOnLoad();
 })();
 </script>
 </body>

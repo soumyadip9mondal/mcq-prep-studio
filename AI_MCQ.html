@@ -1932,6 +1932,414 @@ body[data-v="home"] .sticky-top > header {
   }
 }
 
+/* Artificial Intelligence Scoped: Wrong Counter, Modal, Retake Mode & Reset */
+.wrong-badge {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surf2);
+  border: 1px solid var(--line-strong);
+  color: var(--mut);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.wrong-badge:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.wrong-badge:focus-visible,
+.wrong-modal-close:focus-visible,
+.wrong-item:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.wrong-badge.has-wrong {
+  background: var(--badbg);
+  border-color: var(--bad-line);
+  color: var(--bad);
+}
+
+.wrong-badge.has-wrong:hover {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.wrong-badge-icon {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mobile-pills-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (min-width: 641px) {
+  .mobile-pills-group {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar-left .score-pill,
+  .topbar-left .wrong-badge {
+    display: none;
+  }
+  .mobile-pills-group {
+    margin-right: auto;
+  }
+  .mobile-score-slot {
+    margin-right: 0;
+  }
+  .mobile-wrong-slot {
+    padding: 4px 10px;
+    font-size: 12.5px;
+  }
+}
+
+body[data-v="home"] .wrong-badge,
+body[data-quiz-mode="read"] .wrong-badge {
+  display: none !important;
+}
+
+.opt-tile.is-correct:hover {
+  background: var(--okbg);
+  border-color: var(--ok-line);
+}
+
+.opt-tile.is-wrong:hover {
+  background: var(--badbg);
+  border-color: var(--bad-line);
+}
+
+.retake-banner[hidden],
+.retake-result-badge[hidden],
+.retake-result-summary[hidden],
+.quiz-wrong-action[hidden],
+.home-reset-wrap[hidden] {
+  display: none !important;
+}
+
+.retake-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surf);
+  border: 1px solid var(--line-strong);
+}
+
+.retake-banner-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.retake-label,
+.retake-result-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surf2);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.retake-result-badge {
+  margin-bottom: 14px;
+}
+
+.retake-back-btn,
+.retake-wrong-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.quiz-wrong-action {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.quiz-wrong-action .secondary-btn {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 13.5px;
+}
+
+.retake-result-summary {
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-reset-wrap {
+  margin-top: 12px;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.wrong-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.wrong-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: var(--overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.wrong-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wrong-modal {
+  width: min(560px, 100%);
+  max-height: min(82vh, 720px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surf);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  transform: scale(0.96) translateY(8px);
+  opacity: 0;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+  outline: none;
+}
+
+.wrong-modal-backdrop.open .wrong-modal {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.wrong-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wrong-modal-title {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.wrong-modal-sub {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+
+.wrong-modal-close {
+  appearance: none;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surf2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.wrong-modal-close:hover {
+  background: var(--acc2);
+  border-color: var(--ink);
+}
+
+.wrong-modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wrong-empty {
+  margin: 24px 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.wrong-item {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surf2);
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.wrong-item:hover {
+  border-color: var(--ink);
+  background: var(--surf);
+}
+
+.wrong-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wrong-item-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.wrong-item-jump {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.wrong-item-q {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wrong-item-ans {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.wrong-item-your {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.wrong-item-correct {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.wrong-modal-foot {
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.wrong-modal-retake {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .wrong-modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .wrong-modal {
+    width: 100%;
+    max-height: 85dvh;
+    border-radius: 16px 16px 0 0;
+    border-bottom: none;
+    transform: translateY(24px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .wrong-modal-backdrop.open .wrong-modal {
+    transform: translateY(0);
+  }
+  .wrong-modal-head {
+    padding: 16px 16px 12px;
+  }
+  .wrong-modal-body {
+    padding: 12px 16px;
+  }
+  .wrong-modal-foot {
+    padding: 12px 16px;
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .wrong-modal-foot button {
+    width: 100%;
+    min-height: 46px;
+  }
+}
+
 </style>
 </head>
 <body data-v="home">
@@ -2004,10 +2412,20 @@ body[data-v="home"] .sticky-top > header {
       </div>
       <button type="button" class="brand" id="brandBtn">Artificial Intelligence</button>
       <span class="score-pill" id="desktopScore">0 / 0</span>
+      <button type="button" class="wrong-badge" id="desktopWrongBadge" aria-label="0 wrong answers. View wrong answers" aria-haspopup="dialog">
+        <span class="wrong-badge-icon" aria-hidden="true">✕</span>
+        <span id="desktopWrongText">0 Wrong</span>
+      </button>
     </div>
     <div class="topbar-right">
       <div class="nav-actions">
-        <span class="score-pill mobile-score-slot" id="mobileScore">0 / 0</span>
+        <div class="mobile-pills-group">
+          <span class="score-pill mobile-score-slot" id="mobileScore">0 / 0</span>
+          <button type="button" class="wrong-badge mobile-wrong-slot" id="mobileWrongBadge" aria-label="0 wrong answers. View wrong answers" aria-haspopup="dialog">
+            <span class="wrong-badge-icon" aria-hidden="true">✕</span>
+            <span id="mobileWrongText">0 Wrong</span>
+          </button>
+        </div>
         <button type="button" class="ghost-btn" id="btnQuestions">Questions</button>
         <button type="button" class="ghost-btn" id="btnFinish">Finish</button>
         <button type="button" class="ghost-btn" id="btnMenu">Menu</button>
@@ -2062,7 +2480,11 @@ body[data-v="home"] .sticky-top > header {
         <div class="resume-actions">
           <button type="button" class="primary-btn" id="btnResumeContinue" style="min-height:44px;padding:0 20px;font-size:14px;">Continue</button>
           <button type="button" class="secondary-btn" id="btnResumeResults">See results</button>
+          <button type="button" class="secondary-btn" id="btnResetResume">Reset progress</button>
         </div>
+      </div>
+      <div class="home-reset-wrap" id="homeResetWrap" hidden>
+        <button type="button" class="secondary-btn" id="btnResetHome">Reset progress</button>
       </div>
 
 
@@ -2110,6 +2532,13 @@ body[data-v="home"] .sticky-top > header {
   <!-- Quiz View -->
   <section class="view" id="viewQuiz" aria-label="Quiz questions">
     <div class="quiz-wrap">
+      <div class="retake-banner" id="retakeBanner" hidden>
+        <span class="retake-label" id="retakeBannerLabel">Retake Mode – Wrong Questions Only</span>
+        <div class="retake-banner-actions">
+          <button type="button" class="primary-btn retake-wrong-btn" id="btnRetakeWrongBanner">Retake Wrong</button>
+          <button type="button" class="secondary-btn retake-back-btn" id="btnBackToFull">Back to Full Quiz</button>
+        </div>
+      </div>
       <div class="cards-stack" id="cardsHost"></div>
       <div class="mobile-pager" id="mobilePager" hidden>
         <button type="button" class="secondary-btn" id="btnPrev">Previous</button>
@@ -2117,6 +2546,9 @@ body[data-v="home"] .sticky-top > header {
         <button type="button" class="primary-btn" id="btnNext" style="min-height:44px;padding:0 20px;font-size:14px;">Next</button>
       </div>
       <p class="slide-hint">Use Next and Previous, arrow keys, or swipe (touch or touchpad) left and right to change questions.</p>
+      <div class="quiz-wrong-action" id="quizWrongAction" hidden>
+        <button type="button" class="secondary-btn" id="btnQuizRetakeWrong">Retake Wrong Questions</button>
+      </div>
       <div class="desktop-finish-wrap" id="desktopFinishWrap">
         <button type="button" class="primary-btn" id="btnFinishBottom">Finish and see marks</button>
       </div>
@@ -2127,6 +2559,7 @@ body[data-v="home"] .sticky-top > header {
   <section class="view" id="viewResult" aria-label="Quiz results">
     <div class="result-wrap">
       <div class="result-card">
+        <div class="retake-result-badge" id="retakeResultBadge" hidden>Retake Mode – Wrong Questions Only</div>
         <div class="ring-box">
           <svg viewBox="0 0 164 164" aria-hidden="true">
             <circle class="ring-bg" cx="82" cy="82" r="70"></circle>
@@ -2135,6 +2568,7 @@ body[data-v="home"] .sticky-top > header {
           <div class="ring-label" id="ringPct">0%</div>
         </div>
         <h2 class="marks-title" id="marksTitle">0 out of 223 marks</h2>
+        <p class="retake-result-summary" id="retakeResultSummary" hidden></p>
         <p class="band-line" id="bandLine"></p>
         <div class="stat-grid">
           <div class="stat-tile ok">
@@ -2181,13 +2615,31 @@ body[data-v="home"] .sticky-top > header {
   <div class="drawer-grid" id="drawerGrid"></div>
 </aside>
 
+<!-- Wrong Answers Pop-up Card -->
+<div class="wrong-modal-backdrop" id="wrongModalBackdrop" hidden aria-hidden="true">
+  <div class="wrong-modal" id="wrongModal" role="dialog" aria-modal="true" aria-labelledby="wrongModalTitle" tabindex="-1">
+    <div class="wrong-modal-head">
+      <div>
+        <h2 class="wrong-modal-title" id="wrongModalTitle">Wrong Answers</h2>
+        <p class="wrong-modal-sub" id="wrongModalSub">You got 0 questions wrong</p>
+      </div>
+      <button type="button" class="wrong-modal-close" id="btnCloseWrongX" aria-label="Close wrong answers">✕</button>
+    </div>
+    <div class="wrong-modal-body" id="wrongModalBody"></div>
+    <div class="wrong-modal-foot">
+      <button type="button" class="primary-btn wrong-modal-retake" id="btnModalRetake">Retake Wrong Questions</button>
+      <button type="button" class="secondary-btn" id="btnModalClose">Close</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["To solve artificial problems", "To extract scientific causes", "To explain various sorts of intelligence", "To solve real-world problems"], "c": ["C"], "n": "Artificial Intelligence fundamentally aims to understand, model, and explain different forms of intelligent behavior in computational terms."}, {"q": "Choose the definition of Artificial Intelligence (`AI`).", "o": ["The simulation of human intelligence processes by machines.", "The programming of computers to perform specific tasks.", "The analysis of data to derive meaningful insights.", "The automation of routine tasks."], "c": ["A"], "n": "`AI` is defined as the simulation of human cognitive processes—such as learning, reasoning, perception, and self-correction—by computer systems."}, {"q": "Select a characteristic of intelligent agents in `AI`.", "o": ["Learning and adapting from experiences.", "Following pre-defined rules without adaptation.", "Processing data in a sequential manner.", "Conducting tasks without any programming."], "c": ["A"], "n": "Intelligent agents perceive their environment, act autonomously, and learn from past experience to improve future performance."}, {"q": "Choose an example of a problem that an `AI` agent can formulate.", "o": ["Conducting a survey and analyzing the results.", "Sorting a list of names in alphabetical order.", "Solving simple arithmetic problems.", "Chess game strategy optimization"], "c": ["D"], "n": "Optimizing chess strategy involves vast adversarial state-space search and heuristic evaluation, unlike deterministic sorting or basic arithmetic."}, {"q": "Select a fundamental concept in `AI` related to problem-solving.", "o": ["Search algorithms and heuristics.", "Data storage and retrieval.", "Basic arithmetic operations.", "Data visualization techniques."], "c": ["A"], "n": "Classical `AI` problem-solving formulates tasks as state spaces and uses uninformed or heuristic search algorithms to find paths to goal states."}, {"q": "Choose an aspect that distinguishes `AI` from traditional programming.", "o": ["The ability to learn and improve performance.", "Strict adherence to predetermined algorithms.", "The reliance on manual input for execution.", "The focus on specific, well-defined tasks."], "c": ["A"], "n": "Traditional software follows static hardcoded rules, whereas `AI` systems adapt their behavior and improve accuracy from data and experience."}, {"q": "Select a key challenge in `AI` related to data processing.", "o": ["Handling and analyzing large volumes of data.", "Designing efficient algorithms.", "Securing data during storage and transmission.", "Extracting data from physical sources."], "c": ["A"], "n": "Modern `AI` models require ingesting, cleaning, and processing massive high-dimensional datasets efficiently."}, {"q": "Choose a significant application of `AI` in real-world scenarios.", "o": ["Natural language processing for automated translations.", "Spreadsheet management and data organization.", "Basic image editing and enhancement.", "Web browsing and information retrieval."], "c": ["A"], "n": "Machine translation via Natural Language Processing (`NLP`) is a flagship real-world `AI` application requiring contextual language understanding."}, {"q": "Select the correct term for representing a problem in `AI` using states and transitions.", "o": ["Machine Learning", "State Space Search", "Neural Networks", "Deep Learning"], "c": ["B"], "n": "State Space Search models a problem as a directed graph of states connected by valid operator transitions from an initial state to a goal state."}, {"q": "Choose a characteristic that distinguishes strong `AI` from narrow `AI`.", "o": ["Generalized understanding and reasoning across domains.", "Specialized performance in a specific task or domain.", "Reliance on human intervention for decision-making.", "Low computational resource requirements."], "c": ["A"], "n": "Strong `AI` (`AGI`) exhibits broad, human-level reasoning across arbitrary domains, whereas narrow `AI` excels only at a single specialized task."}, {"q": "Select a skill crucial for `AI` practitioners to excel in the field.", "o": ["Problem-solving and critical thinking.", "Basic data entry and clerical tasks.", "Social media management and engagement.", "Conducting routine maintenance on computer hardware."], "c": ["A"], "n": "Formulating abstractions, selecting algorithms, and evaluating model behavior require strong analytical problem-solving and critical thinking."}, {"q": "Identify a characteristic of Breadth-First Search (`BFS`).", "o": ["Complete", "Optimal", "Admissible", "Heuristic"], "c": ["A"], "n": "`BFS` explores level by level and is guaranteed to find a solution if one exists (complete) whenever the branching factor is finite; it is optimal only when step costs are uniform."}, {"q": "Select an advantage of Depth-First Search (`DFS`).", "o": ["Less memory usage", "Complete", "Optimal", "Admissible"], "c": ["A"], "n": "`DFS` stores only a single path from the root to the current node plus unexpanded siblings, requiring linear `O(bm)` space instead of exponential `O(b^d)` memory."}, {"q": "Identify a drawback of Breadth-First Search (`BFS`).", "o": ["Memory usage", "Completeness", "Optimality", "Heuristics"], "c": ["A"], "n": "`BFS` keeps every generated frontier node in memory, causing exponential `O(b^d)` space consumption as search depth grows."}, {"q": "Select a characteristic of Depth-First Search (`DFS`).", "o": ["Non-optimal", "Complete", "Admissible", "Heuristic"], "c": ["A"], "n": "`DFS` returns the first goal node encountered along the leftmost branch regardless of path depth or cost, so it is non-optimal."}, {"q": "Identify an appropriate problem for Breadth-First Search (`BFS`).", "o": ["Finding the shortest path in a maze", "Finding a solution with the fewest steps", "Finding a good approximation to the goal state", "Finding the highest cost path"], "c": ["B"], "n": "Because `BFS` expands nodes strictly in order of depth, the first goal reached is guaranteed to require the fewest steps (edges)."}, {"q": "Select a scenario that is related with Depth-First Search (`DFS`).", "o": ["Maze traversal", "Decision-making", "Solving puzzles", "Pathfinding"], "c": ["A"], "n": "`DFS` naturally models exploring a single corridor of a maze as deeply as possible and backtracking only upon hitting dead ends."}, {"q": "Identify a suitable problem of Uniform-Cost Search (`UCS`).", "o": ["Shortest path problem", "Puzzle solving", "Route planning", "Maze traversal"], "c": ["A"], "n": "`UCS` expands nodes in order of lowest cumulative path cost `g(n)`, guaranteeing the minimum-cost shortest path in weighted graphs."}, {"q": "Predict a limitation of Uniform-Cost Search (`UCS`).", "o": ["Exploration may be slow", "Completeness", "Optimality", "Heuristics"], "c": ["A"], "n": "Without a heuristic to guide search toward the goal, `UCS` explores outward in all directions uniformly, making exploration slow on large graphs."}, {"q": "Identify a characteristic of Depth-Limited Search (`DLS`).", "o": ["Incomplete", "Optimal", "Heuristic", "Memory-efficient"], "c": ["A"], "n": "`DLS` truncates search at a fixed cutoff depth `l`, making it incomplete whenever the shallowest goal lies deeper than `l`."}, {"q": "Predict a scenario for Iterative Deepening Depth-First Search (`IDDFS`).", "o": ["Solving puzzles", "Graph traversal", "Pathfinding", "Decision-making"], "c": ["B"], "n": "`IDDFS` combines `DFS`'s linear memory footprint with `BFS`'s completeness, making it well-suited for traversing large state-space graphs of unknown depth."}, {"q": "Identify a suitable problem for Depth-Limited Search (`DLS`).", "o": ["Puzzle solving", "Shortest path", "Decision-making", "Heuristic search"], "c": ["A"], "n": "`DLS` works well on bounded-depth puzzles where a known upper bound on solution depth prevents infinite descent."}, {"q": "Predict an advantage of Depth-Limited Search (`DLS`) over Depth-First Search (`DFS`).", "o": ["More memory efficient", "Complete", "Optimal", "Admissible"], "c": ["A"], "n": "By bounding recursion depth to `l`, `DLS` caps stack memory at `O(bl)` and avoids unbounded descent; none of (B), (C), or (D) holds for `DLS`."}, {"q": "Identify the main objective of the Minimax algorithm:", "o": ["To minimize both players' scores", "To minimize the maximum possible loss", "To maximize random outcomes", "To eliminate losing states completely"], "c": ["B"], "n": "In zero-sum adversarial games, Minimax chooses moves that minimize the worst-case (maximum) loss assuming an optimal opponent."}, {"q": "Predict a situation for the advantage of Bidirectional Search.", "o": ["Maze traversal", "Shortest path", "Puzzles", "Decision-making"], "c": ["B"], "n": "Searching simultaneously forward from the start and backward from a known goal finds shortest paths much faster when both endpoints are explicit."}, {"q": "Identify a characteristic of Depth-First Iterative Deepening (`DFID`).", "o": ["Completeness", "Optimality", "Memory efficiency", "Heuristic usage"], "c": ["A"], "n": "By incrementally increasing the depth limit `0, 1, 2, ...`, `DFID` is guaranteed to find a shallowest goal whenever branching factor is finite (complete)."}, {"q": "Identify the game where Minimax is classically used:", "o": ["Sudoku", "Tic Tac Toe", "8-Puzzle", "Maze Solving"], "c": ["B"], "n": "Tic Tac Toe is a classic two-player, deterministic, zero-sum game whose small game tree can be solved completely with Minimax."}, {"q": "Identify an appropriate problem for Bidirectional Search.", "o": ["Shortest path", "Puzzle solving", "Route planning", "Graph traversal"], "c": ["A"], "n": "Bidirectional search excels at finding shortest paths between a single start state and a single explicit goal state."}, {"q": "Predict a benefit of Bidirectional Search compared to other algorithms.", "o": ["Reduced search space", "Completeness", "Optimality", "Heuristics"], "c": ["A"], "n": "Meeting in the middle reduces time and space complexity from `O(b^d)` down to `O(b^(d/2))`, dramatically shrinking the explored search space."}, {"q": "Identify a characteristic of Depth-First Branch and Bound.", "o": ["Optimal solution", "Memory efficiency", "Heuristic usage", "Admissibility"], "c": ["A"], "n": "Depth-First Branch and Bound (`DFBnB`) tracks the best solution cost found so far as an upper bound, pruning worse branches to guarantee an optimal solution."}, {"q": "Predict a scenario for Depth-First Branch and Bound.", "o": ["Puzzle solving", "Decision-making", "Route planning", "Graph traversal"], "c": ["A"], "n": "`DFBnB` is widely applied to combinatorial puzzle solving and optimization problems where lower bounds prune suboptimal partial paths."}, {"q": "Identify a drawback of Depth-First Branch and Bound.", "o": ["Memory usage", "Non-optimality", "Incompleteness", "Heuristics"], "c": ["C"], "n": "Because `DFBnB` explores depth-first without a depth cutoff, it can diverge along infinite branches and is incomplete on infinite state spaces."}, {"q": "Predict a suitable problem for Uniform-Cost Search (`UCS`).", "o": ["Graph traversal", "Maze solving", "Decision-making", "Heuristic search"], "c": ["B"], "n": "`UCS` finds minimum-cost paths through weighted mazes or grids where movement steps carry varying traversal costs."}, {"q": "Identify a characteristic of `A*` search.", "o": ["Admissible heuristic", "Optimality", "Memory efficiency", "Breadth-First"], "c": ["A"], "n": "`A*` evaluates `f(n) = g(n) + h(n)` using an admissible heuristic `h(n)` that never overestimates true remaining cost."}, {"q": "Predict a limitation of `A*` search.", "o": ["Heuristic selection", "Completeness", "Optimality", "Breadth-First"], "c": ["A"], "n": "`A*`'s efficiency depends heavily on designing a strong, admissible heuristic; weak heuristics degrade performance toward uninformed search."}, {"q": "Identify a scenario for the effectiveness of Greedy Best-First Search.", "o": ["Heuristic search", "Maze solving", "Puzzle solving", "Decision-making"], "c": ["A"], "n": "Greedy Best-First Search relies entirely on a heuristic function `h(n)` to expand nodes that appear closest to the goal."}, {"q": "Predict a scenario for Best-First Search that may not perform optimally.", "o": ["Misleading heuristic", "Memory usage", "Completeness", "Breadth-First"], "c": ["A"], "n": "Because Best-First Search prioritizes `h(n)` without accounting for path cost `g(n)`, a misleading heuristic lures it down costly or dead-end paths."}, {"q": "Identify a problem well-suited for Greedy Best-First Search.", "o": ["Heuristic search", "Pathfinding", "Decision-making", "Graph traversal"], "c": ["B"], "n": "Greedy Best-First Search quickly finds fast (though not necessarily shortest) routes in geometric pathfinding using straight-line distance heuristics."}, {"q": "Predict a limitation of Greedy Best-First Search.", "o": ["Lack of optimality", "Memory usage", "Completeness", "Heuristic usage"], "c": ["A"], "n": "Ignoring cumulative path cost `g(n)` means Greedy Best-First Search frequently returns suboptimal paths."}, {"q": "Identifying a scenario for Hill Climbing is effective.", "o": ["Local search", "Optimization", "Decision-making", "Puzzle solving"], "c": ["A"], "n": "Hill Climbing is a memory-light local search method that iteratively moves to a higher-valued neighboring state."}, {"q": "Predict a limitation of Hill Climbing.", "o": ["Local optima trap", "Global optimality", "Completeness", "Memory usage"], "c": ["A"], "n": "Because Hill Climbing only accepts strictly improving neighbors, it halts at local peaks, plateaus, or ridges short of the global optimum."}, {"q": "Choose the heuristic that estimates the cost from the current state to the goal.", "o": ["Manhattan Distance", "Euclidean Distance", "Hamming Distance", "Chebyshev Distance"], "c": ["A"], "n": "Manhattan distance (`|x₁ - x₂| + |y₁ - y₂|`) is the standard grid heuristic estimating step cost from a current state to the goal."}, {"q": "Select a common application of the `A*` algorithm.", "o": ["Pathfinding", "Sorting", "Graph Traversal", "Data Compression"], "c": ["A"], "n": "`A*` is the standard algorithm for optimal pathfinding in robotics, video game navigation, and road maps."}, {"q": "Choose the algorithm that guarantees the shortest path in a weighted graph.", "o": ["Dijkstra's Algorithm", "`A*` Algorithm", "Greedy Best-First Search", "Depth-First Search"], "c": ["A"], "n": "Dijkstra's algorithm unconditionally finds the shortest path in any graph with non-negative edge weights without needing a heuristic."}, {"q": "Select an advantage of the Greedy Best-First Search algorithm.", "o": ["Efficient memory usage", "Completeness", "Optimality", "Heuristic use"], "c": ["A"], "n": "By steering directly toward the goal with `h(n)`, Greedy Best-First Search typically expands far fewer nodes than uninformed search; (B) and (C) are false."}, {"q": "Choose the property that is typically desired in a heuristic function.", "o": ["Admissibility", "Completeness", "Consistency", "Optimality"], "c": ["A"], "n": "Admissibility (`h(n) ≤ h*(n)`) is the primary requirement ensuring `A*` tree search never overlooks an optimal path."}, {"q": "Select the algorithm that expands the node with the lowest total cost so far.", "o": ["Uniform-Cost Search", "`A*` Algorithm", "Breadth-First Search", "Depth-First Search"], "c": ["A"], "n": "Uniform-Cost Search orders its frontier strictly by cumulative path cost `g(n)` ('lowest cost so far'), whereas `A*` uses `g(n) + h(n)`."}, {"q": "Choose an appropriate application of the `A*` algorithm.", "o": ["GPS systems", "Sorting", "Data Compression", "Image Processing"], "c": ["A"], "n": "GPS navigation systems use `A*` variants with geographic distance heuristics to compute fastest driving routes."}, {"q": "Predict an advantage of using a consistent heuristic in `A*` search.", "o": ["Faster convergence", "Efficient memory usage", "Optimality", "Heuristic accuracy"], "c": ["C"], "n": "A consistent (monotonic) heuristic guarantees non-decreasing `f(n)` along paths, ensuring `A*` graph search is optimal without re-expanding closed nodes."}, {"q": "Choose the heuristic that can never overestimate the cost to reach the goal.", "o": ["Zero Heuristic", "Admissible Heuristic", "Inconsistent Heuristic", "Non-admissible Heuristic"], "c": ["B"], "n": "By definition, an admissible heuristic satisfies `0 ≤ h(n) ≤ h*(n)` for every state `n`, never overestimating true remaining cost."}, {"q": "Predict a limitation of the `A*` algorithm.", "o": ["Memory usage", "Complexity", "Heuristic accuracy", "Incompleteness"], "c": ["A"], "n": "`A*` retains all generated nodes in its open and closed sets, causing `O(b^d)` space usage that typically exhausts RAM before time."}, {"q": "Choose the algorithm that does not guarantee optimality.", "o": ["Greedy Best-First Search", "`A*` Algorithm", "Dijkstra's Algorithm", "Uniform-Cost Search"], "c": ["A"], "n": "Greedy Best-First Search minimizes only estimated remaining cost `h(n)` and ignores `g(n)`, so it cannot guarantee optimal paths."}, {"q": "Predict a characteristic of the `A*` algorithm.", "o": ["Admissible heuristic", "Completeness", "Optimality", "Memory efficiency"], "c": ["C"], "n": "Given an admissible/consistent heuristic, `A*` is guaranteed to return the minimum-cost optimal path."}, {"q": "Choose a suitable application for the `A*` algorithm.", "o": ["Pathfinding", "Sorting", "Data Compression", "Image Recognition"], "c": ["A"], "n": "Optimal shortest-path routing in maps and game grids is the classic application of `A*`."}, {"q": "Predict an advantage of using the Manhattan distance heuristic.", "o": ["Optimality", "Admissibility", "Heuristic accuracy", "Memory usage"], "c": ["B"], "n": "On 4-connected grids with unit step costs, Manhattan distance never overestimates actual path length, making it admissible."}, {"q": "Choose the heuristic that is useful for solving the 8-puzzle problem.", "o": ["Hamming Distance", "Manhattan Distance", "Chebyshev Distance", "Euclidean Distance"], "c": ["A"], "n": "Hamming distance counts misplaced tiles in the 8-puzzle (an admissible heuristic; Manhattan distance is also widely used, with (A) kept per key)."}, {"q": "Predict an advantage of using the Euclidean distance heuristic.", "o": ["Optimality", "Admissibility", "Heuristic accuracy", "Memory usage"], "c": ["B"], "n": "Because straight-line Euclidean distance is the shortest possible path between two points in space, it never overestimates cost and is always admissible."}, {"q": "Choose the algorithm that explores the node with the lowest heuristic value.", "o": ["Greedy Best-First Search", "`A*` Algorithm", "Depth-First Search", "Uniform-Cost Search"], "c": ["A"], "n": "Greedy Best-First Search uses the evaluation function `f(n) = h(n)`, always expanding the frontier node with the smallest heuristic estimate."}, {"q": "Predict a scenario of Depth-First Search that will be more appropriate than `A*`.", "o": ["Uninformed search", "Tree traversal", "Pathfinding", "Graph traversal"], "c": ["B"], "n": "Exhaustive tree traversal visits every node without needing a target goal or heuristic, making linear-space `DFS` more natural than `A*`."}, {"q": "Choose the algorithm that uses a priority queue to manage nodes.", "o": ["`A*` Algorithm", "Uniform-Cost Search", "Greedy Best-First Search", "Breadth-First Search"], "c": ["B"], "n": "Uniform-Cost Search manages its frontier with a min-priority queue ordered by cumulative path cost `g(n)` (note: `A*` and Greedy also use priority queues; (B) is kept per key)."}, {"q": "Predict a characteristic of Dijkstra's algorithm.", "o": ["Admissible heuristic", "Completeness", "Optimality", "Memory efficiency"], "c": ["C"], "n": "Dijkstra's algorithm is guaranteed to find optimal shortest paths in graphs with non-negative edge weights."}, {"q": "Choose the heuristic that is useful for solving the N-Queens problem.", "o": ["Hamming Distance", "Euclidean Distance", "Manhattan Distance", "Chebyshev Distance"], "c": ["C"], "n": "As per the sheet's key (in practice, counting attacking queen pairs is the standard N-Queens heuristic, which is not listed among the options)."}, {"q": "Predict a limitation of using the Chebyshev distance heuristic.", "o": ["Overestimation", "Inadmissibility", "Heuristic accuracy", "Memory usage"], "c": ["C"], "n": "Chebyshev distance (`max(|Δx|, |Δy|)`) is admissible for 8-way movement, so its limitation is lower heuristic informedness/accuracy rather than overestimation."}, {"q": "Choose a suitable application of Greedy Best-First Search.", "o": ["Traveling Salesman Problem", "Pathfinding", "Sorting", "Image Recognition"], "c": ["B"], "n": "Greedy Best-First Search is commonly applied to fast point-to-point pathfinding when heuristic guidance is available."}, {"q": "Predict a situation of Uniform-Cost Search that would be more appropriate than `A*`.", "o": ["Unweighted graph", "Maze solving", "Tree traversal", "Data Compression"], "c": ["A"], "n": "As per the sheet's key, when no domain heuristic `h(n)` is available (e.g., an abstract unweighted graph), `UCS` applies directly without heuristic design."}, {"q": "Choose the algorithm that is not guaranteed to find the optimal solution.", "o": ["Greedy Best-First Search", "Dijkstra's Algorithm", "`A*` Algorithm", "Uniform-Cost Search"], "c": ["A"], "n": "Greedy Best-First Search ignores path cost `g(n)` and can return arbitrarily suboptimal paths, unlike Dijkstra, `UCS`, and admissible `A*`."}, {"q": "Predict a scenario for `A*` that would be more appropriate than Uniform-Cost Search.", "o": ["Shortest path problem", "Maze solving", "Uninformed search", "Tree traversal"], "c": ["A"], "n": "In spatial shortest-path problems with a goal coordinate heuristic, `A*` prunes away nodes moving away from the target far better than `UCS`."}, {"q": "Choose the algorithm that uses a consistent heuristic.", "o": ["`A*` Algorithm", "Greedy Best-First Search", "Uniform-Cost Search", "Dijkstra's Algorithm"], "c": ["A"], "n": "`A*` graph search relies on heuristic consistency (`h(n) ≤ c(n, a, n') + h(n')`) to guarantee optimal paths without re-opening states."}, {"q": "Predict a limitation of using the Hamming distance heuristic.", "o": ["Inadmissible", "Heuristic accuracy", "Overestimation", "Memory usage"], "c": ["B"], "n": "Hamming distance counts only whether each tile is misplaced without measuring how far it must move, making it a coarse, low-accuracy heuristic."}, {"q": "Choose the heuristic that is applicable to a chess-playing `AI`.", "o": ["Chebyshev Distance", "Hamming Distance", "Euclidean Distance", "Manhattan Distance"], "c": ["A"], "n": "Chebyshev distance (`max(|Δx|, |Δy|)`) is known as chessboard distance because it equals the exact number of king moves between two squares."}, {"q": "Predict an advantage of using the Chebyshev distance heuristic.", "o": ["Efficient exploration", "Admissibility", "Heuristic accuracy", "Memory usage"], "c": ["B"], "n": "In 8-directional grid movement (including diagonals at unit cost), Chebyshev distance never overestimates steps and is therefore admissible."}, {"q": "Choose the correct statement that represents a valid propositional logic formula.", "o": ["`(p ∧ q) ∨ (¬p ∧ ¬q)`", "`p → q`", "`¬(p ∧ q)`", "`(p → q) ∧ (q → p)`"], "c": ["A"], "n": "As per the sheet's key, `(p ∧ q) ∨ (¬p ∧ ¬q)` expresses logical equivalence `p ↔ q` in disjunctive normal form (note that all four options are syntactically well-formed)."}, {"q": "Choose the correct translation of \"Everyone loves someone\" into first-order logic.", "o": ["`∀x ∀y Loves(x, y)`", "`∃x ∀y Loves(x, y)`", "`∃x ∃y Loves(x, y)`", "`∀x Loves(x, y)`"], "c": ["A"], "n": "As per the sheet's key, no listed option is formally valid—the true FOL formula is `∀x ∃y Loves(x, y)`, whereas `∀x ∀y Loves(x, y)` means 'everyone loves everyone'; option A is retained per the original bank key."}, {"q": "Choose the statement that is equivalent to `¬(p ∧ q)` in propositional logic.", "o": ["`¬p ∨ ¬q`", "`¬p ∧ ¬q`", "`p ∨ q`", "`p ∧ q`"], "c": ["A"], "n": "By De Morgan's Law, the negation of a conjunction `¬(p ∧ q)` distributes as the disjunction of negations `¬p ∨ ¬q`."}, {"q": "Choose the correct translation of \"There exists a person who is not happy\" in first-order logic.", "o": ["`∃x ¬Happy(x)`", "`¬∃x Happy(x)`", "`∃x Happy(x)`", "`∀x Happy(x)`"], "c": ["A"], "n": "`∃x ¬Happy(x)` asserts that at least one individual `x` does not satisfy `Happy(x)`, whereas `¬∃x Happy(x)` means no one is happy."}, {"q": "Choose the valid logical equivalence of the formula `(p → q) ∨ ¬p`.", "o": ["`p ∨ q`", "`p ∧ ¬q`", "`p → (q ∨ ¬p)`", "`p ∧ (p ∨ q)`"], "c": ["A"], "n": "As per the sheet's key, no option was marked valid because `(p → q) ∨ ¬p ≡ ¬p ∨ q` (`p → q`), which evaluates to False when `p = T, q = F` while `p ∨ q` is True; original bank key A is retained."}, {"q": "Choose the correct translation of \"Every student passed the exam\" into first-order logic.", "o": ["`∀x (Student(x) → PassedExam(x))`", "`∀x PassedExam(x)`", "`∃x (Student(x) ∧ PassedExam(x))`", "`∀x ∀y (Student(x) → PassedExam(y))`"], "c": ["A"], "n": "Universal statements ('Every student...') restrict the domain using implication `→`: `∀x (Student(x) → PassedExam(x))`, whereas `∃x` with `∧` means 'some student passed'."}, {"q": "Choose the valid logical equivalence of the formula `¬(p ∨ q)` in propositional logic.", "o": ["`¬p ∧ ¬q`", "`¬p ∨ ¬q`", "`p ∧ q`", "`p ∨ q`"], "c": ["A"], "n": "By De Morgan's Law, `¬(p ∨ q)` is logically equivalent to `¬p ∧ ¬q`."}, {"q": "Predict the correct translation of \"No one likes everyone\" into first-order logic.", "o": ["`¬∃x ∀y Likes(x, y)`", "`∀x ∀y Likes(x, y)`", "`∃x ∃y Likes(x, y)`", "`∃x ¬∀y Likes(x, y)`"], "c": ["A"], "n": "'No one likes everyone' negates the existence of a person `x` who likes all `y`: `¬∃x ∀y Likes(x, y)` (equivalently `∀x ∃y ¬Likes(x, y)`)."}, {"q": "Select the valid logical equivalence of the formula `p ↔ (q → ¬r)` in propositional logic.", "o": ["`p ↔ (r → ¬q)`", "`p ↔ (q ∧ r)`", "`p ↔ (q ∨ ¬r)`", "`p ↔ (q ∧ ¬r)`"], "c": ["A"], "n": "By contraposition, `q → ¬r ≡ ¬q ∨ ¬r ≡ r → ¬q`, so `p ↔ (q → ¬r)` is equivalent to `p ↔ (r → ¬q)`."}, {"q": "Predict the correct translation of \"All students love every subject\" into first-order logic.", "o": ["`∀x ∀y (Student(x) ∧ Subject(y) → Loves(x, y))`", "`∀x ∀y (Student(x) → Subject(y) ∧ Loves(x, y))`", "`∀x ∀y (Loves(x, y) → Student(x) ∧ Subject(y))`", "`∀x ∀y (Student(x) ∧ Subject(y) ∧ Loves(x, y))`"], "c": ["A"], "n": "For every pair `(x, y)`, if `x` is a student and `y` is a subject, then `x` loves `y`: `∀x ∀y (Student(x) ∧ Subject(y) → Loves(x, y))`."}, {"q": "Choose a valid quantifier in first-order logic.", "o": ["`∀` (For all)", "`∃` (Exists)", "`↔` (Biconditional)", "`∧` (Conjunction)"], "c": ["A"], "n": "`∀` is the universal quantifier in first-order logic (note: `∃` is also a valid existential quantifier; (A) is retained per key)."}, {"q": "Predict the symbol for the existential quantifier in first-order logic.", "o": ["`∃` (Exists)", "`∀`", "`→`", "`¬`"], "c": ["A"], "n": "The turned-E symbol `∃` denotes the existential quantifier ('there exists at least one')."}, {"q": "Choose the logical connective for disjunction in first-order logic.", "o": ["`∨`", "`∧`", "`→`", "`↔`"], "c": ["A"], "n": "The wedge symbol `∨` represents logical disjunction (`OR`), whereas `∧` represents conjunction (`AND`)."}, {"q": "Predict the symbol for the universal quantifier in first-order logic.", "o": ["`∀`", "`∃`", "`↔`", "`¬`"], "c": ["A"], "n": "The inverted-A symbol `∀` denotes the universal quantifier ('for all' / 'for every')."}, {"q": "Choose the logical connective for negation in first-order logic.", "o": ["`¬`", "`∧`", "`∨`", "`→`"], "c": ["A"], "n": "The symbol `¬` denotes logical negation (`NOT`), inverting the truth value of a formula."}, {"q": "Predict the symbol for the biconditional (if and only if) in first-order logic.", "o": ["`↔`", "`→`", "`∨`", "`¬`"], "c": ["A"], "n": "The double-headed arrow `↔` represents the biconditional ('if and only if'), true when both sides share the same truth value."}, {"q": "Choose a valid symbol for implication (if...then) in first-order logic.", "o": ["`→`", "`↔`", "`∨`", "`¬`"], "c": ["A"], "n": "The right arrow `→` represents material implication (`P → Q`, 'if P then Q')."}, {"q": "Predict the symbol for conjunction (logical 'and') in first-order logic.", "o": ["`∧`", "`∨`", "`¬`", "`↔`"], "c": ["A"], "n": "The caret-like symbol `∧` denotes logical conjunction (`AND`), true only when both conjuncts are true."}, {"q": "Choose the correct meaning of the universal quantifier (`∀`) in first-order logic.", "o": ["For all", "There exists", "Implies", "Not"], "c": ["A"], "n": "`∀x P(x)` states that predicate `P(x)` holds for all elements `x` in the domain of discourse."}, {"q": "Predict the correct meaning of the existential quantifier (`∃`) in first-order logic.", "o": ["There exists", "For all", "Implies", "Not"], "c": ["A"], "n": "`∃x P(x)` states that there exists at least one element `x` in the domain for which `P(x)` is true."}, {"q": "Choose the correct interpretation of a predicate in first-order logic.", "o": ["A relation or property", "A specific instance", "A logical connective", "A variable"], "c": ["A"], "n": "A predicate maps one or more domain objects to a truth value, expressing a property of an object or a relation among objects."}, {"q": "Choose the correct interpretation of a function symbol in first-order logic.", "o": ["A mapping from arguments", "A predicate", "A specific instance", "A logical connective"], "c": ["A"], "n": "A function symbol maps a tuple of input domain terms to a single output object in the domain."}, {"q": "Choose the correct interpretation of a constant symbol in first-order logic.", "o": ["A specific instance", "A mapping from arguments", "A predicate", "A logical connective"], "c": ["A"], "n": "A constant symbol names one fixed, specific object or entity in the domain of discourse."}, {"q": "Choose the correct meaning of a term in first-order logic.", "o": ["A specific instance", "A mapping from arguments", "A predicate", "A logical connective"], "c": ["A"], "n": "A term is a syntactic expression (constant, variable, or function application) that refers to a domain object/instance."}, {"q": "Choose the correct interpretation of a variable in first-order logic.", "o": ["A placeholder", "A specific instance", "A predicate", "A logical connective"], "c": ["A"], "n": "A variable acts as a placeholder ranging over objects in the domain, bound by quantifiers like `∀` or `∃`."}, {"q": "Choose the correct meaning of a predicate symbol in first-order logic.", "o": ["A relation or property", "A specific instance", "A logical connective", "A variable"], "c": ["A"], "n": "Predicate symbols represent properties (`Student(x)`) or multi-argument relations (`Loves(x, y)`) that evaluate to true or false."}, {"q": "Choose the correct meaning of a connective (e.g., `∧`, `∨`) in first-order logic.", "o": ["Logical operation", "A specific instance", "A mapping from arguments", "A predicate"], "c": ["A"], "n": "Logical connectives (`∧`, `∨`, `¬`, `→`, `↔`) are truth-functional operators that combine atomic formulas into compound sentences."}, {"q": "Predict the correct interpretation of a term in first-order logic.", "o": ["A constant or variable", "A specific instance", "A logical connective", "A mapping from arguments"], "c": ["A"], "n": "Atomic terms in first-order logic are constants or variables (which may also serve as arguments to function symbols)."}, {"q": "Choose the correct meaning of a function symbol in first-order logic.", "o": ["A mapping from arguments", "A specific instance", "A predicate", "A logical connective"], "c": ["A"], "n": "Function symbols denote total mappings from argument tuples in the domain to a target domain element."}, {"q": "Choose the correct meaning of a constant symbol in first-order logic.", "o": ["A specific instance", "A mapping from arguments", "A predicate", "A logical connective"], "c": ["A"], "n": "Constant symbols refer directly to specific named individuals or objects within the model."}, {"q": "Identify a popular activation function used in neural networks.", "o": ["ReLU", "Sigmoid", "Tanh", "Linear"], "c": ["A"], "n": "Rectified Linear Unit (`ReLU`, `f(x) = max(0, x)`) is the default hidden-layer activation in modern deep networks due to non-saturating positive gradients."}, {"q": "Select a technique used to prevent overfitting in neural networks.", "o": ["Dropout", "Batch Normalization", "L1 Regularization", "Gradient Descent"], "c": ["A"], "n": "Dropout randomly zeroes a fraction of neuron activations during training, preventing complex co-adaptations and reducing overfitting."}, {"q": "Identify a method used for updating weights in neural network training.", "o": ["Backpropagation", "Genetic Algorithms", "Simulated Annealing", "K-nearest Neighbors"], "c": ["A"], "n": "Backpropagation applies the chain rule of calculus to compute loss gradients layer by layer so gradient descent can update weights."}, {"q": "Select the approach that helps speed up convergence during neural network training.", "o": ["Gradient Descent", "Learning Rate Decay", "Adam Optimization", "Genetic Algorithms"], "c": ["C"], "n": "`Adam` combines momentum (first-moment estimates) with per-parameter adaptive learning rates (second-moment estimates) for fast convergence."}, {"q": "Identify a term related to adjusting learning rates in neural network training.", "o": ["Learning Rate", "Dropout Rate", "Activation Rate", "Regularization Rate"], "c": ["A"], "n": "The learning rate hyperparameter governs the magnitude of parameter updates along the negative gradient."}, {"q": "Select the technique used for handling imbalanced datasets in training.", "o": ["Oversampling", "Undersampling", "SMOTE", "Dropout"], "c": ["C"], "n": "`SMOTE` (Synthetic Minority Over-sampling Technique) generates synthetic minority-class samples by interpolating between nearest neighbors."}, {"q": "Identify a type of neural network layer that helps reduce overfitting.", "o": ["Dropout", "Activation", "Fully Connected", "Convolutional"], "c": ["A"], "n": "A Dropout layer acts as an ensemble regularizer during training by randomly dropping units at each forward pass."}, {"q": "Select the correct interpretation of the learning rate in neural networks.", "o": ["Step size for updates", "Probability of dropout", "Activation threshold", "Rate of neuron firing"], "c": ["A"], "n": "The learning rate `η` scales the gradient vector (`w ← w - η∇L`), controlling the step size taken in parameter space."}, {"q": "Identify a commonly used loss function in neural network training.", "o": ["Cross-Entropy", "Mean Squared Error", "Mean Absolute Error", "R-squared"], "c": ["A"], "n": "Cross-entropy loss measures divergence between predicted class probabilities and true labels, serving as the standard classification objective."}, {"q": "Select the technique used to initialize weights in a neural network.", "o": ["Xavier/Glorot Initialization", "Random Initialization", "He Initialization", "Zero Initialization"], "c": ["A"], "n": "Xavier/Glorot initialization draws weights scaled by `1 / √n_in` (or `2 / (n_in + n_out)`) to preserve activation variance across layers."}, {"q": "Identify a term associated with the process of gradually reducing learning rates.", "o": ["Learning Rate Decay", "Weight Initialization", "Dropout", "Batch Normalization"], "c": ["A"], "n": "Learning rate decay progressively lowers the step size over epochs so optimization settles smoothly into sharp minima."}, {"q": "Select the method used to determine the appropriate number of clusters in a dataset.", "o": ["Elbow Method", "Backpropagation", "Genetic Algorithms", "Random Initialization"], "c": ["A"], "n": "The Elbow Method plots within-cluster sum of squares (`WCSS`) against `k` and picks the inflection point where marginal gain drops sharply."}, {"q": "Identify a technique used to improve convergence in training neural networks.", "o": ["Momentum", "Learning Rate Decay", "Dropout", "Batch Normalization"], "c": ["A"], "n": "Momentum accumulates an exponentially decaying moving average of past gradients to accelerate progress across flat regions and damp oscillations."}, {"q": "Select the approach that helps in dealing with vanishing or exploding gradients.", "o": ["Gradient Clipping", "Regularization", "Batch Normalization", "Random Initialization"], "c": ["A"], "n": "Gradient clipping rescales gradients whenever their norm exceeds a threshold, preventing unstable exploding updates."}, {"q": "Identify a technique that can be used to handle vanishing gradients.", "o": ["Residual Networks", "Leaky ReLU", "Xavier Initialization", "Batch Normalization"], "c": ["B"], "n": "`Leaky ReLU` maintains a small non-zero slope (`αx`) for negative inputs so gradients continue flowing instead of dying at zero."}, {"q": "Select the correct interpretation of the bias in a neural network.", "o": ["Shifting the activation threshold", "Regularization", "Weight scaling", "Control neuron firing rate"], "c": ["A"], "n": "Adding a learnable bias term `b` to `w·x + b` translates the activation function left or right, shifting the neuron's firing threshold."}, {"q": "Identify a type of neural network commonly used for image processing tasks.", "o": ["Convolutional Neural Network (`CNN`)", "Recurrent Neural Network (`RNN`)", "Multilayer Perceptron (`MLP`)", "Autoencoder"], "c": ["A"], "n": "`CNN`s use spatially shared convolutional filters and pooling layers to capture local edges, textures, and hierarchical visual features."}, {"q": "Select the technique used to split a dataset into training and validation sets.", "o": ["Train-Validation Split", "Cross-Validation", "K-fold Cross-Validation", "Oversampling"], "c": ["A"], "n": "A train-validation split partitions the dataset into a training subset for fitting weights and a held-out validation subset for tuning hyperparameters."}, {"q": "Identify a technique that helps prevent model overfitting in neural networks.", "o": ["Regularization", "Random Initialization", "Gradient Clipping", "Hyperparameter tuning"], "c": ["A"], "n": "Regularization methods (`L1`/`L2` weight decay, dropout, early stopping) penalize model complexity to improve out-of-sample generalization."}, {"q": "Select the technique used to improve convergence by adapting the learning rate.", "o": ["Adaptive Learning Rate", "Learning Rate Decay", "Momentum", "Xavier Initialization"], "c": ["A"], "n": "Adaptive learning rate optimizers (`AdaGrad`, `RMSProp`, `Adam`) scale step sizes individually per parameter based on gradient history."}, {"q": "Identify a key concept in Bayes' Theorem.", "o": ["Conditional Probability", "Fuzzy Sets", "Neural Networks", "Genetic Algorithms"], "c": ["A"], "n": "Bayes' Theorem relates the conditional probabilities `P(A | B)` and `P(B | A)` via `P(A | B) = P(B | A)P(A) / P(B)`."}, {"q": "Predict the primary application of Bayes' Theorem in `AI`.", "o": ["Probabilistic Inference", "Fuzzy Logic", "Expert Systems", "Genetic Algorithms"], "c": ["A"], "n": "Bayes' Theorem underpins probabilistic inference, updating belief probabilities over hypotheses as new evidence arrives."}, {"q": "Predict the main purpose of the likelihood in Bayes' Theorem.", "o": ["Describes the data", "Prior probability", "Posterior probability", "Evidence accumulation"], "c": ["A"], "n": "The likelihood `P(D | H)` quantifies how probable the observed data `D` is under a given hypothesis `H`."}, {"q": "Identify an element in Bayes' Theorem that combines prior knowledge and current evidence.", "o": ["Posterior Probability", "Conditional Probability", "Likelihood", "Evidence Accumulation"], "c": ["A"], "n": "The posterior probability `P(H | D)` updates the prior `P(H)` with observed data likelihood `P(D | H)`."}, {"q": "Predict a scenario of Bayes' Theorem commonly applied in `AI`.", "o": ["Medical Diagnosis", "Sorting algorithms", "Image processing", "Reinforcement Learning"], "c": ["A"], "n": "Bayesian diagnostic networks infer disease probabilities from observed symptoms and prior prevalence rates."}, {"q": "Identify a concept closely associated with fuzzy logic.", "o": ["Degrees of Membership", "Probability Theory", "Boolean Logic", "Genetic Algorithms"], "c": ["A"], "n": "Fuzzy set theory replaces crisp binary inclusion (`0` or `1`) with continuous degrees of membership in `[0, 1]`."}, {"q": "Predict the primary role of fuzzy logic in `AI`.", "o": ["Handling uncertainty", "Sorting data", "Expert reasoning", "Optimization"], "c": ["A"], "n": "Fuzzy logic models vagueness, imprecision, and linguistic uncertainty where sharp true/false boundaries do not apply."}, {"q": "Identify a key idea in fuzzy logic that differs from classical (Boolean) logic.", "o": ["Degrees of Truth", "Binary decisions", "Logical equivalence", "Expert Systems"], "c": ["A"], "n": "Classical Boolean logic restricts truth values to `{0, 1}`, whereas fuzzy logic permits partial degrees of truth anywhere in `[0, 1]`."}, {"q": "Predict a practical application of fuzzy logic in `AI`.", "o": ["Temperature control", "Sorting algorithms", "Image recognition", "Genetic algorithms"], "c": ["A"], "n": "Fuzzy controllers smoothly regulate HVAC thermostats, washing machines, and anti-lock brakes using linguistic rules like 'slightly warm'."}, {"q": "Identify the term associated with the linguistic variable in fuzzy logic.", "o": ["Universe of Discourse", "Truth Value", "Conditional Probability", "Knowledge Base"], "c": ["A"], "n": "The Universe of Discourse specifies the full numerical range of values over which a linguistic variable's fuzzy sets are defined."}, {"q": "Predict the role of a membership function in fuzzy logic.", "o": ["Maps inputs to degrees of membership", "Represents uncertainty", "Defines truth values", "Evaluates posterior probability"], "c": ["A"], "n": "A membership function `μ_A(x) : X → [0, 1]` maps each crisp input value `x` to its degree of belonging to fuzzy set `A`."}, {"q": "Identify a key component of a fuzzy logic system used for decision-making.", "o": ["Fuzzifier", "Defuzzifier", "Expert System", "Probability Density"], "c": ["B"], "n": "The defuzzifier aggregates inferred fuzzy output sets into a single actionable crisp control value."}, {"q": "Predict the process that a defuzzifier performs in fuzzy logic.", "o": ["Converts fuzzy output to crisp value", "Determines the membership degree", "Fuzzifies input data", "Calculates prior probability"], "c": ["A"], "n": "Defuzzification (e.g., via centroid or max-membership methods) converts an aggregated fuzzy output distribution into a crisp scalar output."}, {"q": "Identify a common use of a fuzzy inference system in `AI`.", "o": ["Control Systems", "Sorting algorithms", "Expert Systems", "Genetic Algorithms"], "c": ["A"], "n": "Fuzzy inference systems (`Mamdani`, `Sugeno`) are widely deployed in closed-loop industrial and consumer control systems."}, {"q": "Predict the purpose of a rule base in a fuzzy logic system.", "o": ["Defines decision logic", "Describes probability", "Calculates likelihood", "Measures uncertainty"], "c": ["A"], "n": "The fuzzy rule base stores linguistic `IF-THEN` rules encoding expert control and decision logic."}, {"q": "Identify a term related to the aggregation of fuzzy rules in a fuzzy logic system.", "o": ["Inference Engine", "Defuzzifier", "Aggregator", "Certainty Factor"], "c": ["C"], "n": "The aggregator combines the fuzzy output sets produced by all triggered rules into a single combined fuzzy set prior to defuzzification."}, {"q": "Predict a common method for combining fuzzy rules in fuzzy logic systems.", "o": ["Max-Min Composition", "Gradient Descent", "Backpropagation", "Cross-Validation"], "c": ["A"], "n": "Mamdani fuzzy inference uses `Max-Min` composition (`min` for rule firing strength/implication and `max` for rule aggregation)."}, {"q": "Identify a term associated with the degree of fuzziness in a fuzzy set.", "o": ["Membership Function", "Universe of Discourse", "Conditional Probability", "Posterior Probability"], "c": ["A"], "n": "The shape and spread of the membership function `μ(x)` define the gradual transition and fuzziness of a fuzzy set."}, {"q": "Predict the primary purpose of a fuzzy rule in fuzzy logic.", "o": ["Mapping inputs to outputs", "Representing a decision", "Defining membership", "Converting to binary"], "c": ["A"], "n": "Each `IF antecedent THEN consequent` fuzzy rule maps fuzzy input conditions to corresponding fuzzy output actions."}, {"q": "Identify a data structure used for representing knowledge in `AI`.", "o": ["Semantic Net", "Decision Tree", "Neural Network", "Genetic Algorithm"], "c": ["A"], "n": "A semantic network represents domain knowledge as a graph of concept nodes connected by labeled relational edges."}, {"q": "Identify a representation format used in a knowledge base system.", "o": ["Predicate Logic", "Decision Trees", "Neural Networks", "Genetic Algorithms"], "c": ["A"], "n": "First-order predicate logic provides a formal, expressive language for encoding facts and quantified rules in a knowledge base."}, {"q": "Predict the type of knowledge that can be stored in a knowledge base system.", "o": ["Facts and Rules", "Images and Sounds", "Videos and Music", "Algorithms and Equations"], "c": ["A"], "n": "A knowledge base stores declarative domain assertions (facts) alongside inferential `IF-THEN` productions (rules)."}, {"q": "Identify a characteristic of a knowledge base system.", "o": ["Centralized Storage", "Randomized Retrieval", "Dynamic Structure", "Hardware Dependency"], "c": ["C"], "n": "A knowledge base has a dynamic structure that grows and updates over time as new facts are perceived or inferred."}, {"q": "Select the type of reasoning often used in a knowledge base system.", "o": ["Deductive Reasoning", "Inductive Reasoning", "Abductive Reasoning", "Creative Reasoning"], "c": ["A"], "n": "Knowledge-based inference engines primarily apply deductive rules (such as Modus Ponens and Resolution) to derive logically entailed conclusions."}, {"q": "Identify the process that allows a knowledge base to update and revise its information.", "o": ["Knowledge Revision", "Knowledge Inference", "Knowledge Representation", "Knowledge Extraction"], "c": ["A"], "n": "Knowledge revision (belief revision) updates the knowledge base consistently when new or contradictory evidence arrives."}, {"q": "Predict the primary function of an intelligent agent.", "o": ["Perceiving the Environment", "Learning from the Environment", "Reasoning about the Environment", "Interacting with the Environment"], "c": ["A"], "n": "Every intelligent agent begins its perceive-decide-act cycle by perceiving its environment through sensors."}, {"q": "Identify a key component of an intelligent agent.", "o": ["Perception", "Learning", "Inference", "Memory"], "c": ["A"], "n": "Perception via sensors enables an agent to observe environmental percepts needed to select rational actions."}, {"q": "Select the property that describes an intelligent agent's ability to make informed decisions.", "o": ["Rationality", "Irrationality", "Uncertainty", "Randomness"], "c": ["A"], "n": "A rational agent selects actions that maximize expected performance given its percept sequence and built-in knowledge."}, {"q": "Identify a situation for a knowledge-based agent that would be more suitable than a reflex agent.", "o": ["Complex, changing environment", "Simple, static environment", "Noisy environment", "Deterministic environment"], "c": ["A"], "n": "In complex, partially observable, or dynamic environments, maintaining an internal world model and reasoning over a knowledge base outperforms simple condition-action reflexes."}, {"q": "Predict a characteristic of a reflex agent.", "o": ["Reactive Behavior", "Memory Usage", "Planning Ability", "Learning Capability"], "c": ["A"], "n": "Simple reflex agents exhibit purely reactive behavior, mapping the current percept directly to an action via condition-action rules."}, {"q": "Identify the type of learning that an agent learns from its experiences.", "o": ["Reinforcement Learning", "Supervised Learning", "Unsupervised Learning", "Semi-supervised Learning"], "c": ["A"], "n": "In reinforcement learning, an agent learns an optimal policy through trial-and-error interaction with its environment guided by scalar rewards."}, {"q": "Predict the type of agent that operates based on a set of explicit rules.", "o": ["Rule-based Agent", "Model-based Agent", "Utility-based Agent", "Goal-based Agent"], "c": ["A"], "n": "A rule-based agent evaluates explicit `IF condition THEN action` productions against current percepts or working memory."}, {"q": "Identify a situation for a utility-based agent.", "o": ["Decision Making", "Sensory Perception", "Rule Following", "Memory Retrieval"], "c": ["A"], "n": "Utility-based agents excel at decision-making under conflicting goals or uncertainty by maximizing a real-valued utility function."}, {"q": "Select the term that describes an agent's ability to model its own thinking process.", "o": ["Metacognition", "Perception", "Inference", "Learning"], "c": ["A"], "n": "Metacognition ('thinking about thinking') refers to a system's capacity to monitor, evaluate, and regulate its own reasoning strategies."}, {"q": "Identify the type of reasoning that starts from known facts and works towards a goal.", "o": ["Backward Chaining", "Forward Chaining", "Goal-based Reasoning", "Reactive Reasoning"], "c": ["B"], "n": "Forward chaining is data-driven reasoning that matches known facts against rule premises to derive new facts until the goal is reached."}, {"q": "Predict the property that defines the ability of an intelligent agent to learn and adapt.", "o": ["Adaptability", "Flexibility", "Rationality", "Reflexiveness"], "c": ["A"], "n": "Adaptability allows an agent to modify its internal knowledge and policy as environmental conditions change."}, {"q": "Identify a common method for representing knowledge in a knowledge base system.", "o": ["Ontologies", "Algorithms", "Images", "Music"], "c": ["A"], "n": "Ontologies formally define domain classes, properties, hierarchies, and semantic relationships for structured knowledge bases."}, {"q": "Select a characteristic of an intelligent agent that helps in decision-making.", "o": ["Autonomy", "Determinism", "Simplicity", "Perceptibility"], "c": ["A"], "n": "Autonomy enables an agent to operate and make decisions independently using its own percepts and learned experience rather than constant human control."}, {"q": "Identify the process that allows an intelligent agent to gather information from its environment.", "o": ["Perception", "Inference", "Learning", "Memory"], "c": ["A"], "n": "Perception is the sensory acquisition and interpretation of signals from the agent's surrounding environment."}, {"q": "Choose the component that stores facts and rules in a knowledge-based agent.", "o": ["The actuator", "The sensor", "The knowledge base", "The learning module"], "c": ["C"], "n": "The knowledge base (`KB`) is the central repository of domain-specific sentences (facts and rules) in a knowledge-based agent."}, {"q": "Choose the type of reasoning used by a knowledge-based agent to make decisions based on available information.", "o": ["Inductive reasoning", "Deductive reasoning", "Abductive reasoning", "Analogical reasoning"], "c": ["B"], "n": "A knowledge-based agent applies sound deductive inference to derive guaranteed consequences from its stored facts and rules."}, {"q": "Choose the process that uses a knowledge-based agent to update its knowledge base with new information.", "o": ["Learning", "Perception", "Action", "Inference"], "c": ["A"], "n": "Through learning (`TELL` operations informed by experience), a knowledge-based agent incorporates new knowledge into its `KB`."}, {"q": "Choose the role of an inference engine in a knowledge-based agent.", "o": ["To process raw data from sensors", "To store information about the environment", "To apply rules to the knowledge base and draw conclusions", "To execute physical actions based on decisions"], "c": ["C"], "n": "The inference engine is the domain-independent reasoning mechanism that applies logical rules to the `KB` to deduce new facts."}, {"q": "Choose the type of agent that relies on a predefined set of rules and a knowledge base to perform tasks.", "o": ["A reactive agent", "A learning agent", "A knowledge-based agent", "A utility-based agent"], "c": ["C"], "n": "A knowledge-based agent combines an explicit knowledge base of rules/facts with an inference engine to decide how to act."}, {"q": "Choose the statement that best describes the Wumpus World environment.", "o": ["A dynamic environment with a constantly changing layout.", "A static environment with hidden pits, a Wumpus, and gold in a grid-like layout.", "A real-time environment with moving obstacles and agents.", "A two-dimensional environment with no perceptual feedback mechanisms."], "c": ["B"], "n": "Wumpus World is a classic static, discrete, partially observable `4×4` grid containing hidden bottomless pits, a Wumpus, and gold."}, {"q": "Choose the correct representation of the Wumpus in the Wumpus World.", "o": ["A harmless object that grants extra points.", "A dangerous creature that kills the agent if it enters its square.", "An object that provides hints about the location of gold.", "A movable entity that can interact with the agent directly."], "c": ["B"], "n": "Entering a square occupied by a living Wumpus immediately kills the agent, though the Wumpus emits a stench in adjacent squares."}, {"q": "Choose the type of logical reasoning most commonly used to navigate and make decisions in the Wumpus World.", "o": ["Fuzzy logic", "Probabilistic reasoning", "Rule-based reasoning", "Case-based reasoning"], "c": ["C"], "n": "The canonical Wumpus World agent uses propositional/first-order rule-based logical inference over stench and breeze percepts to deduce safe squares."}, {"q": "Choose the correct action that an agent can perform in the Wumpus World.", "o": ["Shoot an arrow to kill the Wumpus", "Collect gold only if the agent is not in the same square as the gold", "Move diagonally to avoid pits", "Teleport to a random location on the grid"], "c": ["A"], "n": "The agent carries a single arrow that can be fired straight ahead (`Shoot`) to kill the Wumpus if it lies along that row or column."}, {"q": "In the Wumpus World, select the kind of perceptual feedback the agent gets as it gets close to a pit.", "o": ["A sound indicating the presence of a pit", "A visual indicator showing the location of the pit", "A breeze in the square adjacent to the pit", "A sudden increase in the agent's score"], "c": ["C"], "n": "Every square orthogonally adjacent to a pit produces a `Breeze` percept, while squares adjacent to the Wumpus produce a `Stench`."}, {"q": "Compare the effectiveness of `AI` techniques with Non-`AI` techniques in terms of adaptability to complex environments.", "o": ["AI techniques are generally less adaptable", "Non-AI techniques are more adaptable", "AI techniques are more adaptable due to their learning capabilities", "Both are equally adaptable"], "c": ["C"], "n": "`AI` systems adapt to noisy, evolving environments by learning patterns from data rather than relying solely on rigid hand-coded rules."}, {"q": "Ask yourself about the representation method that is most efficient for storing and retrieving large amounts of structured knowledge.", "o": ["Heuristic Search", "Neural Networks", "Knowledge Base Systems", "Genetic Algorithms"], "c": ["C"], "n": "Knowledge Base Systems organize structured entities, ontologies, and rules for fast symbolic querying and logical deduction."}, {"q": "Compare the use of State Space Search and Production Systems in solving problems with clearly defined states.", "o": ["State Space Search is more effective for dynamic environments", "Production Systems are only used for small-scale problems", "State Space Search provides a structured way to explore all possible states", "Production Systems cannot handle complex logic"], "c": ["C"], "n": "State Space Search systematically explores explicit state-transition graphs using `BFS`, `DFS`, `UCS`, or `A*` to locate goal paths."}, {"q": "Apply the concept of Intelligent Agents to determine the type of agent that operates without prior knowledge of its environment.", "o": ["Model-based agent", "Simple reflex agent", "Learning agent", "Goal-based agent"], "c": ["C"], "n": "Per Russell & Norvig (`AIMA`), a learning agent can start in an initially unknown environment and become competent through experience, whereas reflex agents require pre-written rules."}, {"q": "Compare the nature of environments in terms of determinism and stochasticity in `AI` systems.", "o": ["Deterministic environments have predictable outcomes", "Stochastic environments have fixed outcomes", "Both deterministic and stochastic environments are the same", "Stochastic environments do not involve any randomness"], "c": ["A"], "n": "In a deterministic environment, the next state is completely determined by the current state and action, whereas stochastic environments involve uncertainty."}, {"q": "Ask about the problem characteristic that is most critical for determining the approach of problem formulation.", "o": ["Simplicity", "Complexity", "Well-defined vs. ill-defined problem", "Time constraints"], "c": ["C"], "n": "Whether a problem has well-defined initial states, actions, transition models, and goal tests dictates whether formal search can be applied."}, {"q": "Compare the rationality of an agent in a partially observable environment to one in a fully observable environment.", "o": ["An agent in a partially observable environment is always irrational", "Rationality is easier to achieve in fully observable environments", "Rationality does not depend on the observability of the environment", "Both are equally rational"], "c": ["B"], "n": "Full observability gives sensors access to the complete environment state at each step, eliminating the need to maintain belief states over hidden variables."}, {"q": "Apply the structure of agents to determine the component that is responsible for processing sensory inputs.", "o": ["Actuators", "Sensors", "Perceptual system", "Knowledge base"], "c": ["C"], "n": "Sensors capture raw physical signals, while the perceptual system interprets those signals into structured percepts for the agent program."}, {"q": "Ask how problem-solving agents differ in their approach to goal formulation compared to simple reflex agents.", "o": ["Problem-solving agents do not use goals", "Simple reflex agents form complex goals", "Problem-solving agents explicitly formulate goals", "Simple reflex agents have more sophisticated goal formulation"], "c": ["C"], "n": "Problem-solving agents adopt explicit goals to organize search over future action sequences, whereas simple reflex agents act purely on immediate percepts."}, {"q": "Compare different types of production systems in terms of their flexibility in rule application.", "o": ["All production systems have the same level of flexibility", "Flexible production systems can change rules dynamically", "Rigid production systems allow rule modification", "Rigid production systems are always preferred"], "c": ["B"], "n": "Flexible production systems support adding, modifying, or re-prioritizing rules dynamically as problem conditions evolve."}, {"q": "Select the correct complement of fuzzy set `A` with elements `x₁`, `x₂`, and `x₃`, where `A = {(x₁, 0.3), (x₂, 0.7), (x₃, 0.4)}`.", "o": ["`{(x₁, 0.4), (x₂, 0.3), (x₃, 0.1)}`", "`{(x₁, 0.3), (x₂, 0.7), (x₃, 0.4)}`", "`{(x₁, 0.7), (x₂, 0.3), (x₃, 0.6)}`", "`{(x₁, 0.31), (x₂, 0.27), (x₃, 0.14)}`"], "c": ["C"], "n": "Standard fuzzy complement is `μ_Ā(x) = 1 - μ_A(x)`: `1 - 0.3 = 0.7`, `1 - 0.7 = 0.3`, and `1 - 0.4 = 0.6`."}, {"q": "Fuzzy logic is usually represented as:", "o": ["`IF-THEN-ELSE` rules", "Both `IF-THEN-ELSE` rules & `IF-THEN` rules", "`IF-THEN` rules", "None of the mentioned"], "c": ["C"], "n": "Fuzzy inference systems encode expert knowledge primarily as linguistic `IF antecedent THEN consequent` rules."}, {"q": "Select the typical range of membership values in fuzzy logic:", "o": ["`[0, 1]`", "`[0, 10]`", "`[0, 100]`", "`[-1, 1]`"], "c": ["A"], "n": "By definition, a fuzzy membership function maps every element of the universe of discourse into the closed unit interval `[0, 1]`."}, {"q": "If a fuzzy set `F` has a membership function `μ_F(x)` such that `μ_F(2) = 0.7`, choose the value it represents:", "o": ["The exact value of `x`", "The degree to which `x = 2` belongs to the fuzzy set `F`", "The area under the curve of the membership function", "The average of all membership values"], "c": ["B"], "n": "`μ_F(2) = 0.7` expresses the grade of membership (degree of truth) with which element `x = 2` belongs to fuzzy set `F`."}, {"q": "In fuzzy logic, select the result of the union (`OR`) operation between two fuzzy sets `A` and `B` with membership functions `μ_A(x)` and `μ_B(x)`.", "o": ["The maximum value of `μ_A(x)` and `μ_B(x)`", "The minimum value of `μ_A(x)` and `μ_B(x)`", "The sum of `μ_A(x)` and `μ_B(x)`", "The difference between `μ_A(x)` and `μ_B(x)`"], "c": ["A"], "n": "In standard Zadeh fuzzy set operations, union (`A ∪ B`) takes the pointwise maximum: `μ_(A∪B)(x) = max(μ_A(x), μ_B(x))`."}, {"q": "Choose the correct answer: What does the term 'crisp value' refer to in the context of fuzzy logic?", "o": ["A value that is exactly `1` or `0`", "A value that is uncertain or fuzzy", "A value that is a probability", "A value within the range of `[-1, 1]`"], "c": ["A"], "n": "Unlike fuzzy sets with graded membership in `[0, 1]`, crisp (classical) set membership takes an exact binary value of `0` or `1`."}, {"q": "If a fuzzy set `G` has a membership function where `μ_G(x) = 0` for all `x`, then select the correct statement:", "o": ["The set is fully inclusive", "The set is fully exclusive", "The set has no elements", "The set has an undefined membership function"], "c": ["C"], "n": "When `μ_G(x) = 0` across the entire universe of discourse, no element has positive membership, so `G` is the empty fuzzy set."}, {"q": "If the probability of event `A` occurring is `0.4` and the probability of event `B` occurring is `0.5`, and if `A` and `B` are independent, choose the probability of both `A` and `B` occurring:", "o": ["`0.2`", "`0.3`", "`0.4`", "`0.5`"], "c": ["A"], "n": "For independent events, `P(A ∩ B) = P(A) × P(B) = 0.4 × 0.5 = 0.2`."}, {"q": "Identify the correct statement about semantic networks: In a semantic network, a node typically represents:", "o": ["A relationship between concepts", "An action or operation", "A concept or entity", "A specific data type"], "c": ["C"], "n": "In a semantic network, nodes represent concepts, objects, or entities, while directed arcs (edges) represent relationships between them."}, {"q": "Identify the common types of non-monotonic logic:", "o": ["Default logic", "Propositional logic", "Modal logic", "Autoepistemic logic"], "c": ["A", "D"], "n": "Both Default logic and Autoepistemic logic are non-monotonic logics where adding new premises can retract earlier conclusions, whereas propositional and standard modal logics are monotonic."}, {"q": "Choose the correct definition of Forward Chaining.", "o": ["A reasoning process that works backward from the goal to find facts supporting the goal.", "A reasoning process that works forward from facts to deduce new information or goals.", "A reasoning process that uses heuristics to prune search spaces.", "A reasoning process that does not require any predefined rules."], "c": ["B"], "n": "Forward chaining starts from known facts in working memory and repeatedly fires matching rules to deduce new facts or reach a goal."}, {"q": "Choose the correct definition of Backward Chaining.", "o": ["A reasoning process that begins with known facts and applies rules to infer conclusions.", "A reasoning process that starts from goals and works backward to deduce which facts must be true.", "A reasoning process that uses machine learning techniques to infer new rules.", "A process that randomly searches the problem space for solutions."], "c": ["B"], "n": "Backward chaining begins with a target query/goal and works backward through rule consequents to subgoals until reaching known facts."}, {"q": "Choose the characteristic that best describes Forward Chaining.", "o": ["Goal-driven", "Data-driven", "Backward search", "Random search"], "c": ["B"], "n": "Forward chaining is data-driven because inference is triggered by incoming facts rather than a specific target query."}, {"q": "Choose the characteristic that best describes Backward Chaining.", "o": ["Data-driven", "Goal-driven", "Forward search", "Random search"], "c": ["B"], "n": "Backward chaining is goal-driven because it only explores rules relevant to proving the desired goal hypothesis."}, {"q": "Choose the type of inference engine most likely to use Forward Chaining.", "o": ["Expert system for diagnostics", "Rule-based system for decision-making", "Proof verification system", "Planning system"], "c": ["B"], "n": "Rule-based monitoring and operational decision-making systems commonly use forward chaining to react immediately as new sensor facts arrive."}, {"q": "Choose the primary advantage of Forward Chaining.", "o": ["It quickly narrows down potential solutions by focusing on goals.", "It is well-suited for large search spaces with many possible outcomes.", "It does not require any predefined rules or facts.", "It explores all possible paths and is more efficient in goal-directed problems."], "c": ["B"], "n": "Forward chaining naturally derives all consequences from available data when there are many possible conclusions or outcomes."}, {"q": "Select the situation in which using Backward Chaining would be most effective.", "o": ["When there are many possible initial facts and few potential goals.", "When there are clear goals and a large number of possible starting facts.", "When random sampling is required for exploration.", "When there is a fixed dataset to process without predefined goals."], "c": ["B"], "n": "Backward chaining avoids irrelevant inferences when a specific goal hypothesis is known amidst a large base of candidate facts."}, {"q": "Choose the first step in the Backward Chaining process.", "o": ["Apply rules to generate new facts.", "Identify all known facts in the system.", "Select a goal and identify the rules that can produce the goal.", "Check for contradictions in the dataset."], "c": ["C"], "n": "Backward chaining starts by placing the target goal on the goal stack and finding rules whose `THEN` clause matches that goal."}, {"q": "Choose the correct description of a rule in Forward and Backward Chaining.", "o": ["A set of facts that are always true.", "A conditional statement linking premises to conclusions.", "An action that directly modifies the problem state.", "A set of probabilistic outcomes."], "c": ["B"], "n": "A rule in a rule-based inference system has the conditional form `IF premise(s) THEN conclusion`."}, {"q": "Choose the most appropriate application of Backward Chaining.", "o": ["Chess-playing agent", "Medical diagnosis expert system", "Weather forecasting system", "Traffic flow optimization"], "c": ["B"], "n": "Classic medical diagnosis systems (such as `MYCIN`) use backward chaining to test candidate disease hypotheses by asking targeted symptom questions."}, {"q": "Identify the primary characteristic of non-monotonic reasoning:", "o": ["New information can invalidate previous conclusions", "All conclusions are guaranteed to be true", "Reasoning is always additive", "All information is static and unchanging"], "c": ["A"], "n": "Unlike classical monotonic logic, non-monotonic reasoning allows newly learned facts or exceptions to retract previously derived conclusions."}, {"q": "Choose the logic that is specifically designed to handle non-monotonic reasoning:", "o": ["Propositional Logic", "First-Order Logic", "Default Logic", "Modal Logic"], "c": ["C"], "n": "Reiter's Default Logic formalizes defeasible default rules ('typically X is Y unless proven otherwise') for non-monotonic reasoning."}, {"q": "Select the key purpose of justification-based truth maintenance systems:", "o": ["To verify the correctness of logical proofs", "To maintain consistency and justification for beliefs or conclusions", "To enhance the speed of computation", "To generate random facts for reasoning"], "c": ["B"], "n": "A Justification-Based Truth Maintenance System (`JTMS`) records dependency justifications for each derived belief so retracted assumptions automatically invalidate dependent conclusions."}, {"q": "Identify the primary use of semantic nets in knowledge representation:", "o": ["To store numerical data", "To represent relationships between concepts in a graphical format", "To encrypt data", "To perform statistical analysis"], "c": ["B"], "n": "Semantic networks visually and structurally encode taxonomic (`is-a`) and associative (`has-a`) relationships among concepts as labeled graphs."}, {"q": "Choose the approach used in statistical reasoning to make decisions based on data patterns:", "o": ["Deductive reasoning", "Inductive reasoning", "Abductive reasoning", "Philosophical reasoning"], "c": ["B"], "n": "Statistical learning generalizes from observed sample data patterns to broader probabilistic predictions via inductive reasoning."}, {"q": "Select the type of non-monotonic reasoning that involves drawing conclusions based on default assumptions:", "o": ["Abduction", "Default Reasoning", "Deduction", "Induction"], "c": ["B"], "n": "Default reasoning jumps to plausible conclusions in the absence of contradictory evidence."}, {"q": "Identify the logic that uses exceptions to handle cases if default rules do not apply:", "o": ["Description Logic", "Circumscription", "Classical Logic", "Fuzzy Logic"], "c": ["B"], "n": "McCarthy's Circumscription handles exceptions in non-monotonic reasoning by minimizing the extension of abnormality predicates."}, {"q": "Choose the type of truth maintenance system that supports reasoning with multiple possible justifications:", "o": ["Constraint-Based TMS", "Justification-Based TMS", "Logic-Based TMS", "Data-Driven TMS"], "c": ["B"], "n": "A Justification-Based Truth Maintenance System (`JTMS`) tracks alternative justification lists supporting each node in the dependency network."}, {"q": "Select the component in a semantic net that represents the relationship between concepts:", "o": ["Node", "Path", "Edge", "Label"], "c": ["C"], "n": "Directed edges (links/arcs) connect concept nodes in a semantic net to express semantic relationships between them."}, {"q": "Identify the statistical method used to estimate the probability of future events based on past data:", "o": ["Descriptive Statistics", "Experimental Statistics", "Non-parametric Statistics", "Inferential Statistics"], "c": ["D"], "n": "Inferential statistics uses historical sample data and probability models to estimate parameters and forecast future event likelihoods."}, {"q": "Explain the difference between `AI` and Non-`AI` techniques.", "o": ["AI techniques always require human intervention, Non-AI techniques do not.", "AI techniques can solve complex problems using learning and reasoning, while Non-AI techniques rely on predefined rules.", "Non-AI techniques use statistical models, while AI techniques do not.", "AI techniques are faster than Non-AI techniques in all cases."], "c": ["B"], "n": "`AI` systems leverage learning, heuristics, and symbolic reasoning to handle ambiguity, whereas conventional software executes fixed, explicit instructions."}, {"q": "Illustrate the concept of state space search with an example.", "o": ["Searching for a word in a dictionary.", "Navigating through a maze using all possible paths.", "Sorting a list of numbers.", "Solving a mathematical equation using algebra."], "c": ["B"], "n": "Navigating a maze explores states (positions) and transitions (moves) from entrance to exit, directly illustrating state space search."}, {"q": "Interpret the function of a knowledge base system.", "o": ["A system that collects random data for future use.", "A system that stores knowledge and applies reasoning to derive conclusions.", "A tool for managing file systems in an operating system.", "A database that only stores text information."], "c": ["B"], "n": "A knowledge base system combines structured domain knowledge (`KB`) with an inference engine to deduce answers to queries."}, {"q": "Manipulate a simple production system to solve a problem.", "o": ["Changing the rules within the production system to fit the given problem.", "Using brute-force to find the solution.", "Ignoring the rules and focusing on the output.", "Avoiding feedback loops within the system."], "c": ["A"], "n": "Adapting a production system to a new problem involves tailoring its `IF-THEN` production rules and conflict-resolution strategy."}, {"q": "Judge the effectiveness of a rational agent in a dynamic environment.", "o": ["A rational agent performs poorly in dynamic environments.", "A rational agent always makes decisions without considering environmental changes.", "A rational agent adjusts its actions based on the current state of the environment to achieve its goals.", "A rational agent ignores new information from the environment."], "c": ["C"], "n": "A rational agent continuously updates its internal state from new percepts and adapts its actions as the environment changes."}, {"q": "Modify a problem formulation to improve efficiency in `AI` search algorithms.", "o": ["Reducing the state space by eliminating irrelevant states.", "Increasing the number of possible moves.", "Making the problem more complex to challenge the algorithm.", "Ignoring redundant solutions."], "c": ["A"], "n": "Abstracting away irrelevant state variables shrinks the state space and branching factor, dramatically speeding up search."}, {"q": "Operate a knowledge-based system by applying the rule of inference.", "o": ["Add data without considering the logical relationship between facts.", "Infer new knowledge from existing facts using logical rules.", "Delete existing knowledge and replace it with new data.", "Avoid using any inference rules."], "c": ["B"], "n": "Applying inference rules (such as Modus Ponens) derives logically valid new assertions from existing facts in the knowledge base."}, {"q": "Practice state space search by applying breadth-first search.", "o": ["Explore the shallowest nodes first.", "Explore the deepest nodes first.", "Randomly select nodes for exploration.", "Search based on a heuristic function."], "c": ["A"], "n": "`BFS` uses a `FIFO` queue to expand all nodes at depth `d` before exploring any node at depth `d + 1`."}, {"q": "Predict the outcome of a rational agent in a stochastic environment.", "o": ["The agent will always succeed, regardless of randomness.", "The agent will ignore randomness and act based on the average case.", "The agent will adjust its behavior, but the outcome may still be uncertain.", "The agent will fail due to the unpredictability of the environment."], "c": ["C"], "n": "In a stochastic environment, a rational agent maximizes expected utility using percept feedback, though probabilistic transitions mean individual outcomes remain uncertain."}, {"q": "Prepare an intelligent agent for working in a partially observable environment.", "o": ["Ensure the agent has full access to all data.", "Equip the agent with sensors and the ability to reason under uncertainty.", "Ignore parts of the environment that are not observable.", "Reduce the complexity of the environment."], "c": ["B"], "n": "To handle partial observability, an agent combines sensor percepts with internal memory (belief states) and probabilistic or logical reasoning."}, {"q": "Select the sequence of steps taken in designing a fuzzy logic machine:", "o": ["Fuzzification → Rule evaluation → Defuzzification", "Fuzzification → Defuzzification → Rule evaluation", "Rule evaluation → Fuzzification → Defuzzification", "Rule evaluation → Defuzzification → Fuzzification"], "c": ["A"], "n": "A fuzzy inference pipeline first fuzzifies crisp inputs into membership grades, evaluates `IF-THEN` rules, and finally defuzzifies the result into a crisp output."}, {"q": "Let `A` be a set of comfortable houses given as `A = {(x₁, 0.8), (x₂, 0.9), (x₃, 0.1), (x₄, 0.7)}` and `B` the set of affordable houses `B = {(x₁, 0.9), (x₂, 0.8), (x₃, 0.6), (x₄, 0.2)}`. Choose the set of comfortable AND affordable houses:", "o": ["`{(x₁, 0.9), (x₂, 0.8), (x₃, 0.6), (x₄, 0.2)}`", "`{(x₁, 0.8), (x₂, 0.9), (x₃, 0.1), (x₄, 0.7)}`", "`{(x₁, 0.9), (x₂, 0.6), (x₃, 0.8), (x₄, 0.2)}`", "`{(x₁, 0.8), (x₂, 0.8), (x₃, 0.1), (x₄, 0.2)}`"], "c": ["D"], "n": "Fuzzy intersection (`AND`) takes `min(μ_A(x), μ_B(x))`: `min(0.8, 0.9) = 0.8`, `min(0.9, 0.8) = 0.8`, `min(0.1, 0.6) = 0.1`, and `min(0.7, 0.2) = 0.2`."}, {"q": "Select the sequence of steps taken in designing a fuzzy logic machine:", "o": ["Fuzzification → Rule evaluation → Defuzzification", "Fuzzification → Defuzzification → Rule evaluation", "Rule evaluation → Fuzzification → Defuzzification", "Rule evaluation → Defuzzification → Fuzzification"], "c": ["A"], "n": "Crisp inputs are converted to fuzzy sets (fuzzification), combined via fuzzy rules (rule evaluation), and mapped back to a crisp output (defuzzification)."}];
 
 (function() {
   const LETTERS = ["A", "B", "C", "D"];
   const STORE_THEME = "ai_mcq_theme_v2";
-  const STORE_STATE = "ai_mcq_progress_v2";
+  const AI_STORE_KEY = "artificialIntelligence_quizState_v1";
 
   // 1. Seeded Misty-Mountain SVG
   function mulberry32(seed) {
@@ -2297,7 +2749,7 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
     return escaped.replace(/`([^`]+)`/g, "<code>$1</code>");
   }
 
-  // 4. Sets & State
+  // 4. Sets, State & Scoped Persistence (artificialIntelligence_quizState_v1)
   const SETS = [
     { id: "all", label: `All ${QUESTIONS.length}`, start: 0, end: QUESTIONS.length },
     { id: "1-50", label: "1–50", start: 0, end: 50 },
@@ -2308,94 +2760,242 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
   ];
 
   let selectedSetId = "all";
+  let currentView = "home";
+  let fullQuizSnapshot = null;
+  let wrongList = [];
   let state = {
+    mode: "test",
     order: [],
     pos: 0,
     answers: {},
     setName: `All ${QUESTIONS.length}`
   };
 
-  function saveState() {
-    try {
-      localStorage.setItem(STORE_STATE, JSON.stringify(state));
-    } catch (e) {}
+  function isValidIdx(idx) {
+    return Number.isInteger(idx) && idx >= 0 && idx < QUESTIONS.length;
   }
 
-  function loadSavedState() {
+  function normalizeAnswersMap(raw) {
+    const clean = {};
+    if (!raw || typeof raw !== "object") return clean;
+    Object.keys(raw).forEach(k => {
+      const idx = Number(k);
+      const val = raw[k];
+      if (isValidIdx(idx) && LETTERS.includes(val)) {
+        clean[idx] = val;
+      }
+    });
+    return clean;
+  }
+
+  function formatOptionText(qIdx, letter) {
+    const item = QUESTIONS[qIdx];
+    const optIdx = LETTERS.indexOf(letter);
+    const txt = optIdx >= 0 && item.o[optIdx] !== undefined ? item.o[optIdx] : "";
+    return `${letter}. ${txt}`;
+  }
+
+  function formatCorrectAnswer(qIdx) {
+    const item = QUESTIONS[qIdx];
+    return item.c.map(ltr => formatOptionText(qIdx, ltr)).join(" or ");
+  }
+
+  function normalizeWrongList(raw) {
+    if (!Array.isArray(raw)) return [];
+    const seen = new Set();
+    const out = [];
+    raw.forEach(entry => {
+      if (!entry || typeof entry !== "object") return;
+      const qId = Number(entry.questionId);
+      const qIdx = qId - 1;
+      if (!isValidIdx(qIdx) || seen.has(qId)) return;
+      seen.add(qId);
+      out.push({
+        questionId: qId,
+        questionText: typeof entry.questionText === "string" ? entry.questionText : QUESTIONS[qIdx].q,
+        userAnswer: typeof entry.userAnswer === "string" ? entry.userAnswer : "",
+        correctAnswer: typeof entry.correctAnswer === "string" ? entry.correctAnswer : formatCorrectAnswer(qIdx)
+      });
+    });
+    out.sort((a, b) => a.questionId - b.questionId);
+    return out;
+  }
+
+  function sanitizeSnapshot(raw) {
+    if (!raw || typeof raw !== "object" || !Array.isArray(raw.order) || raw.order.length === 0) return null;
+    if (!raw.order.every(isValidIdx)) return null;
+    const order = raw.order.slice();
+    const pos = Math.max(0, Math.min(Number.isInteger(raw.pos) ? raw.pos : 0, order.length - 1));
+    return {
+      order,
+      pos,
+      answers: normalizeAnswersMap(raw.answers),
+      preAnswers: normalizeAnswersMap(raw.preAnswers || raw.answers),
+      setName: typeof raw.setName === "string" && raw.setName ? raw.setName : `All ${order.length}`
+    };
+  }
+
+  function loadSavedBundle() {
     try {
-      const raw = localStorage.getItem(STORE_STATE);
+      const raw = localStorage.getItem(AI_STORE_KEY);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
-      if (
-        parsed &&
-        Array.isArray(parsed.order) &&
-        parsed.order.length > 0 &&
-        parsed.order.every(idx => Number.isInteger(idx) && idx >= 0 && idx < QUESTIONS.length) &&
-        parsed.answers &&
-        typeof parsed.answers === "object"
-      ) {
-        return parsed;
-      }
+      if (!parsed || typeof parsed !== "object") return null;
+      const orderValid = Array.isArray(parsed.order) && parsed.order.every(isValidIdx);
+      const order = orderValid ? parsed.order.slice() : [];
+      const pos = order.length > 0
+        ? Math.max(0, Math.min(Number.isInteger(parsed.pos) ? parsed.pos : 0, order.length - 1))
+        : 0;
+      const mode = parsed.mode === "retake" ? "retake" : "test";
+      const view = parsed.view === "quiz" || parsed.view === "result" ? parsed.view : "home";
+      return {
+        version: 1,
+        view,
+        mode,
+        order,
+        pos,
+        answers: normalizeAnswersMap(parsed.answers),
+        setName: typeof parsed.setName === "string" && parsed.setName ? parsed.setName : `All ${order.length || QUESTIONS.length}`,
+        wrongList: normalizeWrongList(parsed.wrongList),
+        fullQuizSnapshot: sanitizeSnapshot(parsed.fullQuizSnapshot)
+      };
     } catch (e) {}
     return null;
   }
 
-
-  // 4B. Wrong Answers Persistence & Mode Helpers
-  const WRONG_KEY = "ai_mcq_wrong_v1";
-
-  function loadWrongIds() {
+  function hasSavedBundleKey() {
     try {
-      const raw = localStorage.getItem(WRONG_KEY);
-      if (!raw) return [];
-      const arr = JSON.parse(raw);
-      if (!Array.isArray(arr)) return [];
-      const seen = new Set();
-      return arr.filter(i => Number.isInteger(i) && i >= 0 && i < QUESTIONS.length && !seen.has(i) && seen.add(i));
+      return localStorage.getItem(AI_STORE_KEY) !== null;
     } catch (e) {
-      return [];
+      return false;
     }
   }
 
-  let wrongIds = loadWrongIds();
-
-  function saveWrongIds() {
+  function saveState(viewOverride) {
+    if (state.mode === "read") return;
     try {
-      localStorage.setItem(WRONG_KEY, JSON.stringify(wrongIds));
+      const payload = {
+        version: 1,
+        view: viewOverride || currentView || "home",
+        mode: state.mode === "retake" ? "retake" : "test",
+        order: state.order.slice(),
+        pos: state.pos,
+        answers: Object.assign({}, state.answers),
+        setName: state.setName,
+        wrongList: wrongList.map(w => ({
+          questionId: w.questionId,
+          questionText: w.questionText,
+          userAnswer: w.userAnswer,
+          correctAnswer: w.correctAnswer
+        })),
+        fullQuizSnapshot: fullQuizSnapshot
+          ? {
+              order: fullQuizSnapshot.order.slice(),
+              pos: fullQuizSnapshot.pos,
+              answers: Object.assign({}, fullQuizSnapshot.answers),
+              preAnswers: Object.assign({}, fullQuizSnapshot.preAnswers),
+              setName: fullQuizSnapshot.setName
+            }
+          : null
+      };
+      localStorage.setItem(AI_STORE_KEY, JSON.stringify(payload));
     } catch (e) {}
   }
 
-  function recordWrong(qIdx) {
-    if (!wrongIds.includes(qIdx)) {
-      wrongIds.push(qIdx);
-      saveWrongIds();
+  // 4B. Wrong Answers Tracking Helpers
+  function upsertWrong(qIdx, userLetter) {
+    const qId = qIdx + 1;
+    const record = {
+      questionId: qId,
+      questionText: QUESTIONS[qIdx].q,
+      userAnswer: formatOptionText(qIdx, userLetter),
+      correctAnswer: formatCorrectAnswer(qIdx)
+    };
+    const existingIdx = wrongList.findIndex(w => w.questionId === qId);
+    if (existingIdx !== -1) {
+      wrongList[existingIdx] = record;
+    } else {
+      wrongList.push(record);
+      wrongList.sort((a, b) => a.questionId - b.questionId);
     }
   }
 
   function removeWrong(qIdx) {
-    const next = wrongIds.filter(i => i !== qIdx);
-    if (next.length !== wrongIds.length) {
-      wrongIds = next;
-      saveWrongIds();
+    const qId = qIdx + 1;
+    const next = wrongList.filter(w => w.questionId !== qId);
+    if (next.length !== wrongList.length) {
+      wrongList = next;
     }
   }
 
-  function clearWrongIds() {
-    wrongIds = [];
-    saveWrongIds();
+  function clearWrongList() {
+    wrongList = [];
+  }
+
+  function updateWrongBadges() {
+    const count = wrongList.length;
+    const labelText = `${count} Wrong`;
+    const aria = `${count} wrong ${count === 1 ? "answer" : "answers"}. View wrong answers`;
+    const pairs = [
+      { btn: document.getElementById("desktopWrongBadge"), txt: document.getElementById("desktopWrongText") },
+      { btn: document.getElementById("mobileWrongBadge"), txt: document.getElementById("mobileWrongText") }
+    ];
+    pairs.forEach(({ btn, txt }) => {
+      if (!btn || !txt) return;
+      txt.textContent = labelText;
+      btn.classList.toggle("has-wrong", count > 0);
+      btn.setAttribute("aria-label", aria);
+    });
+    const bannerRetakeBtn = document.getElementById("btnRetakeWrongBanner");
+    if (bannerRetakeBtn) {
+      bannerRetakeBtn.disabled = count === 0;
+      bannerRetakeBtn.textContent = count > 0 ? `Retake Wrong (${count})` : "Retake Wrong (0)";
+    }
+    const quizWrongWrap = document.getElementById("quizWrongAction");
+    const quizWrongBtn = document.getElementById("btnQuizRetakeWrong");
+    if (quizWrongWrap && quizWrongBtn) {
+      quizWrongWrap.hidden = state.mode !== "test" || count === 0;
+      quizWrongBtn.textContent = `Retake Wrong Questions (${count})`;
+    }
+    updateHomeWrongUI();
   }
 
   function updateHomeWrongUI() {
     const btnWrong = document.getElementById("btnWrong");
     const hint = document.getElementById("homeHint");
     if (!btnWrong) return;
-    const count = wrongIds.length;
+    const count = wrongList.length;
     btnWrong.disabled = count === 0;
     btnWrong.textContent = count > 0 ? `Test wrong answers (${count})` : "Test wrong answers";
     if (hint) {
       hint.textContent = count > 0
         ? `${count} wrong ${count === 1 ? "answer" : "answers"} saved. Test these again until you get all right.`
         : "This option unlocks after you get any answer wrong in a test.";
+    }
+  }
+
+  function resetProgress() {
+    try {
+      localStorage.removeItem(AI_STORE_KEY);
+    } catch (e) {}
+    closeWrongModal(false);
+    closeDrawer();
+    wrongList = [];
+    fullQuizSnapshot = null;
+    state = {
+      mode: "test",
+      order: [],
+      pos: 0,
+      answers: {},
+      setName: `All ${QUESTIONS.length}`
+    };
+    updateWrongBadges();
+    updateHeaderMetrics();
+    setView("home", { skipSave: true });
+    refreshResumeCard();
+    const hint = document.getElementById("homeHint");
+    if (hint) {
+      hint.textContent = "Progress cleared. This option unlocks after you get any answer wrong in a test.";
     }
   }
 
@@ -2417,10 +3017,12 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
   }
 
   function refreshResumeCard() {
-    const saved = loadSavedState();
+    const saved = loadSavedBundle();
     const card = document.getElementById("resumeCard");
-    if (!saved) {
+    const resetWrap = document.getElementById("homeResetWrap");
+    if (!saved || saved.order.length === 0) {
       card.hidden = true;
+      if (resetWrap) resetWrap.hidden = !hasSavedBundleKey();
       return;
     }
     const total = saved.order.length;
@@ -2433,14 +3035,18 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
         if (QUESTIONS[qIdx].c.includes(pick)) correct++;
       }
     });
-    if (answered === 0 && saved.pos === 0) {
+    if (answered === 0 && saved.pos === 0 && saved.mode !== "retake" && saved.wrongList.length === 0) {
       card.hidden = true;
+      if (resetWrap) resetWrap.hidden = !hasSavedBundleKey();
       return;
     }
-    document.getElementById("resumeSetLabel").textContent = saved.setName || `All ${total}`;
+    document.getElementById("resumeSetLabel").textContent = saved.mode === "retake"
+      ? `Retake Mode (${total} wrong)`
+      : (saved.setName || `All ${total}`);
     document.getElementById("resumeStats").textContent = `${answered} of ${total} answered, ${correct} correct`;
-    document.getElementById("resumeBar").style.width = `${Math.round((answered / total) * 100)}%`;
+    document.getElementById("resumeBar").style.width = `${total > 0 ? Math.round((answered / total) * 100) : 0}%`;
     card.hidden = false;
+    if (resetWrap) resetWrap.hidden = true;
   }
 
   // 6. View Switching
@@ -2450,8 +3056,11 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
     result: document.getElementById("viewResult")
   };
 
-  function setView(name) {
+  function setView(name, opts) {
+    const skipSave = Boolean(opts && opts.skipSave);
+    currentView = name;
     document.body.dataset.v = name;
+    document.body.dataset.quizMode = state.mode || "test";
     const ox = name === "quiz" ? "none" : "";
     document.documentElement.style.overscrollBehaviorX = ox;
     document.body.style.overscrollBehaviorX = ox;
@@ -2459,7 +3068,33 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
       views[k].classList.toggle("active", k === name);
     });
     if (name === "home") {
-      updateHomeWrongUI();
+      if (state.mode === "read") {
+        const saved = loadSavedBundle();
+        if (saved) {
+          wrongList = saved.wrongList;
+          fullQuizSnapshot = saved.fullQuizSnapshot;
+          state = {
+            mode: saved.mode,
+            order: saved.order,
+            pos: saved.pos,
+            answers: saved.answers,
+            setName: saved.setName
+          };
+        } else {
+          state = {
+            mode: "test",
+            order: [],
+            pos: 0,
+            answers: {},
+            setName: `All ${QUESTIONS.length}`
+          };
+        }
+        document.body.dataset.quizMode = state.mode || "test";
+      }
+      if (!skipSave && hasSavedBundleKey()) {
+        saveState("home");
+      }
+      updateWrongBadges();
       refreshResumeCard();
     }
     if (window.__navRecord) window.__navRecord(name);
@@ -2495,6 +3130,7 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
   let pendingSlide = null;
 
   function updateHeaderMetrics() {
+    document.body.dataset.quizMode = state.mode || "test";
     if (state.mode === "read") {
       const total = state.order.length;
       const readText = `Read · ${total}`;
@@ -2502,6 +3138,7 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
       document.getElementById("mobileScore").textContent = readText;
       const pct = total > 0 ? ((state.pos + 1) / total) * 100 : 0;
       document.getElementById("progFill").style.width = `${pct}%`;
+      updateWrongBadges();
       return;
     }
     const { total, answered, correct } = computeStats();
@@ -2510,6 +3147,7 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
     document.getElementById("mobileScore").textContent = scoreText;
     const pct = total > 0 ? (answered / total) * 100 : 0;
     document.getElementById("progFill").style.width = `${pct}%`;
+    updateWrongBadges();
   }
 
   // 9. Build a Single Question Card
@@ -2571,6 +3209,7 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
         } else {
           btn.classList.add("is-dim");
         }
+        if (!isRead) btn.setAttribute("aria-pressed", isPickedOpt ? "true" : "false");
       } else {
         btn.addEventListener("click", () => handleAnswer(orderPos, letter));
       }
@@ -2626,15 +3265,37 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
   function handleAnswer(orderPos, letter) {
     if (state.mode === "read") return;
     const qIdx = state.order[orderPos];
+    if (!isValidIdx(qIdx)) return;
     if (state.answers[qIdx]) return; // Locked answer never changes
     state.answers[qIdx] = letter;
     state.pos = orderPos;
-    if (QUESTIONS[qIdx].c.includes(letter)) {
-      removeWrong(qIdx);
+    const isCorrect = QUESTIONS[qIdx].c.includes(letter);
+
+    if (state.mode === "retake") {
+      if (isCorrect) {
+        removeWrong(qIdx);
+        if (fullQuizSnapshot) {
+          fullQuizSnapshot.answers[qIdx] = letter;
+        }
+      } else {
+        upsertWrong(qIdx, letter);
+        if (fullQuizSnapshot) {
+          if (fullQuizSnapshot.preAnswers && Object.prototype.hasOwnProperty.call(fullQuizSnapshot.preAnswers, qIdx)) {
+            fullQuizSnapshot.answers[qIdx] = fullQuizSnapshot.preAnswers[qIdx];
+          } else {
+            delete fullQuizSnapshot.answers[qIdx];
+          }
+        }
+      }
     } else {
-      recordWrong(qIdx);
+      if (isCorrect) {
+        removeWrong(qIdx);
+      } else {
+        upsertWrong(qIdx, letter);
+      }
     }
-    saveState();
+
+    saveState("quiz");
     updateHeaderMetrics();
     pendingSlide = null;
 
@@ -2649,8 +3310,12 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
   // 10. Render Paginated Slide View (1 MCQ per page)
   function renderQuizView() {
     const isRead = state.mode === "read";
+    const isRetake = state.mode === "retake";
     const fTop = document.getElementById("btnFinish");
     if (fTop) fTop.textContent = isRead ? "Take test" : "Finish";
+
+    const retakeBanner = document.getElementById("retakeBanner");
+    if (retakeBanner) retakeBanner.hidden = !isRetake;
 
     const host = document.getElementById("cardsHost");
     const pager = document.getElementById("mobilePager");
@@ -2679,18 +3344,18 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
   }
 
   function stepQuestion(delta) {
-    if (document.body.dataset.v !== "quiz") return;
+    if (document.body.dataset.v !== "quiz") return false;
     const target = state.pos + delta;
     if (target < 0 || target >= state.order.length) return false;
     pendingSlide = delta > 0 ? "next" : "prev";
     state.pos = target;
-    if (state.mode !== "read") saveState();
+    if (state.mode !== "read") saveState("quiz");
     renderQuizView();
     window.scrollTo({ top: 0, behavior: "smooth" });
     return true;
   }
 
-  // 11. Read / Test / Wrong-Only Flows
+  // 11. Read / Test / Retake Flows
   function startReadMode() {
     const order = [];
     for (let i = 0; i < QUESTIONS.length; i++) {
@@ -2704,7 +3369,7 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
       setName: `Read all ${QUESTIONS.length}`
     };
     pendingSlide = null;
-    setView("quiz");
+    setView("quiz", { skipSave: true });
     renderQuizView();
   }
 
@@ -2717,7 +3382,10 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
     const isFullReset = Boolean(options.resetWrongs) || (!order && setObj.id === SETS[0].id && mode === "test");
 
     if (isFullReset) {
-      clearWrongIds();
+      clearWrongList();
+      fullQuizSnapshot = null;
+    } else if (mode === "test") {
+      fullQuizSnapshot = null;
     }
 
     if (!order) {
@@ -2744,7 +3412,7 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
       setName: name
     };
     pendingSlide = null;
-    saveState();
+    saveState("quiz");
     setView("quiz");
     renderQuizView();
   }
@@ -2766,31 +3434,106 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
     startNewQuiz(order, shuffled ? `${SETS[0].label} (Shuffled)` : SETS[0].label, { mode: "test", resetWrongs: true });
   }
 
-  function startWrongTest() {
-    if (wrongIds.length === 0) return;
-    const order = wrongIds.slice();
-    startNewQuiz(order, `Wrong answers (${order.length})`, { mode: "wrong", resetWrongs: false });
+  function startRetakeMode() {
+    if (wrongList.length === 0) return;
+
+    if (state.mode !== "retake") {
+      if (state.mode === "test" && state.order.length > 0) {
+        fullQuizSnapshot = {
+          order: state.order.slice(),
+          pos: state.pos,
+          answers: Object.assign({}, state.answers),
+          preAnswers: Object.assign({}, state.answers),
+          setName: state.setName || `All ${state.order.length}`
+        };
+      } else {
+        const saved = loadSavedBundle();
+        if (saved && saved.fullQuizSnapshot) {
+          fullQuizSnapshot = saved.fullQuizSnapshot;
+        } else if (saved && saved.mode === "test" && saved.order.length > 0) {
+          fullQuizSnapshot = {
+            order: saved.order.slice(),
+            pos: saved.pos,
+            answers: Object.assign({}, saved.answers),
+            preAnswers: Object.assign({}, saved.answers),
+            setName: saved.setName || `All ${saved.order.length}`
+          };
+        }
+      }
+    }
+
+    const retakeOrder = wrongList.map(w => w.questionId - 1);
+    startNewQuiz(retakeOrder, "Retake Mode – Wrong Questions Only", { mode: "retake", resetWrongs: false });
+  }
+
+  function backToFullQuiz() {
+    if (fullQuizSnapshot && Array.isArray(fullQuizSnapshot.order) && fullQuizSnapshot.order.length > 0) {
+      state = {
+        mode: "test",
+        order: fullQuizSnapshot.order.slice(),
+        pos: Math.max(0, Math.min(fullQuizSnapshot.pos || 0, fullQuizSnapshot.order.length - 1)),
+        answers: Object.assign({}, fullQuizSnapshot.answers),
+        setName: fullQuizSnapshot.setName || `All ${fullQuizSnapshot.order.length}`
+      };
+    } else {
+      const order = [];
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        order.push(i);
+      }
+      state = {
+        mode: "test",
+        order,
+        pos: 0,
+        answers: {},
+        setName: `All ${QUESTIONS.length}`
+      };
+    }
+    fullQuizSnapshot = null;
+    pendingSlide = null;
+    saveState("quiz");
+    setView("quiz");
+    renderQuizView();
   }
 
   document.getElementById("btnRead").addEventListener("click", startReadMode);
   document.getElementById("btnStart").addEventListener("click", () => startNewQuiz());
-  document.getElementById("btnWrong").addEventListener("click", startWrongTest);
+  document.getElementById("btnWrong").addEventListener("click", startRetakeMode);
+  document.getElementById("btnRetakeWrongBanner").addEventListener("click", startRetakeMode);
+  document.getElementById("btnQuizRetakeWrong").addEventListener("click", startRetakeMode);
+  document.getElementById("btnBackToFull").addEventListener("click", backToFullQuiz);
+  document.getElementById("btnResetResume").addEventListener("click", resetProgress);
+  document.getElementById("btnResetHome").addEventListener("click", resetProgress);
 
   document.getElementById("btnResumeContinue").addEventListener("click", () => {
-    const saved = loadSavedState();
-    if (!saved) return startNewQuiz();
-    state = saved;
-    if (!state.mode || state.mode === "read") state.mode = "test";
+    const saved = loadSavedBundle();
+    if (!saved || saved.order.length === 0) return startNewQuiz();
+    wrongList = saved.wrongList;
+    fullQuizSnapshot = saved.fullQuizSnapshot;
+    state = {
+      mode: saved.mode === "retake" ? "retake" : "test",
+      order: saved.order,
+      pos: saved.pos,
+      answers: saved.answers,
+      setName: saved.setName
+    };
     pendingSlide = null;
+    saveState("quiz");
     setView("quiz");
     renderQuizView();
   });
 
   document.getElementById("btnResumeResults").addEventListener("click", () => {
-    const saved = loadSavedState();
-    if (!saved) return;
-    state = saved;
-    if (!state.mode || state.mode === "read") state.mode = "test";
+    const saved = loadSavedBundle();
+    if (!saved || saved.order.length === 0) return;
+    wrongList = saved.wrongList;
+    fullQuizSnapshot = saved.fullQuizSnapshot;
+    state = {
+      mode: saved.mode === "retake" ? "retake" : "test",
+      order: saved.order,
+      pos: saved.pos,
+      answers: saved.answers,
+      setName: saved.setName
+    };
     showResults();
   });
 
@@ -2821,23 +3564,43 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
   document.getElementById("brandBtn").addEventListener("click", () => setView("home"));
 
   // 12. Result Screen
-  function showResults() {
+  function showResults(opts) {
+    const skipSave = Boolean(opts && opts.skipSave);
     closeDrawer();
     const { total, correct, wrong, skipped } = computeStats();
     const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+    const isRetake = state.mode === "retake";
+    const wrongCount = wrongList.length;
 
-    setView("result");
+    if (!skipSave && state.mode !== "read") {
+      saveState("result");
+    }
+    setView("result", { skipSave: true });
+    updateHeaderMetrics();
+
+    const retakeBadge = document.getElementById("retakeResultBadge");
+    const retakeSummary = document.getElementById("retakeResultSummary");
+    if (retakeBadge) retakeBadge.hidden = !isRetake;
+    if (retakeSummary) {
+      retakeSummary.hidden = !isRetake;
+      if (isRetake) {
+        retakeSummary.textContent = `Correct: ${correct} | Still wrong: ${wrongCount}`;
+      }
+    }
+
     document.getElementById("marksTitle").textContent = `${correct} out of ${total} marks`;
     document.getElementById("statCorrect").textContent = correct;
-    document.getElementById("statWrong").textContent = wrong;
+    document.getElementById("statWrong").textContent = isRetake ? wrongCount : wrong;
     document.getElementById("statSkipped").textContent = skipped;
     document.getElementById("statTotal").textContent = total;
 
     let band = "Read all the answers first, then take the test again.";
-    if (wrongIds.length === 0 && pct === 100) {
-      band = state.mode === "wrong"
-        ? "You fixed all the wrong answers. Take the full test again or go back to the menu."
-        : "Full marks. Zero wrong answers.";
+    if (isRetake) {
+      band = wrongCount === 0
+        ? "You fixed all the wrong answers. Head back to the full quiz or menu."
+        : "Some wrong questions remain. Retake the remaining wrong questions or return to the full quiz.";
+    } else if (wrongCount === 0 && pct === 100) {
+      band = "Full marks. Zero wrong answers.";
     } else if (pct >= 85) {
       band = "Good score. Check any missed questions below if needed.";
     } else if (pct >= 70) {
@@ -2878,52 +3641,77 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
     const actionsHost = document.getElementById("resultActions");
     actionsHost.innerHTML = "";
 
-    const wrongCount = wrongIds.length;
+    if (isRetake) {
+      const btnRetakeRem = document.createElement("button");
+      btnRetakeRem.type = "button";
+      btnRetakeRem.id = "btnRetakeRemaining";
+      btnRetakeRem.className = "primary-btn";
+      btnRetakeRem.textContent = "Retake Remaining Wrong Questions";
+      btnRetakeRem.disabled = wrongCount === 0;
+      btnRetakeRem.addEventListener("click", startRetakeMode);
+      actionsHost.appendChild(btnRetakeRem);
 
-    if (wrongCount > 0) {
-      const btnWrongRes = document.createElement("button");
-      btnWrongRes.type = "button";
-      btnWrongRes.className = skipped === 0 ? "primary-btn" : "secondary-btn";
-      btnWrongRes.textContent = `Test wrong answers (${wrongCount})`;
-      btnWrongRes.addEventListener("click", startWrongTest);
-      actionsHost.appendChild(btnWrongRes);
+      const btnBackFull = document.createElement("button");
+      btnBackFull.type = "button";
+      btnBackFull.id = "btnResultBackToFull";
+      btnBackFull.className = wrongCount === 0 ? "primary-btn" : "secondary-btn";
+      btnBackFull.textContent = "Back to Full Quiz";
+      btnBackFull.addEventListener("click", backToFullQuiz);
+      actionsHost.appendChild(btnBackFull);
+    } else {
+      if (wrongCount > 0) {
+        const btnWrongRes = document.createElement("button");
+        btnWrongRes.type = "button";
+        btnWrongRes.className = skipped === 0 ? "primary-btn" : "secondary-btn";
+        btnWrongRes.textContent = `Test wrong answers (${wrongCount})`;
+        btnWrongRes.addEventListener("click", startRetakeMode);
+        actionsHost.appendChild(btnWrongRes);
+      }
+
+      if (skipped > 0) {
+        const btnCont = document.createElement("button");
+        btnCont.type = "button";
+        btnCont.className = "primary-btn";
+        btnCont.textContent = "Continue test";
+        btnCont.addEventListener("click", () => {
+          const firstUnanswered = state.order.findIndex(qIdx => !state.answers[qIdx]);
+          if (firstUnanswered !== -1) state.pos = firstUnanswered;
+          pendingSlide = null;
+          saveState("quiz");
+          setView("quiz");
+          renderQuizView();
+        });
+        actionsHost.appendChild(btnCont);
+      }
+
+      const btnFull = document.createElement("button");
+      btnFull.type = "button";
+      btnFull.className = wrongCount === 0 && skipped === 0 ? "primary-btn" : "secondary-btn";
+      btnFull.textContent = "Take full test again";
+      btnFull.addEventListener("click", startFullTestAgain);
+      actionsHost.appendChild(btnFull);
+
+      const btnReadRes = document.createElement("button");
+      btnReadRes.type = "button";
+      btnReadRes.className = "secondary-btn";
+      btnReadRes.textContent = "Read answers";
+      btnReadRes.addEventListener("click", startReadMode);
+      actionsHost.appendChild(btnReadRes);
+
+      const btnResetRes = document.createElement("button");
+      btnResetRes.type = "button";
+      btnResetRes.className = "secondary-btn";
+      btnResetRes.textContent = "Reset progress";
+      btnResetRes.addEventListener("click", resetProgress);
+      actionsHost.appendChild(btnResetRes);
+
+      const btnMenuRes = document.createElement("button");
+      btnMenuRes.type = "button";
+      btnMenuRes.className = "secondary-btn";
+      btnMenuRes.textContent = "Menu";
+      btnMenuRes.addEventListener("click", () => setView("home"));
+      actionsHost.appendChild(btnMenuRes);
     }
-
-    if (skipped > 0) {
-      const btnCont = document.createElement("button");
-      btnCont.type = "button";
-      btnCont.className = "primary-btn";
-      btnCont.textContent = "Continue test";
-      btnCont.addEventListener("click", () => {
-        const firstUnanswered = state.order.findIndex(qIdx => !state.answers[qIdx]);
-        if (firstUnanswered !== -1) state.pos = firstUnanswered;
-        pendingSlide = null;
-        setView("quiz");
-        renderQuizView();
-      });
-      actionsHost.appendChild(btnCont);
-    }
-
-    const btnFull = document.createElement("button");
-    btnFull.type = "button";
-    btnFull.className = wrongCount === 0 && skipped === 0 ? "primary-btn" : "secondary-btn";
-    btnFull.textContent = "Take full test again";
-    btnFull.addEventListener("click", startFullTestAgain);
-    actionsHost.appendChild(btnFull);
-
-    const btnReadRes = document.createElement("button");
-    btnReadRes.type = "button";
-    btnReadRes.className = "secondary-btn";
-    btnReadRes.textContent = "Read answers";
-    btnReadRes.addEventListener("click", startReadMode);
-    actionsHost.appendChild(btnReadRes);
-
-    const btnMenuRes = document.createElement("button");
-    btnMenuRes.type = "button";
-    btnMenuRes.className = "secondary-btn";
-    btnMenuRes.textContent = "Menu";
-    btnMenuRes.addEventListener("click", () => setView("home"));
-    actionsHost.appendChild(btnMenuRes);
 
     // Missed Review Cards
     const missedOrder = state.order.filter(qIdx => {
@@ -2932,8 +3720,8 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
     });
 
     const missedSection = document.getElementById("missedSection");
-    const missedList = document.getElementById("missedList");
-    missedList.innerHTML = "";
+    const missedListEl = document.getElementById("missedList");
+    missedListEl.innerHTML = "";
 
     if (missedOrder.length === 0) {
       missedSection.hidden = true;
@@ -2977,9 +3765,200 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
 
         frag.appendChild(card);
       });
-      missedList.appendChild(frag);
+      missedListEl.appendChild(frag);
     }
   }
+
+  // 12B. Wrong Answers Pop-up Card (Accessible Dialog + Focus Trap)
+  const wrongModalBackdrop = document.getElementById("wrongModalBackdrop");
+  const wrongModal = document.getElementById("wrongModal");
+  let wrongModalTrigger = null;
+  let wrongModalCloseTimer = 0;
+
+  function isWrongModalOpen() {
+    return Boolean(wrongModalBackdrop && wrongModalBackdrop.classList.contains("open"));
+  }
+
+  function getModalFocusableElements() {
+    if (!wrongModal) return [];
+    const selector = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    return Array.from(wrongModal.querySelectorAll(selector)).filter(el => el.offsetParent !== null || el === document.activeElement);
+  }
+
+  function jumpToQuestionFromModal(qIdx) {
+    closeWrongModal(false);
+    if (!isValidIdx(qIdx)) return;
+
+    if (state.mode === "read") {
+      const saved = loadSavedBundle();
+      if (saved && saved.order.length > 0) {
+        wrongList = saved.wrongList;
+        fullQuizSnapshot = saved.fullQuizSnapshot;
+        state = {
+          mode: saved.mode === "retake" ? "retake" : "test",
+          order: saved.order,
+          pos: saved.pos,
+          answers: saved.answers,
+          setName: saved.setName
+        };
+      } else {
+        const order = [];
+        for (let i = 0; i < QUESTIONS.length; i++) order.push(i);
+        state = { mode: "test", order, pos: 0, answers: {}, setName: `All ${QUESTIONS.length}` };
+      }
+    }
+
+    let targetPos = state.order.indexOf(qIdx);
+    if (targetPos === -1) {
+      if (state.mode === "retake" && fullQuizSnapshot) {
+        backToFullQuiz();
+        targetPos = state.order.indexOf(qIdx);
+      }
+      if (targetPos === -1) {
+        const order = [];
+        for (let i = 0; i < QUESTIONS.length; i++) order.push(i);
+        state.mode = "test";
+        state.order = order;
+        state.setName = `All ${QUESTIONS.length}`;
+        targetPos = qIdx;
+      }
+    }
+
+    state.pos = Math.max(0, targetPos);
+    pendingSlide = null;
+    saveState("quiz");
+    setView("quiz");
+    renderQuizView();
+
+    const card = document.querySelector("#cardsHost .q-card");
+    if (card) {
+      card.setAttribute("tabindex", "-1");
+      card.focus({ preventScroll: true });
+    }
+  }
+
+  function renderWrongModal() {
+    const count = wrongList.length;
+    const sub = document.getElementById("wrongModalSub");
+    const body = document.getElementById("wrongModalBody");
+    const btnRetake = document.getElementById("btnModalRetake");
+
+    if (sub) {
+      sub.textContent = count === 0
+        ? "0 questions wrong"
+        : (count === 1 ? "You got 1 question wrong" : `You got ${count} questions wrong`);
+    }
+    if (btnRetake) {
+      btnRetake.disabled = count === 0;
+    }
+
+    body.innerHTML = "";
+    if (count === 0) {
+      const empty = document.createElement("p");
+      empty.className = "wrong-empty";
+      empty.textContent = "No wrong answers yet 🎉";
+      body.appendChild(empty);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    wrongList.forEach(entry => {
+      const itemBtn = document.createElement("button");
+      itemBtn.type = "button";
+      itemBtn.className = "wrong-item";
+
+      const top = document.createElement("div");
+      top.className = "wrong-item-top";
+      const num = document.createElement("span");
+      num.className = "wrong-item-num";
+      num.textContent = `Question ${entry.questionId}`;
+      const jump = document.createElement("span");
+      jump.className = "wrong-item-jump";
+      jump.textContent = "Jump →";
+      top.appendChild(num);
+      top.appendChild(jump);
+      itemBtn.appendChild(top);
+
+      const qText = document.createElement("p");
+      qText.className = "wrong-item-q";
+      qText.innerHTML = formatRichText(entry.questionText);
+      itemBtn.appendChild(qText);
+
+      const ansWrap = document.createElement("div");
+      ansWrap.className = "wrong-item-ans";
+
+      const yourLine = document.createElement("span");
+      yourLine.className = "wrong-item-your";
+      yourLine.innerHTML = `Your answer: ${formatRichText(entry.userAnswer)}`;
+      ansWrap.appendChild(yourLine);
+
+      const okLine = document.createElement("span");
+      okLine.className = "wrong-item-correct";
+      okLine.innerHTML = `Correct answer: ${formatRichText(entry.correctAnswer)}`;
+      ansWrap.appendChild(okLine);
+
+      itemBtn.appendChild(ansWrap);
+      itemBtn.addEventListener("click", () => jumpToQuestionFromModal(entry.questionId - 1));
+      frag.appendChild(itemBtn);
+    });
+    body.appendChild(frag);
+  }
+
+  function openWrongModal(triggerEl) {
+    if (!wrongModalBackdrop || !wrongModal) return;
+    closeDrawer();
+    clearTimeout(wrongModalCloseTimer);
+    wrongModalTrigger = triggerEl || document.activeElement;
+    renderWrongModal();
+    wrongModalBackdrop.hidden = false;
+    wrongModalBackdrop.setAttribute("aria-hidden", "false");
+    void wrongModalBackdrop.offsetWidth;
+    wrongModalBackdrop.classList.add("open");
+    document.body.classList.add("modal-open");
+    const closeBtn = document.getElementById("btnCloseWrongX");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeWrongModal(restoreFocus) {
+    if (!wrongModalBackdrop) return;
+    const wasOpen = isWrongModalOpen() || !wrongModalBackdrop.hidden;
+    wrongModalBackdrop.classList.remove("open");
+    wrongModalBackdrop.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    clearTimeout(wrongModalCloseTimer);
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      wrongModalBackdrop.hidden = true;
+    } else {
+      wrongModalCloseTimer = setTimeout(() => {
+        if (!isWrongModalOpen()) wrongModalBackdrop.hidden = true;
+      }, 190);
+    }
+    if (wasOpen && restoreFocus !== false && wrongModalTrigger && typeof wrongModalTrigger.focus === "function") {
+      wrongModalTrigger.focus();
+    }
+  }
+
+  const desktopWrongBadge = document.getElementById("desktopWrongBadge");
+  const mobileWrongBadge = document.getElementById("mobileWrongBadge");
+  if (desktopWrongBadge) {
+    desktopWrongBadge.addEventListener("click", () => openWrongModal(desktopWrongBadge));
+  }
+  if (mobileWrongBadge) {
+    mobileWrongBadge.addEventListener("click", () => openWrongModal(mobileWrongBadge));
+  }
+  document.getElementById("btnCloseWrongX").addEventListener("click", () => closeWrongModal(true));
+  document.getElementById("btnModalClose").addEventListener("click", () => closeWrongModal(true));
+  document.getElementById("btnModalRetake").addEventListener("click", () => {
+    if (wrongList.length === 0) return;
+    closeWrongModal(false);
+    startRetakeMode();
+  });
+  wrongModalBackdrop.addEventListener("click", e => {
+    if (e.target === wrongModalBackdrop) {
+      closeWrongModal(true);
+    }
+  });
 
   // 13. Questions Drawer
   const drawer = document.getElementById("drawer");
@@ -3008,7 +3987,7 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
       btn.addEventListener("click", () => {
         pendingSlide = orderPos > state.pos ? "next" : (orderPos < state.pos ? "prev" : null);
         state.pos = orderPos;
-        if (!isRead) saveState();
+        if (!isRead) saveState("quiz");
         closeDrawer();
         renderQuizView();
       });
@@ -3033,6 +4012,36 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
 
   // 14. Keyboard, Swipe, Drag & Touchpad Horizontal Slide Gestures
   document.addEventListener("keydown", e => {
+    if (isWrongModalOpen()) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeWrongModal(true);
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = getModalFocusableElements();
+        if (focusables.length === 0) {
+          e.preventDefault();
+          wrongModal.focus();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !wrongModal.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last || !wrongModal.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+      return;
+    }
+
     if (e.key === "Escape" && drawer.classList.contains("open")) {
       closeDrawer();
       return;
@@ -3062,7 +4071,7 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
     if (!stage || !dragTarget) return;
 
     const reducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isQuizActive = () => document.body.dataset.v === "quiz" && !drawer.classList.contains("open");
+    const isQuizActive = () => document.body.dataset.v === "quiz" && !drawer.classList.contains("open") && !isWrongModalOpen();
     const getCard = () => stage.querySelector(".q-card");
     const canStep = delta => {
       const t = state.pos + delta;
@@ -3199,7 +4208,7 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
       if (!isQuizActive()) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const tgt = e.target && e.target.nodeType === 1 ? e.target : null;
-      if (tgt && tgt.closest("#subjSidebar, #questionDrawer, input, textarea, select")) return;
+      if (tgt && tgt.closest("#subjSidebar, #questionDrawer, #drawer, #wrongModal, input, textarea, select")) return;
 
       const unit = e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? window.innerWidth : 1);
       let dx = e.deltaX * unit;
@@ -3366,7 +4375,7 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
     }
 
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape" && document.body.classList.contains("sb-open")) {
+      if (e.key === "Escape" && !isWrongModalOpen() && document.body.classList.contains("sb-open")) {
         setSidebarOpen(false);
       }
     });
@@ -3434,11 +4443,37 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
     syncNavBtns();
   })();
 
-  // Init
-  buildMountainScene();
-  updateHomeWrongUI();
-  renderSetChips();
-  refreshResumeCard();
+  // Init & Restore State
+  function restoreOnLoad() {
+    buildMountainScene();
+    renderSetChips();
+    const saved = loadSavedBundle();
+    if (saved) {
+      wrongList = saved.wrongList;
+      fullQuizSnapshot = saved.fullQuizSnapshot;
+      state = {
+        mode: saved.mode === "retake" ? "retake" : "test",
+        order: saved.order,
+        pos: saved.pos,
+        answers: saved.answers,
+        setName: saved.setName
+      };
+      if (saved.view === "quiz" && state.order.length > 0) {
+        setView("quiz", { skipSave: true });
+        renderQuizView();
+        return;
+      }
+      if (saved.view === "result" && state.order.length > 0) {
+        showResults({ skipSave: true });
+        return;
+      }
+    }
+    setView("home", { skipSave: true });
+    updateWrongBadges();
+    refreshResumeCard();
+  }
+
+  restoreOnLoad();
 })();
 </script>
 </body>

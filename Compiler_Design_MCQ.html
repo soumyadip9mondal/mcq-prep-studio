@@ -2028,12 +2028,6 @@ body[data-quiz-mode="read"] .wrong-badge {
   border-color: var(--bad-line);
 }
 
-.opt-tile.is-dim:not(:disabled):hover {
-  opacity: 0.86;
-  background: var(--surf2);
-  border-color: var(--line-strong);
-}
-
 /* Retake Mode Banner & Result Summary */
 .retake-banner[hidden],
 .retake-result-badge[hidden],
@@ -3206,26 +3200,19 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
       btn.type = "button";
       btn.className = "opt-tile";
 
-      if (isRead) {
+      if (isRead || isAnswered) {
         btn.disabled = true;
-        if (item.c.includes(letter)) {
+        const isCorrectOpt = item.c.includes(letter);
+        const isPickedOpt = !isRead && picked === letter;
+        if (isCorrectOpt) {
           btn.classList.add("is-correct");
+        } else if (isPickedOpt) {
+          btn.classList.add("is-wrong");
         } else {
           btn.classList.add("is-dim");
         }
+        if (!isRead) btn.setAttribute("aria-pressed", isPickedOpt ? "true" : "false");
       } else {
-        if (isAnswered) {
-          const isCorrectOpt = item.c.includes(letter);
-          const isPickedOpt = picked === letter;
-          if (isCorrectOpt) {
-            btn.classList.add("is-correct");
-          } else if (isPickedOpt) {
-            btn.classList.add("is-wrong");
-          } else {
-            btn.classList.add("is-dim");
-          }
-          btn.setAttribute("aria-pressed", isPickedOpt ? "true" : "false");
-        }
         btn.addEventListener("click", () => handleAnswer(orderPos, letter));
       }
 
@@ -3281,7 +3268,7 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
     if (state.mode === "read") return;
     const qIdx = state.order[orderPos];
     if (!isValidIdx(qIdx)) return;
-    if (state.answers[qIdx] === letter) return;
+    if (state.answers[qIdx]) return; // Locked answer never changes
     state.answers[qIdx] = letter;
     state.pos = orderPos;
     const isCorrect = QUESTIONS[qIdx].c.includes(letter);
