@@ -895,7 +895,7 @@ function applyAnswer(i,l){
  const applyOffset=px=>{const c=getCard();if(!c||reducedMotion())return;c.classList.remove('slide-next','slide-prev');c.style.animation='none';c.style.transition='none';c.style.transform=`translateX(${px}px)`};
  const resetOffset=()=>{const c=getCard();if(!c)return;c.style.transition=reducedMotion()?'none':'transform .2s cubic-bezier(.22,1,.36,1)';c.style.transform='translateX(0)'};
  let sup=0;
- dragTarget.addEventListener('click',e=>{if(Date.now()<sup&&!e.target.closest('.nav')){sup=0;e.stopPropagation();e.preventDefault()}},true);
+ dragTarget.addEventListener('click',e=>{if(Date.now()<sup&&!e.target.closest('.sticky-top, header, .top-action-strip, .nav')){sup=0;e.stopPropagation();e.preventDefault()}},true);
  let sx=0,sy=0,dx=0,ax=null,act=false,pid=null;
  const beg=(x,y,id,t)=>{if(!isQuizActive()||(t&&t.closest&&t.closest('header, .top-action-strip, .nav, input, textarea, select, a')))return;sx=x;sy=y;dx=0;ax=null;act=true;pid=id};
  const mov=(x,y)=>{if(!act)return;const mx=x-sx,my=y-sy;
@@ -1046,10 +1046,22 @@ let t0='light';try{t0=localStorage.getItem('cn-theme')||localStorage.getItem('bw
     };
   }
 
+  function openExternalUrl(url) {
+    if (!url) return;
+    try {
+      const win = window.open(url, '_blank');
+      if (win && !win.closed) {
+        try { win.opener = null; } catch (err) {}
+        return;
+      }
+    } catch (err) {}
+    window.location.href = url;
+  }
+
   if (btnTopSl) {
     btnTopSl.onclick = () => {
       const u = btnTopSl.getAttribute('data-url');
-      if (u) window.open(u, '_blank', 'noopener,noreferrer');
+      if (u) openExternalUrl(u);
     };
   }
 

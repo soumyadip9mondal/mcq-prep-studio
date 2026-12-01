@@ -3087,7 +3087,7 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
 
     let suppressClickUntil = 0;
     dragTarget.addEventListener("click", e => {
-      if (Date.now() < suppressClickUntil && !e.target.closest(".mobile-pager, .desktop-finish-wrap")) {
+      if (Date.now() < suppressClickUntil && !e.target.closest(".sticky-top, header, .topbar, .top-action-strip, .mobile-pager, .desktop-finish-wrap")) {
         suppressClickUntil = 0;
         e.stopPropagation();
         e.preventDefault();
@@ -3346,10 +3346,22 @@ const QUESTIONS = [{"q": "Select the goal of Artificial Intelligence.", "o": ["T
       });
     }
 
+    function openExternalUrl(url) {
+      if (!url) return;
+      try {
+        const win = window.open(url, "_blank");
+        if (win && !win.closed) {
+          try { win.opener = null; } catch (err) {}
+          return;
+        }
+      } catch (err) {}
+      window.location.href = url;
+    }
+
     if (btnTopSl) {
       btnTopSl.addEventListener("click", () => {
         const u = btnTopSl.getAttribute("data-url");
-        if (u) window.open(u, "_blank", "noopener,noreferrer");
+        if (u) openExternalUrl(u);
       });
     }
 

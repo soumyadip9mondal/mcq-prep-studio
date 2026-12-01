@@ -728,6 +728,11 @@
       transform: scale(0.98);
     }
 
+    .subj-btn svg,
+    .subj-btn span {
+      pointer-events: none;
+    }
+
     .subj-btn svg {
       flex: none;
       transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -1325,8 +1330,21 @@
         }
       });
 
+      function openExternalUrl(url) {
+        if (!url) return;
+        try {
+          var win = window.open(url, '_blank');
+          if (win && !win.closed) {
+            try { win.opener = null; } catch (err) {}
+            return;
+          }
+        } catch (err) {}
+        window.location.href = url;
+      }
+
       function handleSubjectButton(e) {
-        var actionBtn = e.target.closest('.subj-btn[data-href]');
+        var el = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+        var actionBtn = el ? el.closest('.subj-btn[data-href]') : null;
         if (!actionBtn) return;
         var targetUrl = actionBtn.getAttribute('data-href');
         if (!targetUrl) return;
@@ -1335,7 +1353,7 @@
         if (actionBtn.getAttribute('data-nav') === 'same' && !forceNewTab) {
           window.location.href = targetUrl;
         } else {
-          window.open(targetUrl, '_blank', 'noopener,noreferrer');
+          openExternalUrl(targetUrl);
         }
       }
 

@@ -1984,7 +1984,7 @@ body[data-v="home"] .sticky-top > header {
             };
             let suppressClickUntil = 0;
             dragTarget.addEventListener('click', e => {
-                if (Date.now() < suppressClickUntil && !e.target.closest('.nav')) { suppressClickUntil = 0; e.stopPropagation(); e.preventDefault() }
+                if (Date.now() < suppressClickUntil && !e.target.closest('.sticky-top, header, .top-action-strip, .nav, .acts')) { suppressClickUntil = 0; e.stopPropagation(); e.preventDefault() }
             }, true);
             let sx = 0, sy = 0, dx = 0, axis = null, act = false, pid = null;
             const beg = (x, y, id, t) => { if (!isQuizActive() || (t && t.closest && t.closest('header, .top-action-strip, .nav, input, textarea, select, a'))) return; sx = x; sy = y; dx = 0; axis = null; act = true; pid = id };
@@ -2105,10 +2105,22 @@ body[data-v="home"] .sticky-top > header {
                 });
             }
 
+            function openExternalUrl(url) {
+                if (!url) return;
+                try {
+                    const win = window.open(url, '_blank');
+                    if (win && !win.closed) {
+                        try { win.opener = null; } catch (err) {}
+                        return;
+                    }
+                } catch (err) {}
+                window.location.href = url;
+            }
+
             if (btnTopSl) {
                 btnTopSl.addEventListener('click', () => {
                     const u = btnTopSl.getAttribute('data-url');
-                    if (u) window.open(u, '_blank', 'noopener,noreferrer');
+                    if (u) openExternalUrl(u);
                 });
             }
 
