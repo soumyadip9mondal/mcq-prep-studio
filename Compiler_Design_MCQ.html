@@ -1933,6 +1933,423 @@ body[data-v="home"] .sticky-top > header {
   }
 }
 
+/* Compiler Design Scoped: Wrong Counter, Modal, Retake Mode & Reset */
+.wrong-badge {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surf2);
+  border: 1px solid var(--line-strong);
+  color: var(--mut);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.wrong-badge:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.wrong-badge:focus-visible,
+.wrong-modal-close:focus-visible,
+.wrong-item:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.wrong-badge.has-wrong {
+  background: var(--badbg);
+  border-color: var(--bad-line);
+  color: var(--bad);
+}
+
+.wrong-badge.has-wrong:hover {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.wrong-badge-icon {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mobile-pills-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (min-width: 641px) {
+  .mobile-pills-group {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar-left .score-pill,
+  .topbar-left .wrong-badge {
+    display: none;
+  }
+  .mobile-pills-group {
+    margin-right: auto;
+  }
+  .mobile-score-slot {
+    margin-right: 0;
+  }
+  .mobile-wrong-slot {
+    padding: 4px 10px;
+    font-size: 12.5px;
+  }
+}
+
+body[data-v="home"] .wrong-badge,
+body[data-quiz-mode="read"] .wrong-badge {
+  display: none !important;
+}
+
+/* Allow hover on clickable non-selected options without breaking answer highlight */
+.opt-tile.is-correct:hover {
+  background: var(--okbg);
+  border-color: var(--ok-line);
+}
+
+.opt-tile.is-wrong:hover {
+  background: var(--badbg);
+  border-color: var(--bad-line);
+}
+
+.opt-tile.is-dim:not(:disabled):hover {
+  opacity: 0.86;
+  background: var(--surf2);
+  border-color: var(--line-strong);
+}
+
+/* Retake Mode Banner & Result Summary */
+.retake-banner[hidden],
+.retake-result-badge[hidden],
+.retake-result-summary[hidden],
+.quiz-wrong-action[hidden],
+.home-reset-wrap[hidden] {
+  display: none !important;
+}
+
+.retake-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surf);
+  border: 1px solid var(--line-strong);
+}
+
+.retake-banner-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.retake-label,
+.retake-result-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surf2);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.retake-result-badge {
+  margin-bottom: 14px;
+}
+
+.retake-back-btn,
+.retake-wrong-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.quiz-wrong-action {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.quiz-wrong-action .secondary-btn {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 13.5px;
+}
+
+.retake-result-summary {
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-reset-wrap {
+  margin-top: 12px;
+}
+
+/* Wrong Answers Pop-up Modal */
+body.modal-open {
+  overflow: hidden;
+}
+
+.wrong-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.wrong-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: var(--overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.wrong-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wrong-modal {
+  width: min(560px, 100%);
+  max-height: min(82vh, 720px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surf);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  transform: scale(0.96) translateY(8px);
+  opacity: 0;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+  outline: none;
+}
+
+.wrong-modal-backdrop.open .wrong-modal {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.wrong-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wrong-modal-title {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.wrong-modal-sub {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+
+.wrong-modal-close {
+  appearance: none;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surf2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.wrong-modal-close:hover {
+  background: var(--acc2);
+  border-color: var(--ink);
+}
+
+.wrong-modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wrong-empty {
+  margin: 24px 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.wrong-item {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surf2);
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.wrong-item:hover {
+  border-color: var(--ink);
+  background: var(--surf);
+}
+
+.wrong-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wrong-item-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.wrong-item-jump {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.wrong-item-q {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wrong-item-ans {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.wrong-item-your {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.wrong-item-correct {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.wrong-modal-foot {
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.wrong-modal-retake {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .wrong-modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .wrong-modal {
+    width: 100%;
+    max-height: 85dvh;
+    border-radius: 16px 16px 0 0;
+    border-bottom: none;
+    transform: translateY(24px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .wrong-modal-backdrop.open .wrong-modal {
+    transform: translateY(0);
+  }
+  .wrong-modal-head {
+    padding: 16px 16px 12px;
+  }
+  .wrong-modal-body {
+    padding: 12px 16px;
+  }
+  .wrong-modal-foot {
+    padding: 12px 16px;
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .wrong-modal-foot button {
+    width: 100%;
+    min-height: 46px;
+  }
+}
+
 </style>
 </head>
 <body data-v="home">
@@ -2005,10 +2422,20 @@ body[data-v="home"] .sticky-top > header {
       </div>
       <button type="button" class="brand" id="brandBtn">Compiler Design</button>
       <span class="score-pill" id="desktopScore">0 / 0</span>
+      <button type="button" class="wrong-badge" id="desktopWrongBadge" aria-label="0 wrong answers. View wrong answers" aria-haspopup="dialog">
+        <span class="wrong-badge-icon" aria-hidden="true">✕</span>
+        <span id="desktopWrongText">0 Wrong</span>
+      </button>
     </div>
     <div class="topbar-right">
       <div class="nav-actions">
-        <span class="score-pill mobile-score-slot" id="mobileScore">0 / 0</span>
+        <div class="mobile-pills-group">
+          <span class="score-pill mobile-score-slot" id="mobileScore">0 / 0</span>
+          <button type="button" class="wrong-badge mobile-wrong-slot" id="mobileWrongBadge" aria-label="0 wrong answers. View wrong answers" aria-haspopup="dialog">
+            <span class="wrong-badge-icon" aria-hidden="true">✕</span>
+            <span id="mobileWrongText">0 Wrong</span>
+          </button>
+        </div>
         <button type="button" class="ghost-btn" id="btnQuestions">Questions</button>
         <button type="button" class="ghost-btn" id="btnFinish">Finish</button>
         <button type="button" class="ghost-btn" id="btnMenu">Menu</button>
@@ -2063,7 +2490,11 @@ body[data-v="home"] .sticky-top > header {
         <div class="resume-actions">
           <button type="button" class="primary-btn" id="btnResumeContinue" style="min-height:44px;padding:0 20px;font-size:14px;">Continue</button>
           <button type="button" class="secondary-btn" id="btnResumeResults">See results</button>
+          <button type="button" class="secondary-btn" id="btnResetResume">Reset progress</button>
         </div>
+      </div>
+      <div class="home-reset-wrap" id="homeResetWrap" hidden>
+        <button type="button" class="secondary-btn" id="btnResetHome">Reset progress</button>
       </div>
 
 
@@ -2111,6 +2542,13 @@ body[data-v="home"] .sticky-top > header {
   <!-- Quiz View -->
   <section class="view" id="viewQuiz" aria-label="Quiz questions">
     <div class="quiz-wrap">
+      <div class="retake-banner" id="retakeBanner" hidden>
+        <span class="retake-label" id="retakeBannerLabel">Retake Mode – Wrong Questions Only</span>
+        <div class="retake-banner-actions">
+          <button type="button" class="primary-btn retake-wrong-btn" id="btnRetakeWrongBanner">Retake Wrong</button>
+          <button type="button" class="secondary-btn retake-back-btn" id="btnBackToFull">Back to Full Quiz</button>
+        </div>
+      </div>
       <div class="cards-stack" id="cardsHost"></div>
       <div class="mobile-pager" id="mobilePager" hidden>
         <button type="button" class="secondary-btn" id="btnPrev">Previous</button>
@@ -2118,6 +2556,9 @@ body[data-v="home"] .sticky-top > header {
         <button type="button" class="primary-btn" id="btnNext" style="min-height:44px;padding:0 20px;font-size:14px;">Next</button>
       </div>
       <p class="slide-hint">Use Next and Previous, arrow keys, or swipe (touch or touchpad) left and right to change questions.</p>
+      <div class="quiz-wrong-action" id="quizWrongAction" hidden>
+        <button type="button" class="secondary-btn" id="btnQuizRetakeWrong">Retake Wrong Questions</button>
+      </div>
       <div class="desktop-finish-wrap" id="desktopFinishWrap">
         <button type="button" class="primary-btn" id="btnFinishBottom">Finish and see marks</button>
       </div>
@@ -2128,6 +2569,7 @@ body[data-v="home"] .sticky-top > header {
   <section class="view" id="viewResult" aria-label="Quiz results">
     <div class="result-wrap">
       <div class="result-card">
+        <div class="retake-result-badge" id="retakeResultBadge" hidden>Retake Mode – Wrong Questions Only</div>
         <div class="ring-box">
           <svg viewBox="0 0 164 164" aria-hidden="true">
             <circle class="ring-bg" cx="82" cy="82" r="70"></circle>
@@ -2136,6 +2578,7 @@ body[data-v="home"] .sticky-top > header {
           <div class="ring-label" id="ringPct">0%</div>
         </div>
         <h2 class="marks-title" id="marksTitle">0 out of 155 marks</h2>
+        <p class="retake-result-summary" id="retakeResultSummary" hidden></p>
         <p class="band-line" id="bandLine"></p>
         <div class="stat-grid">
           <div class="stat-tile ok">
@@ -2182,13 +2625,31 @@ body[data-v="home"] .sticky-top > header {
   <div class="drawer-grid" id="drawerGrid"></div>
 </aside>
 
+<!-- Wrong Answers Pop-up Card -->
+<div class="wrong-modal-backdrop" id="wrongModalBackdrop" hidden aria-hidden="true">
+  <div class="wrong-modal" id="wrongModal" role="dialog" aria-modal="true" aria-labelledby="wrongModalTitle" tabindex="-1">
+    <div class="wrong-modal-head">
+      <div>
+        <h2 class="wrong-modal-title" id="wrongModalTitle">Wrong Answers</h2>
+        <p class="wrong-modal-sub" id="wrongModalSub">You got 0 questions wrong</p>
+      </div>
+      <button type="button" class="wrong-modal-close" id="btnCloseWrongX" aria-label="Close wrong answers">✕</button>
+    </div>
+    <div class="wrong-modal-body" id="wrongModalBody"></div>
+    <div class="wrong-modal-foot">
+      <button type="button" class="primary-btn wrong-modal-retake" id="btnModalRetake">Retake Wrong Questions</button>
+      <button type="button" class="secondary-btn" id="btnModalClose">Close</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equivalent?", "o": ["`1(01)*` and `(10)*1`", "`x(xx)*` and `(xx)*x`", "`x+` and `x*x+`", "All of the mentioned"], "c": ["D"], "n": "Each pair denotes the exact same regular language (odd/alternating sequences and positive closure `x⁺ = x*x⁺`), so all three pairs are equivalent."}, {"q": "Identify the string that is NOT generated by the grammar `S → SaSbS | ε`.", "o": ["`aabb`", "`abab`", "`aabaab`", "`aaabbb`"], "c": ["C"], "n": "Treating `a` as `(` and `b` as `)`, the grammar generates only balanced strings with equal counts of `a` and `b`; `aabaab` has four `a`'s and two `b`'s, so it cannot be derived."}, {"q": "A cross-compiler is a compiler that describes:", "o": ["Which is written in a different language from the source language", "That generates object code for the machine it is running on", "Which is written in the same language as the source language", "That runs on one machine but produces object code for another machine"], "c": ["D"], "n": "By definition, a cross-compiler executes on one host platform while emitting executable object code for a different target architecture."}, {"q": "Identify the correct lexemes:", "o": ["Identifiers", "Constants", "Keywords", "All of the mentioned"], "c": ["D"], "n": "Identifiers, constants, and keywords are all source character sequences matched by token patterns, making each of them a valid lexeme."}, {"q": "The lexical analyzer takes ____ as input and produces a stream of ____ as output.", "o": ["Source program, tokens", "Token, source program", "Either of the two", "None of the mentioned"], "c": ["A"], "n": "The lexical analyzer (scanner) reads raw source program characters and emits a sequence of categorized tokens for the parser."}, {"q": "The system program that brings together separately compiled modules of a program into a form suitable for execution is the:", "o": ["Assembler", "Linking loader", "Cross compiler", "None of the mentioned"], "c": ["B"], "n": "A linking loader resolves external symbols across separately compiled object modules, relocates addresses, and loads the combined program into memory."}, {"q": "Identify the regular expression that denotes a language of strings of even length over `{0, 1}`.", "o": ["`1 + 0(1 + 0)*`", "`(0 + 1)(1 + 0)*`", "`(1 + 0)`", "`(00 + 0111 + 10)*`"], "c": ["D"], "n": "Only `(00 + 0111 + 10)*` is built exclusively from even-length blocks (lengths 2 and 4), though it omits strings like `01` and `11` compared to `((0 + 1)(0 + 1))*`; it is the only defensible option."}, {"q": "Identify the regular expression for all strings of `0`s and `1`s with no two consecutive `0`s.", "o": ["`(0 + 1)`", "`(0 + 1)*`", "`(0 + ε)(1 + 10)*`", "`(0 + 1)*011`"], "c": ["C"], "n": "Every `0` inside `(1 + 10)*` is preceded by a `1`, and `(0 + ε)` allows at most one leading `0`, guaranteeing `00` never appears."}, {"q": "Select the string that does NOT belong to `R = (ab + abb)*bbab`.", "o": ["`ababbbbab`", "`abbbab`", "`ababbabbbab`", "`abababab`"], "c": ["D"], "n": "Every string in `(ab + abb)*bbab` must end with the suffix `bbab`, whereas `abababab` ends with `abab`."}, {"q": "Identify the string generated by `S → aS | bA`, `A → d | ccA`.", "o": ["`aabccd`", "`adabcca`", "`abcca`", "`abababd`"], "c": ["A"], "n": "Applying `S ⇒ aS ⇒ aaS ⇒ aabA ⇒ aabccA ⇒ aabccd` derives `aabccd`; every valid string must end with a single `d`."}, {"q": "For the grammar `S → AA`, `A → aa`, `A → bb`, select the language generated.", "o": ["`L = {aaaa, aabb, bbaa, bbbb}`", "`L = {abab, abaa, aaab, baaa}`", "`L = {aaab, baba, bbaa, bbbb}`", "`L = {aaaa, abab, bbaa, aaab}`"], "c": ["A"], "n": "Each `A` independently expands to `aa` or `bb`, yielding all `2 × 2 = 4` combinations: `{aaaa, aabb, bbaa, bbbb}`."}, {"q": "The basic limitation of a finite state machine is:", "o": ["It cannot remember arbitrarily large amount of information", "It cannot remember state transitions", "It cannot remember grammar for a language", "It cannot remember language generated from a grammar"], "c": ["A"], "n": "With a fixed, finite number of states, an FSM has bounded memory and cannot count or store arbitrarily long input histories such as `aⁿbⁿ`."}, {"q": "Select the true statement regarding a dead state.", "o": ["It cannot be reached anytime", "There is no necessity of the state", "If control enters, there is no way to come out of the state", "If control enters, the FA dies"], "c": ["C"], "n": "A dead (trap) state is a non-accepting state whose outgoing transitions all loop back to itself, so computation cannot leave it once entered."}, {"q": "Select the type of string accepted by the following finite automaton.", "o": ["All string", "Null string", "No string", "None of the mentioned"], "c": ["B"], "n": "As per the sheet's key (the automaton diagram is omitted from the source PDF, so the original bank key is retained)."}, {"q": "Select the wrong statement.", "o": ["The languages accepted by finite automata are the languages denoted by regular expressions", "Every DFA has a regular expression denoting its language", "For a regular expression r, there does not exist an NDFA with L(r) that accepts it", "None of the mentioned"], "c": ["C"], "n": "By Kleene's theorem, every regular expression `r` can be converted via Thompson's construction into an NFA accepting `L(r)`, making statement (C) false."}, {"q": "Lexical analysis for a modern language such as Java needs the power of which machine model (necessary and sufficient)?", "o": ["Finite state automata", "Deterministic pushdown automata", "Non-deterministic pushdown automata", "Turing machine"], "c": ["A"], "n": "Programming language tokens (identifiers, literals, keywords, operators) form regular languages, so finite state automata are both necessary and sufficient."}, {"q": "`S → aSa | bSb | a | b`. The language generated is:", "o": ["All palindromes", "All odd length palindromes", "Strings beginning and ending with the same symbol", "All even length palindromes"], "c": ["B"], "n": "Each recursive rule adds matching outer symbols and terminates at a single character (`a` or `b`), generating only odd-length palindromes."}, {"q": "A grammar for a programming language is a formal description of:", "o": ["Syntax", "Semantics", "Structure", "Library"], "c": ["C"], "n": "A context-free grammar formally specifies the hierarchical syntactic structure of valid programs in the language."}, {"q": "Select the statement NOT true about the symbol table.", "o": ["All the labels of the instructions are symbols", "Table has entry for symbol name, address, value", "Perform the processing of the assembler directives", "Created during pass 1"], "c": ["C"], "n": "Processing assembler directives is a task of Pass 1 of the assembler itself, whereas the symbol table is a data structure holding symbol attributes."}, {"q": "The output file of Lex, given the input file `Myfile`, is:", "o": ["`Myfile.e`", "`Myfile.yy.c`", "`Myfile.lex`", "`Myfile.obj`"], "c": ["B"], "n": "Lex compiles a scanner specification into a C source file (`lex.yy.c` / `*.yy.c`)."}, {"q": "Grammars that can be translated directly to DFAs are:", "o": ["Left linear grammar", "Right linear grammar", "Generic grammar", "All of the mentioned"], "c": ["B"], "n": "Right-linear grammars have rules of the form `A → wB` or `A → w`, which map directly onto state transitions of an NFA/DFA."}, {"q": "The CFG `S → SS | 0S1 | 1S0 | ε` indicates:", "o": ["Equal number of 0's and 1's", "Unequal number of 0's and 1's", "Number of 0's followed by any number of 1's", "None of the mentioned"], "c": ["A"], "n": "Every recursive rule introduces one `0` and one `1`, and `S → SS` concatenates balanced strings, generating all strings with equal counts of `0`s and `1`s."}, {"q": "Select the false statement.", "o": ["Left as well as right most derivations can be in unambiguous grammar", "An LL(1) parser is a top-down parser", "LALR is more powerful than SLR", "Ambiguous grammar can't be LR(k)"], "c": ["A"], "n": "In an unambiguous grammar, every string has a unique leftmost derivation and a unique rightmost derivation; (B), (C), and (D) are all true."}, {"q": "What suffices to convert an arbitrary CFG to an `LL(1)` grammar?", "o": ["Removing left recursion only", "Factoring the grammar alone", "Factoring & left recursion removal", "None of the mentioned"], "c": ["D"], "n": "Removing left recursion and left-factoring help, but many CFGs (such as all ambiguous grammars) can never be converted into an `LL(1)` grammar."}, {"q": "The grammar `A → AA | (A) | ε` is not suitable for predictive parsing because the grammar is:", "o": ["Ambiguous", "Left recursive", "Right recursive", "An operator grammar"], "c": ["A"], "n": "In the official GATE 2005 key, ambiguity is the primary defect (e.g., `ε` and `()` have infinitely many parse trees), even though `A → AA` is also left-recursive."}, {"q": "Grammar `E → E + n | E × n | n`. For the sentence `n + n × n`, the handles in the right-sentential forms of the reduction are:", "o": ["`n`, `E + n` and `E + n × n`", "`n`, `E + n` and `E + n × n`", "`n`, `n + n` and `n + n × n`", "`n`, `E + n` and `E × n`"], "c": ["D"], "n": "Tracing the rightmost derivation in reverse gives `n + n × n → E + n × n` (handle `n`) `→ E × n` (handle `E + n`) `→ E` (handle `E × n`)."}, {"q": "Which rules violate the requirements of an operator grammar? (i) `P → QR` (ii) `P → QsR` (iii) `P → ε` (iv) `P → QtRr`", "o": ["(i) only", "(i) and (iii) only", "(ii) and (iii) only", "(iii) and (iv) only"], "c": ["B"], "n": "An operator grammar forbids `ε`-productions and two adjacent non-terminals on the right-hand side, so `P → QR` and `P → ε` both violate it."}, {"q": "In bottom-up evaluation of a syntax-directed definition, inherited attributes:", "o": ["Can always be evaluated", "Can be evaluated if the definition is L-attributed", "Can be evaluated if the definition has synthesized attributes", "Can never be evaluated"], "c": ["B"], "n": "During bottom-up parsing, inherited attributes can be evaluated using marker non-terminals on the parsing stack whenever the SDD is L-attributed."}, {"q": "The grammar `S → CC`, `C → cC | d` is:", "o": ["`LL(1)`", "`SLR(1)` but not `LL(1)`", "`LALR(1)` but not `SLR(1)`", "`LR(1)` but not `LALR(1)`"], "c": ["A"], "n": "For `C → cC | d`, `FIRST(cC) = {c}` and `FIRST(d) = {d}` are disjoint and `C` is not nullable, so the grammar is `LL(1)` (and hence also `SLR(1)`, `LALR(1)`, and `LR(1)`)."}, {"q": "Which is true at any valid state in shift-reduce parsing?", "o": ["At the bottom we find the prefixes", "None of the mentioned", "Stack contains only viable prefixes", "Stack consists of viable prefixes"], "c": ["C"], "n": "At any valid state of a shift-reduce parser, the stack holds a viable prefix of a right-sentential form that does not extend past the handle."}, {"q": "In the context of AST and control-flow graph (CFG), select the true statement.", "o": ["In both AST and CFG, if node N2 is the successor of N1, code of N2 is after N1", "For any input program, neither AST nor CFG will contain a cycle", "The max number of successors of a node in an AST and a CFG depends on the input program", "None of the mentioned"], "c": ["C"], "n": "In both an AST (such as parameter lists or blocks) and a CFG (such as `switch` statements), the maximum number of successors of a node depends on the input program."}, {"q": "The output of YACC is:", "o": ["SLR parsing table", "Canonical LR parsing table", "LALR parsing table", "None of the mentioned"], "c": ["C"], "n": "YACC generates an `LALR(1)` parsing table and C driver function (`yyparse()`) from a context-free grammar specification."}, {"q": "A parser with the valid prefix property is advantageous because it:", "o": ["Detects errors", "None of the mentioned", "Errors are passed to the next phase", "All of the mentioned"], "c": ["C"], "n": "As per the sheet's key (the valid-prefix property detects errors as early as possible so erroneous input is not passed forward; the source option text omits 'not')."}, {"q": "Parsing the source program into proper syntactic classes (tokens) is called:", "o": ["Syntax Analysis", "Lexical Analysis", "Interpretation analysis", "General Syntax Analysis"], "c": ["B"], "n": "Lexical analysis groups characters of the source program into syntactic classes called tokens."}, {"q": "A top-down parser generates:", "o": ["Rightmost derivation", "Right most derivation in reverse", "Left most derivation", "Left most derivation in reverse"], "c": ["C"], "n": "Top-down parsers expand the leftmost non-terminal first, constructing a leftmost derivation from root to leaves."}, {"q": "A bottom-up parser generates:", "o": ["Rightmost derivation", "Right most derivation in reverse", "Left most derivation", "Left most derivation in reverse"], "c": ["B"], "n": "Bottom-up (shift-reduce) parsers reduce handles back to the start symbol, tracing a rightmost derivation in reverse."}, {"q": "A grammar that produces more than one parse tree for some sentence is:", "o": ["Ambiguous", "Unambiguous", "Regular", "None of the mentioned"], "c": ["A"], "n": "By definition, a grammar is ambiguous if at least one string in its language admits two or more distinct parse trees."}, {"q": "A linker is:", "o": ["Similar to interpreter", "Uses source code as its input", "Required to create a load module", "None of the mentioned"], "c": ["C"], "n": "A linker combines separately compiled object modules and libraries into a single executable load module."}, {"q": "Shift-reduce parsers are a type of:", "o": ["Top down parser", "Bottom up parser", "May be top down or bottom up", "None of the mentioned"], "c": ["B"], "n": "Shift-reduce parsing shifts input symbols onto a stack and reduces handles to non-terminals, which is bottom-up parsing."}, {"q": "The output of the lexical analyzer is:", "o": ["A set of regular expression", "Syntax trees", "Set of tokens", "String of characters"], "c": ["C"], "n": "The lexical analyzer emits a stream of tokens to be parsed by the syntax analyzer."}, {"q": "An operator precedence parser may recover from an error by:", "o": ["Inserting symbols onto the stack", "Deleting symbols from the stack", "Inserting or deleting symbols from the input", "All of the mentioned"], "c": ["D"], "n": "Operator-precedence error recovery uses stack insertions/deletions and input symbol insertions/deletions to restore valid precedence relations."}, {"q": "The program used for grouping characters into tokens is:", "o": ["Parser", "Code optimization", "Code generator", "Lexical analyzer"], "c": ["D"], "n": "The lexical analyzer (scanner) reads raw characters and groups them into tokens."}, {"q": "Inherited attributes are a natural choice for:", "o": ["Tracking declaration of a variable", "Correct use of L and R values", "All of the mentioned", "None of the mentioned"], "c": ["C"], "n": "In the Dragon Book, inherited attributes naturally pass declared types down variable lists and propagate l-value/r-value context in assignments."}, {"q": "Intermediate code forms include:", "o": ["Postfix notation", "Syntax Trees", "Three Address code", "All of the mentioned"], "c": ["D"], "n": "Postfix notation, syntax trees, and three-address code (`TAC`) are all standard intermediate code representations."}, {"q": "The input to the code generator is:", "o": ["Source code", "Intermediate code", "Target code", "All of the mentioned"], "c": ["B"], "n": "The code generator takes the intermediate representation (along with symbol-table information) and produces target machine code."}, {"q": "A synthesized attribute at a parse-tree node depends on:", "o": ["Attributes at the siblings only", "Attributes at parent node only", "Attributes at children nodes only", "None of the mentioned"], "c": ["C"], "n": "A synthesized attribute is computed solely from the attribute values of the node's children (and the node itself), propagating bottom-up."}, {"q": "In bottom-up evaluation of a syntax-directed definition, inherited attributes:", "o": ["Can always be evaluated", "Can be evaluated only if the definition is L-attributed", "Can be evaluated only if the definition has synthesized attributes", "None of the mentioned"], "c": ["B"], "n": "Bottom-up parsers can evaluate inherited attributes during parsing only when the SDD is L-attributed."}, {"q": "The graph that shows basic blocks and their successor relationship is called:", "o": ["DAG", "Flow Chart", "Control Graph", "Hamilton graph"], "c": ["B"], "n": "A flow graph (written here as 'Flow Chart') represents basic blocks as nodes and directed control-flow transitions as edges."}, {"q": "A graph representation of a derivation is:", "o": ["The parse tree", "Oct tree", "Binary tree", "None of the mentioned"], "c": ["A"], "n": "A parse tree is the graphical tree representation of how a grammar derives a terminal string from the start symbol."}, {"q": "Which symbol-table implementation is based on the property of locality of reference?", "o": ["Hash Table", "Search tree", "Self organizing list", "Linear list"], "c": ["C"], "n": "A self-organizing list moves recently accessed entries to the front, exploiting temporal locality of reference in identifier lookups."}, {"q": "SLR parser for `G` has `n1` states and LALR parser has `n2` states. Then:", "o": ["`n1` is necessarily less than `n2`", "`n1` is necessarily equal to `n2`", "`n1` is necessarily greater than `n2`", "None of the mentioned"], "c": ["B"], "n": "Both `SLR(1)` and `LALR(1)` parsers have the exact same number of states because `LALR(1)` merges `LR(1)` states sharing the same `LR(0)` core."}, {"q": "The parser also known as look-ahead LR parser is:", "o": ["SLR", "LR", "LALR", "None of the mentioned"], "c": ["C"], "n": "`LALR` stands for Look-Ahead LR, combining `LR(0)` state cores with one-symbol lookahead sets."}, {"q": "Similarity between LR, LALR and SLR:", "o": ["Use same algorithm, but different parsing table", "Same parsing table, but different algorithm", "Parsing tables and algorithm are similar but use top down approach", "Both parsing tables and algorithm are different"], "c": ["A"], "n": "Canonical `LR`, `LALR`, and `SLR` all use the exact same shift-reduce driver algorithm and differ only in how their parsing tables are built."}, {"q": "An LR parser identifies a syntactic error as soon as:", "o": ["The parsing starts", "It is possible to do so in a left-to-right scan of the input", "It is possible to do so in a right-to-left scan of the input", "Parsing ends"], "c": ["B"], "n": "Because LR parsers maintain the viable-prefix property, they detect a syntax error on the very first invalid token during a left-to-right scan."}, {"q": "Select the true statement about LR parsing:", "o": ["Is most general non-backtracking shift-reduce parsing", "It is still efficient", "Is most general non-backtracking shift-reduce parsing & It is still efficient", "None of the mentioned"], "c": ["C"], "n": "LR parsing handles nearly all deterministic context-free programming constructs without backtracking while executing in linear `O(n)` time."}, {"q": "Actions of an LR parser are: i) shift `s` ii) reduce `A → β` iii) accept iv) reject (error). Select the correct complete option.", "o": ["Only i)", "i) and ii)", "i), ii) and iii)", "i), ii), iii) and iv)"], "c": ["D"], "n": "An LR parsing table defines four possible actions—shift, reduce, accept, and error—so all four (i–iv) belong to an LR parser."}, {"q": "If a state does not know whether to shift or reduce for a terminal, it is a:", "o": ["Shift/reduce conflict", "Reduce/shift conflict", "Shift conflict", "Reduce conflict"], "c": ["A"], "n": "When an LR state has both a shift transition and a completed reduce item on the same lookahead terminal, it is a shift/reduce conflict."}, {"q": "A reduce/reduce conflict occurs when:", "o": ["A state does not know whether it will make a shift operation using production rule i or j", "A state does not know whether it will make a shift or reduction using production i or j", "A state does not know whether it will make a reduction using production rule i or j for a terminal", "None of the mentioned"], "c": ["C"], "n": "A reduce/reduce conflict occurs when two or more distinct completed productions are eligible for reduction on the same lookahead terminal."}, {"q": "In the LR(1) item `A → α·β, a`, if `β` is not empty, the look-ahead:", "o": ["Will be affecting", "Does not have any effect", "Shift will take place", "Reduction will take place"], "c": ["B"], "n": "When `β ≠ ε` in `A → α·β, a`, the parser is still shifting symbols of `β`; the lookahead `a` only matters once the dot reaches the end (`β = ε`)."}, {"q": "In the LR(1) item `A → α·, a`, the reduction by `A → α` is done:", "o": ["If next symbol is a terminal", "Only if the next input symbol is a (as printed in source)", "Only if the next input symbol is A", "Only if the next input symbol is a"], "c": ["D"], "n": "A completed `LR(1)` item `A → α·, a` triggers a reduction by `A → α` if and only if the next input symbol equals the lookahead `a`."}, {"q": "Construction of `LR(1)` item sets is similar to `LR(0)` item sets, except:", "o": ["Closure and goto operations work a little bit different", "Closure and goto operations work similarly", "Closure and additive operations work a little bit different", "Closure and associatively operations work a little bit different"], "c": ["A"], "n": "Building canonical `LR(1)` item sets mirrors `LR(0)`, except `CLOSURE` and `GOTO` must compute and propagate lookahead terminals via `FIRST`."}, {"q": "System programs such as compilers are designed so that they are:", "o": ["Re-enterable", "Non reusable", "Serially usable", "None of the mentioned"], "c": ["A"], "n": "Compilers are designed as re-enterable (reentrant) pure code so multiple processes can execute one shared memory copy concurrently."}, {"q": "A loader is a program that:", "o": ["Places functions into memory and prepares them for execution", "Automates translation of assembly language into machine language", "Accepts a high-level program and produces an object program", "None of the mentioned"], "c": ["A"], "n": "A loader places executable object code into main memory, performs relocation if needed, and prepares the program to run."}, {"q": "The system program that sets up an executable program in main memory ready for execution is:", "o": ["Assembler", "Linker", "Loader", "Load and go"], "c": ["C"], "n": "The loader is responsible for loading an executable file into primary memory and preparing it for CPU execution."}, {"q": "A simple two-pass assembler does ____ in the first pass.", "o": ["It allocates space for the literals", "Calculates total length of the program", "Symbol table is built for the symbols and their value", "All of the mentioned"], "c": ["D"], "n": "During Pass 1, a two-pass assembler tracks the location counter for program length, allocates literal pools, and records label addresses in the symbol table."}, {"q": "The system program that sets up an executable program in main memory ready for execution is:", "o": ["Assembler", "Linker", "Loader", "Text editor"], "c": ["C"], "n": "The loader places the linked executable module into main memory so the processor can execute it."}, {"q": "A programmer mistakenly writes multiplication instead of division. Such an error is identified by:", "o": ["Compiler", "Interpreter", "Compiler or interpreter test", "None of the mentioned"], "c": ["D"], "n": "Writing `*` instead of `/` is a logical error that obeys all syntax and type rules, so neither a compiler nor an interpreter can detect it."}, {"q": "In operator precedence parsing, precedence relations are defined:", "o": ["For all pair of non-terminals", "For all pair of terminals", "To delimit the handle", "None of the mentioned"], "c": ["C"], "n": "Operator-precedence relations (`<`, `=`, `>`) are defined only between certain pairs of terminals—never non-terminals—specifically to delimit handles."}, {"q": "LR parsers are attractive because:", "o": ["Can recognize CFG of almost all programming constructs", "It does not backtrack", "Both of the above", "None of the mentioned"], "c": ["C"], "n": "LR parsers recognize virtually all deterministic context-free programming language constructs in linear time without backtracking."}, {"q": "The most powerful parser is:", "o": ["SLR", "LALR", "Canonical LR", "Operator Precedence"], "c": ["C"], "n": "Canonical `LR(1)` recognizes the largest class of deterministic context-free grammars among bottom-up parsers, strictly exceeding `LALR(1)` and `SLR(1)`."}, {"q": "Three address code involves:", "o": ["Exactly 3 address", "At most three address", "No unary operators", "None of the mentioned"], "c": ["B"], "n": "Each three-address instruction uses at most three operands (two sources and one destination, or fewer for unary assignments like `x = -y`)."}, {"q": "The method that merges the bodies of two loops is:", "o": ["Loop rolling", "Loop jamming", "Constant folding", "None of the mentioned"], "c": ["B"], "n": "Loop jamming (loop fusion) merges two adjacent loops with identical bounds into one loop to reduce loop overhead and improve cache locality."}, {"q": "Function of the syntax phase:", "o": ["Recognize the language and call the appropriate action routines that generate intermediate form", "Build a literal table and identifier table", "Build a uniform symbol table", "Parse the source program into basic elements or tokens"], "c": ["A"], "n": "The syntax analyzer verifies grammatical structure and invokes semantic action routines to generate intermediate representations, whereas (D) describes lexical analysis."}, {"q": "Dividing a project into segments and smaller units to simplify design and programming effort is called:", "o": ["Modular approach", "Top down approach", "Bottom up approach", "Left right approach"], "c": ["A"], "n": "Partitioning a system into independent, well-defined units to simplify design and maintenance is the modular approach."}, {"q": "False statement about an object module given to a linker:", "o": ["Object code", "Relocation bits", "Names and locations of all external symbols defined in the object module", "Absolute addresses of internal symbols"], "c": ["D"], "n": "Internal symbols in a relocatable object module carry relative offsets rather than fixed absolute addresses."}, {"q": "The table created by lexical analysis to describe all literals used in the source program is:", "o": ["Terminal table", "Literal table", "Identifier table", "Reductions"], "c": ["B"], "n": "The literal table stores constants and string/numeric literals encountered during lexical analysis."}, {"q": "Select the false statement about syntax and semantic parts of a computer language.", "o": ["Semantics is checked mechanically by a computer", "Semantics is the responsibility of the programmer", "All of the mentioned", "None of the mentioned"], "c": ["A"], "n": "As per the sheet's key, syntactic rules are checked mechanically by the compiler while intended program meaning (semantics) rests with the programmer."}, {"q": "Select the true statement.", "o": ["SLR powerful than LALR", "LALR powerful than Canonical LR", "Canonical LR powerful than LALR", "SLR = Canonical LR = LALR"], "c": ["C"], "n": "The grammar recognition power hierarchy is strictly `SLR(1) ⊂ LALR(1) ⊂ Canonical LR(1)`."}, {"q": "Features that CANNOT be captured by a CFG:", "o": ["Syntax of if-then-else statements", "Syntax of recursive procedures", "A variable is declared before its use", "Matching nested parenthesis"], "c": ["C"], "n": "Checking that every variable is declared before use is context-sensitive (requires symbol-table tracking) and cannot be captured by a context-free grammar."}, {"q": "Identification of common sub-expression and replacement of run-time computations by compile-time computations is:", "o": ["Local optimization", "Loop optimization", "Constant folding", "Data flow analysis"], "c": ["C"], "n": "Replacing constant expressions with their precomputed values at compile time rather than runtime is constant folding."}, {"q": "The graph that shows basic blocks and their successor relationship is:", "o": ["DAG", "Flow Graph", "Control Graph", "Hamilton Graph"], "c": ["B"], "n": "A flow graph represents basic blocks as nodes and directed edges indicating control-flow successors."}, {"q": "Specific task of the storage manager:", "o": ["Allocation/deallocation of programs", "Protection of storage area assigned to the program", "Both of the above", "None of the mentioned"], "c": ["C"], "n": "A storage manager handles both allocating/deallocating memory regions and protecting allocated areas from unauthorized access."}, {"q": "Function of storage assignment:", "o": ["Assign storage to all variables referenced in source", "Assign storage to all temporaries", "Assign storage to literals and initialise locations", "All of the mentioned"], "c": ["D"], "n": "Storage assignment allocates memory locations or stack offsets for source variables, compiler temporaries, and initialized literals."}, {"q": "A relocatable program form:", "o": ["Cannot execute in any area of storage other than the one designated", "Consists of a program and information for its relocation", "None of the mentioned", "All of the mentioned"], "c": ["B"], "n": "A relocatable object module pairs machine instructions with relocation metadata so the loader can place it anywhere in memory."}, {"q": "The transfer vector approach of linking can access:", "o": ["External data segments", "External sub-routines", "Data located in another procedure", "All of the mentioned"], "c": ["B"], "n": "A transfer vector holds jump instructions to external entry points, enabling calls to external subroutines only."}, {"q": "Relocation bits used by the relocating loader are specified by:", "o": ["Relocating loader itself", "Linker", "Assembler", "Macro processor"], "c": ["C"], "n": "The assembler identifies address-dependent instruction fields during translation and emits relocation bits in the object module for the loader."}, {"q": "Generation of intermediate code based on an abstract machine model is useful in compilers because:", "o": ["Implementation of lexical and syntax analysis is made easier", "Syntax directed translations can be written for it", "Portability of the front end of the compiler is enhanced", "None of the mentioned"], "c": ["C"], "n": "Using a machine-independent intermediate representation decouples the front end from target hardware, making the front end portable across architectures."}, {"q": "The best way to compare different implementations of the symbol table is to compare the time required to:", "o": ["Add a new name", "Make an enquiry", "Add a new name and make an enquiry", "All of the mentioned"], "c": ["D"], "n": "Symbol-table data structures are evaluated by the time complexity of both inserting new names and looking up existing entries."}, {"q": "The optimization that avoids testing at every iteration is:", "o": ["Loop unrolling", "Loop jamming", "Constant folding", "None of the mentioned"], "c": ["A"], "n": "Loop unrolling duplicates the loop body multiple times per iteration, reducing the number of loop-condition tests executed."}, {"q": "A DAG representation of a basic block allows:", "o": ["Automatic detection of local common sub-expressions", "Detection of induction variables", "Automatic detection of loop variant", "None of the mentioned"], "c": ["A"], "n": "In a basic-block Directed Acyclic Graph (`DAG`), identical sub-expressions share a single node, automatically revealing local common sub-expressions."}, {"q": "Which one describes a handle (LR parsing)?", "o": ["It is the position in a sentential form where the next shift or reduce operation will occur", "It is a non-terminal whose production will be used for reduction in the next step", "It is a production that may be used for reduction in a future step along with a position in the sentential form", "It is the production p that will be used for reduction in the next step along with a position in the sentential form where the right hand side of the production may be found"], "c": ["D"], "n": "Formally, a handle is the production `p` used for the next reduction together with the position in the right-sentential form where `p`'s right-hand side appears."}, {"q": "Some code optimizations are carried out on the intermediate code because:", "o": ["They enhance the portability of the compiler to other target processors", "Program analysis is more accurate on intermediate code than on machine code", "The information from data flow analysis cannot otherwise be used", "The information from the front end cannot otherwise be used"], "c": ["A", "B"], "n": "Both (A) and (B) are accepted per the sheet's key: target-independent IR optimizations enhance portability across processors and retain structured semantics for cleaner analysis."}, {"q": "Select the true statements about storage allocation. (i) No globals, no nesting, but recursion — can use static allocation (ii) Display/access links needed only if procedures can be nested (iii) Recursion cannot use dynamic allocation (iv) Nesting + recursion need heap, not stack (v) Functions returning functions cannot use stack allocation", "o": ["(ii) and (v) only", "(i), (iii) and (iv) only", "(i), (ii) and (v)", "(ii), (iii) and (v) only"], "c": ["A"], "n": "Access links/displays are needed only for nested procedures (ii), and functions returning functions outlive their stack frames so heap allocation is required (v); recursion requires a stack, ruling out (i) and (iii)."}, {"q": "An `LALR(1)` parser for `G` has shift-reduce conflicts if and only if:", "o": ["The SLR(1) parser for G has S-R conflicts", "The LR(1) parser for G has S-R conflicts", "The LR(0) parser for G has S-R conflicts", "The LALR(1) parser for G has reduce-reduce conflicts"], "c": ["B"], "n": "Merging `LR(1)` states with the same `LR(0)` core never introduces new shift-reduce conflicts (only reduce-reduce conflicts can arise), so `LALR(1)` has an S-R conflict iff `LR(1)` does."}, {"q": "Select the TRUE statements. I. Parsing algorithms exist with complexity less than `Θ(n³)`. II. Recursion can be implemented with static storage allocation. III. No L-attributed definition can be evaluated in bottom-up parsing. IV. Code-improving transformations can be performed at both source and intermediate level.", "o": ["I and II", "I and IV", "III and IV", "I, III and IV"], "c": ["B"], "n": "Statement I (`LL`/`LR` parsers run in `O(n)` < `Θ(n³)`) and IV are true; II is false because recursion requires dynamic stack frames, and III is false because L-attributed SDDs can be evaluated bottom-up."}, {"q": "The compiler data structure used to manage information about variables and their attributes:", "o": ["Abstract syntax tree", "Symbol table", "Semantic stack", "Parse table"], "c": ["B"], "n": "The symbol table records each variable's name along with attributes such as type, scope, size, and storage offset."}, {"q": "Languages that necessarily need heap allocation in the run-time environment:", "o": ["Those that support recursion", "Those that use dynamic scoping", "Allow dynamic data structure", "Those that use global variables"], "c": ["C"], "n": "Dynamic data structures whose size or lifetime is determined at runtime (e.g., linked lists, trees, `malloc`/`new`) outlive LIFO stack frames and require heap allocation."}, {"q": "In a two-pass assembler, object code generation is done during:", "o": ["Second pass", "First pass", "Zeroth pass", "Not done by assembler"], "c": ["A"], "n": "Pass 1 builds the symbol table with label addresses, allowing Pass 2 to resolve forward references and generate final object code."}, {"q": "Select the machine-independent phase of the compiler.", "o": ["Syntax analysis", "Code generation", "Lexical analysis", "All of the mentioned"], "c": ["A", "C"], "n": "Both lexical analysis and syntax analysis depend only on the source language rather than target hardware, whereas code generation is machine-dependent; both (A) and (C) are accepted per the sheet's key."}, {"q": "The output file of Lex, given the input file `Sam`, is:", "o": ["`sam`", "`sam.yy.c`", "`sam.lex`", "`sam.obj`"], "c": ["B"], "n": "Lex generates a C source file (`*.yy.c`) implementing the finite-automaton scanner."}, {"q": "Type checking is normally done during:", "o": ["Lexical analysis", "Syntax analysis", "Syntax directed translation", "Code generation"], "c": ["C"], "n": "Type checking is a semantic-analysis check typically executed through semantic actions in syntax-directed translation."}, {"q": "Yacc is available as a command on:", "o": ["MINIX", "UNIX", "DOS", "None of the mentioned"], "c": ["B"], "n": "Yacc was originally developed at Bell Labs as a standard parser-generator command on UNIX systems."}, {"q": "The loading process can be divided into two programs, namely binder and:", "o": ["Linkage editor", "Module Loader", "Relocate", "None of the mentioned"], "c": ["B"], "n": "Separating linking and loading splits the process into a binder (which links modules) and a module loader (which loads the bound module into memory)."}, {"q": "In Lex, a class is complemented by first placing:", "o": ["`^`", "`OR`", "`-`", "`NOT`"], "c": ["A"], "n": "Placing `^` immediately after `[` in a Lex character class (such as `[^a-z]`) negates the character set."}, {"q": "A language is to be designed for a machine without much memory. Best alternative:", "o": ["Prefer a 2 pass compiler", "Prefer an interpreter", "Not support recursion", "All of the mentioned"], "c": ["D"], "n": "A multi-pass compiler keeps each pass compact, an interpreter avoids storing generated machine code, and disallowing recursion avoids deep runtime call stacks."}, {"q": "The addressing mode in which the operand is given explicitly in the instruction:", "o": ["Absolute mode", "Immediate mode", "Indirect mode", "Index mode"], "c": ["B"], "n": "In immediate addressing mode, the constant operand value is embedded directly within the instruction itself."}, {"q": "The input of Lex is:", "o": ["Set of regular expression", "Statement", "Numeric data", "ASCII data"], "c": ["A"], "n": "A Lex input specification consists of regular-expression token patterns paired with C action code."}, {"q": "A Yacc semantic action is a sequence of:", "o": ["Tokens", "Expression", "Statement", "Rules"], "c": ["C"], "n": "In Yacc, each production rule's semantic action is a block of C statements enclosed in curly braces `{ ... }`."}, {"q": "The Lex compiler generates:", "o": ["Lex object code", "Transition tables", "Tokens", "None of the mentioned"], "c": ["B"], "n": "Lex compiles regular expressions into deterministic finite automaton state transition tables encoded in C."}, {"q": "The load instruction transfers memory contents to a processor register known as:", "o": ["Accumulator", "Instruction Register", "Program counter", "Memory address Register"], "c": ["A"], "n": "In accumulator-based CPU architectures, `LOAD` transfers a data word from memory into the Accumulator (`AC`)."}, {"q": "A group of bits that tells the computer to perform a specific operation is:", "o": ["Instruction code", "Micro-operation", "Accumulator", "Register"], "c": ["A"], "n": "An instruction code is a binary bit group specifying the operation to be executed and its operand references."}, {"q": "The register that keeps track of the instructions stored in memory:", "o": ["`AR`", "`XR`", "`PC`", "`AC`"], "c": ["C"], "n": "The Program Counter (`PC`) holds the memory address of the next instruction to be fetched and executed."}, {"q": "When the CPU executes part of the operating system, it is in:", "o": ["Interrupt mode", "System mode", "Half mode", "Simplex mode"], "c": ["B"], "n": "Operating system kernel code executes in privileged system (supervisor/kernel) mode."}, {"q": "A stack-organized computer uses instructions of:", "o": ["Indirect addressing", "Two-addressing", "Zero addressing", "Index addressing"], "c": ["C"], "n": "Stack machines implicitly operate on the top elements of the stack, requiring zero explicit operand addresses in arithmetic instructions."}, {"q": "In a program using a subroutine call instruction, it is necessary to:", "o": ["Initialize program counter", "Clear the accumulator", "Reset the microprocessor", "Clear the instruction register"], "c": ["D"], "n": "As per the sheet's key (in standard architecture textbooks, initializing the stack pointer is required, which is omitted from the options)."}, {"q": "The addressing mode used in `ADD X, Y` is:", "o": ["Absolute", "Indirect", "Index", "None of the mentioned"], "c": ["C"], "n": "In the official GATE 2000 key for this question, indexed addressing mode is designated."}, {"q": "The register that keeps track of the instructions stored in memory:", "o": ["`AR`", "`XR`", "`PC`", "`AC`"], "c": ["C"], "n": "The Program Counter (`PC`) tracks the address of the next instruction in memory."}, {"q": "Correct statement:", "o": ["CFG is not LR", "Ambiguous grammar can never be LR", "Both of the above", "None of the mentioned"], "c": ["C"], "n": "Not every context-free grammar is `LR(k)`, and an ambiguous grammar can never be `LR(k)` because `LR(k)` parsers are strictly deterministic."}, {"q": "Parsing precedence relations are defined:", "o": ["To delimit the handle", "Only for a certain pair of terminals", "All of the mentioned", "None of the mentioned"], "c": ["C"], "n": "Operator-precedence relations are defined only between pairs of terminals that can appear adjacent and serve to delimit handles."}, {"q": "The relation between `+` and `-` is `<` in case of:", "o": ["Unary minus", "Minus is right associative", "All of the mentioned", "None of the mentioned"], "c": ["C"], "n": "Both a higher-precedence unary minus and a right-associative minus give `-` higher priority than a preceding `+`, producing `+ < -`."}, {"q": "Primary purpose of attribute grammars:", "o": ["To define the syntax of a programming language", "To describe the structure and semantics of a programming language", "To generate code for a hardware platform", "To perform lexical analysis"], "c": ["B"], "n": "Attribute grammars attach attributes and semantic rules to context-free productions to specify both structure and static semantics."}, {"q": "In an SDD, synthesized attributes are:", "o": ["Attributes that can be computed during parsing", "Attributes inherited from the parent node", "Attributes that define the grammar rules", "Attributes associated with the symbol table"], "c": ["A"], "n": "Synthesized attributes depend only on child nodes and can be evaluated bottom-up directly during parsing."}, {"q": "In a syntax tree, attributes computed during bottom-up traversal and passed from child to parent are:", "o": ["Inherited attributes", "Synthesized attributes", "Semantic attributes", "Symbol table attributes"], "c": ["B"], "n": "Attributes flowing upward from child nodes to a parent node are synthesized attributes, whereas inherited attributes flow from parent or siblings."}, {"q": "Main purpose of a symbol table:", "o": ["To store intermediate code", "To manage program execution at runtime", "To manage program source code", "To store information about program symbols"], "c": ["D"], "n": "The symbol table records identifiers declared in a program along with their types, scopes, and storage attributes."}, {"q": "Information associated with a symbol:", "o": ["Assembly language instructions", "Memory addresses", "Data types, scope, and line numbers", "Syntax tree structure"], "c": ["C"], "n": "A symbol-table entry stores attributes of an identifier such as its data type, lexical scope, and line numbers."}, {"q": "Purpose of the run-time environment:", "o": ["To perform syntax analysis", "To optimize code", "To manage program execution at runtime", "To generate intermediate code"], "c": ["C"], "n": "The run-time environment manages activation records, heap memory, parameter passing, and execution state while a program runs."}, {"q": "The procedure activation record is responsible for:", "o": ["Storing source code", "Managing variable declarations", "Tracking procedure calls and parameters", "Generating machine code"], "c": ["C"], "n": "An activation record (stack frame) stores actual parameters, local variables, return address, and links for each active procedure call."}, {"q": "Purpose of intermediate code generation:", "o": ["Directly execute source code", "Convert source code to assembly", "Create a representation that simplifies code optimization", "Generate machine code"], "c": ["C"], "n": "Intermediate code provides a clean, target-independent representation that simplifies optimization and retargeting to multiple machines."}, {"q": "The analysis used in optimization to decide instruction order to maximise performance:", "o": ["Control-flow analysis", "Data-flow analysis", "Lexical analysis", "Syntax analysis"], "c": ["B"], "n": "Data-flow analysis tracks variable definitions and uses so instructions can be safely reordered without breaking data dependencies."}, {"q": "An example of a LOCAL code optimization technique:", "o": ["Loop unrolling", "Global common subexpression elimination", "Function inlining", "Dead code elimination"], "c": ["D"], "n": "Dead-code elimination can be performed locally within a single basic block, whereas loop unrolling targets loops, global CSE spans blocks, and inlining is interprocedural."}, {"q": "Global code optimization aims to:", "o": ["Optimize individual basic blocks", "Improve code within a specific function", "Optimize code across the entire program", "Minimize the size of the symbol table"], "c": ["C"], "n": "Global optimization extends beyond individual basic blocks to optimize code across broader control-flow regions."}, {"q": "Optimization focusing on loop performance:", "o": ["Peep-hole", "Global", "Loop optimization", "Local"], "c": ["C"], "n": "Loop optimization techniques (such as code motion, strength reduction, and unrolling) specifically accelerate loop execution."}, {"q": "Peephole optimization primarily involves:", "o": ["Optimizing code within a function", "Identifying and replacing small sequences of code with more efficient sequences", "Optimizing across the entire program", "Performing data-flow analysis"], "c": ["B"], "n": "Peephole optimization inspects a small sliding window of instructions and replaces inefficient patterns with shorter or faster sequences."}, {"q": "Transferring parameters to a function is called:", "o": ["Memory allocation", "Scope resolution", "Parameter passing", "Procedure activation"], "c": ["C"], "n": "Transmitting arguments from a caller to a callee (such as call-by-value or call-by-reference) is parameter passing."}, {"q": "A function's returned value is typically stored in:", "o": ["The symbol table", "The intermediate code", "The procedure activation record", "The syntax tree"], "c": ["C"], "n": "In the activation record model, a dedicated return-value slot passes the function's result back to its caller."}, {"q": "Primary goal of instruction scheduling in a pipeline:", "o": ["Reduce power consumption", "Improve program portability", "Optimize CPU utilization", "Enhance code readability"], "c": ["C"], "n": "Instruction scheduling reorders independent instructions to avoid pipeline hazards and stalls, maximizing CPU utilization."}, {"q": "Loop unrolling relates to:", "o": ["Reversing the loop iteration order", "Increasing the loop's iteration count", "Expanding the loop's body by duplicating its contents", "Reducing the loop's iteration count"], "c": ["C"], "n": "Loop unrolling duplicates the loop body multiple times per iteration to cut loop-control and branch overhead."}, {"q": "Register allocation is primarily concerned with:", "o": ["Reducing code size", "Enhancing readability", "Efficient usage of CPU registers", "Minimizing compile time"], "c": ["C"], "n": "Register allocation assigns active variables and temporaries to fast CPU registers to minimize expensive memory traffic."}, {"q": "Target code generation refers to:", "o": ["Generating code for the source language", "Generating machine code for the target architecture", "Creating an intermediate representation", "Optimizing code for speed"], "c": ["B"], "n": "Target code generation translates intermediate code into native assembly or machine code for the target processor."}, {"q": "An example of a high-level type system:", "o": ["x86 Assembly", "C++", "Java Bytecode", "Binary machine code"], "c": ["B"], "n": "`C++` features a rich high-level static type system with classes, templates, and user-defined types, unlike assembly or machine code."}, {"q": "Data abstraction allows:", "o": ["Hiding implementation details and exposing the interface", "Optimizing code execution", "Eliminating all data types", "Reducing memory consumption"], "c": ["A"], "n": "Data abstraction conceals internal representation details behind a clean public interface."}, {"q": "Encapsulation in OOP refers to:", "o": ["Inheritance", "Ability to create new objects", "Bundling data and methods into a single unit", "Using interfaces to define class behavior"], "c": ["C"], "n": "Encapsulation bundles data fields and the methods operating on them inside a single cohesive class or module."}, {"q": "Example of a non-imperative programming language:", "o": ["C", "Python", "Haskell", "Assembly language"], "c": ["C"], "n": "`Haskell` is a purely functional (declarative) language, whereas `C`, `Python`, and Assembly are imperative."}, {"q": "Which phase handles inheritance and polymorphism?", "o": ["Lexical analysis", "Syntax analysis", "Semantic analysis", "Code generation"], "c": ["C"], "n": "Semantic analysis checks class hierarchies, method overriding, subtype compatibility, and polymorphic dispatch rules."}, {"q": "Which is NOT a step in compiling high-level languages?", "o": ["Code optimization", "Error handling", "Code generation", "Memory allocation"], "c": ["D"], "n": "Dynamic runtime memory allocation is managed by the operating system and run-time environment rather than as a static compilation phase."}, {"q": "Tool commonly used for generating lexical analyzers:", "o": ["`yacc`", "`bison`", "`lex`", "`flex`"], "c": ["C", "D"], "n": "Both `lex` and `flex` generate C/C++ lexical analyzers from regular expressions, whereas `yacc` and `bison` generate parsers."}, {"q": "In `flex` lexers, the primary purpose of a regular expression:", "o": ["Define syntax of programming languages", "Specify semantic analysis", "Recognize and tokenize input strings", "Generate ASTs"], "c": ["C"], "n": "Regular expressions in `flex` define token patterns used to recognize lexemes in the input stream."}, {"q": "Primary role of a parser generator like Yacc/Bison:", "o": ["Generating code for lexical analysis", "Constructing abstract syntax trees", "Optimizing code", "Handling input validation"], "c": ["B"], "n": "Yacc and Bison generate `LALR(1)` parsers whose grammar actions construct parse trees or abstract syntax trees (`AST`s)."}, {"q": "In `yacc`/`bison`, 'grammar' is:", "o": ["A set of regular expressions for lexing", "A specification of valid input tokens", "A set of rules that define the language's syntax", "A table of token occurrences"], "c": ["C"], "n": "The rules section of a `yacc`/`bison` file consists of context-free productions specifying the language's syntax."}, {"q": "Primary output of a lexical analyzer produced by `lex`/`flex`:", "o": ["ASTs", "Tokens", "Machine code", "Error messages"], "c": ["B"], "n": "A scanner built with `lex` or `flex` outputs a sequence of tokens to the parser."}, {"q": "'Action code' in a `lex`/`flex` specification:", "o": ["Specifies the input alphabet", "Contains code executed upon recognizing a token", "Defines grammar rules", "Indicates the start symbol"], "c": ["B"], "n": "Action code is the C snippet attached to a regex rule that executes whenever the lexer matches that token."}, {"q": "Which is NOT typically part of a `yacc`/`bison` grammar specification?", "o": ["Production rules", "Operator precedence", "Lexical token definitions", "Error recovery mechanisms"], "c": ["C"], "n": "Regular-expression token definitions live in the `lex`/`flex` scanner file, whereas `yacc`/`bison` only declares token names."}, {"q": "A parser generator like `bison` typically builds this kind of tree:", "o": ["Abstract Syntax Tree (AST)", "Binary Search Tree", "Fibonacci Heap", "Red-Black Tree"], "c": ["A"], "n": "Bison parsers construct an Abstract Syntax Tree (`AST`) capturing the hierarchical structure of the input program."}, {"q": "Purpose of the 'reduce' action in a parsing table:", "o": ["To shift the input to the stack", "To push symbols onto the stack", "To pop symbols from the stack and apply a production rule", "To perform error recovery"], "c": ["C"], "n": "A reduce action pops `|β|` symbols matching the right-hand side of `A → β` from the stack and pushes the non-terminal `A`."}, {"q": "Which is true about LALR parsers generated by `yacc`/`bison`?", "o": ["They can handle any context-free grammar", "They are less powerful than LL parsers", "They cannot produce abstract syntax trees", "They use regular expressions for lexing"], "c": ["D"], "n": "As per the sheet's key (`LALR(1)` cannot parse arbitrary/ambiguous CFGs, is more powerful than `LL(1)`, and can build ASTs; `yacc`/`bison` parsers pair with regex-based `lex`/`flex` scanners)."}];
 
 (function() {
   const LETTERS = ["A", "B", "C", "D"];
   const STORE_THEME = "cd_mcq_theme_v2";
-  const STORE_STATE = "cd_mcq_progress_v2";
+  const CD_STORE_KEY = "compilerDesign_quizState_v1";
 
   // 1. Seeded Misty-Mountain SVG
   function mulberry32(seed) {
@@ -2298,7 +2759,7 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
     return escaped.replace(/`([^`]+)`/g, "<code>$1</code>");
   }
 
-  // 4. Sets & State
+  // 4. Sets, State & Scoped Persistence (compilerDesign_quizState_v1)
   const SETS = [
     { id: "all", label: `All ${QUESTIONS.length}`, start: 0, end: QUESTIONS.length },
     { id: "1-50", label: "1–50", start: 0, end: 50 },
@@ -2307,94 +2768,242 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
   ];
 
   let selectedSetId = "all";
+  let currentView = "home";
+  let fullQuizSnapshot = null;
+  let wrongList = [];
   let state = {
+    mode: "test",
     order: [],
     pos: 0,
     answers: {},
     setName: `All ${QUESTIONS.length}`
   };
 
-  function saveState() {
-    try {
-      localStorage.setItem(STORE_STATE, JSON.stringify(state));
-    } catch (e) {}
+  function isValidIdx(idx) {
+    return Number.isInteger(idx) && idx >= 0 && idx < QUESTIONS.length;
   }
 
-  function loadSavedState() {
+  function normalizeAnswersMap(raw) {
+    const clean = {};
+    if (!raw || typeof raw !== "object") return clean;
+    Object.keys(raw).forEach(k => {
+      const idx = Number(k);
+      const val = raw[k];
+      if (isValidIdx(idx) && LETTERS.includes(val)) {
+        clean[idx] = val;
+      }
+    });
+    return clean;
+  }
+
+  function formatOptionText(qIdx, letter) {
+    const item = QUESTIONS[qIdx];
+    const optIdx = LETTERS.indexOf(letter);
+    const txt = optIdx >= 0 && item.o[optIdx] !== undefined ? item.o[optIdx] : "";
+    return `${letter}. ${txt}`;
+  }
+
+  function formatCorrectAnswer(qIdx) {
+    const item = QUESTIONS[qIdx];
+    return item.c.map(ltr => formatOptionText(qIdx, ltr)).join(" or ");
+  }
+
+  function normalizeWrongList(raw) {
+    if (!Array.isArray(raw)) return [];
+    const seen = new Set();
+    const out = [];
+    raw.forEach(entry => {
+      if (!entry || typeof entry !== "object") return;
+      const qId = Number(entry.questionId);
+      const qIdx = qId - 1;
+      if (!isValidIdx(qIdx) || seen.has(qId)) return;
+      seen.add(qId);
+      out.push({
+        questionId: qId,
+        questionText: typeof entry.questionText === "string" ? entry.questionText : QUESTIONS[qIdx].q,
+        userAnswer: typeof entry.userAnswer === "string" ? entry.userAnswer : "",
+        correctAnswer: typeof entry.correctAnswer === "string" ? entry.correctAnswer : formatCorrectAnswer(qIdx)
+      });
+    });
+    out.sort((a, b) => a.questionId - b.questionId);
+    return out;
+  }
+
+  function sanitizeSnapshot(raw) {
+    if (!raw || typeof raw !== "object" || !Array.isArray(raw.order) || raw.order.length === 0) return null;
+    if (!raw.order.every(isValidIdx)) return null;
+    const order = raw.order.slice();
+    const pos = Math.max(0, Math.min(Number.isInteger(raw.pos) ? raw.pos : 0, order.length - 1));
+    return {
+      order,
+      pos,
+      answers: normalizeAnswersMap(raw.answers),
+      preAnswers: normalizeAnswersMap(raw.preAnswers || raw.answers),
+      setName: typeof raw.setName === "string" && raw.setName ? raw.setName : `All ${order.length}`
+    };
+  }
+
+  function loadSavedBundle() {
     try {
-      const raw = localStorage.getItem(STORE_STATE);
+      const raw = localStorage.getItem(CD_STORE_KEY);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
-      if (
-        parsed &&
-        Array.isArray(parsed.order) &&
-        parsed.order.length > 0 &&
-        parsed.order.every(idx => Number.isInteger(idx) && idx >= 0 && idx < QUESTIONS.length) &&
-        parsed.answers &&
-        typeof parsed.answers === "object"
-      ) {
-        return parsed;
-      }
+      if (!parsed || typeof parsed !== "object") return null;
+      const orderValid = Array.isArray(parsed.order) && parsed.order.every(isValidIdx);
+      const order = orderValid ? parsed.order.slice() : [];
+      const pos = order.length > 0
+        ? Math.max(0, Math.min(Number.isInteger(parsed.pos) ? parsed.pos : 0, order.length - 1))
+        : 0;
+      const mode = parsed.mode === "retake" ? "retake" : "test";
+      const view = parsed.view === "quiz" || parsed.view === "result" ? parsed.view : "home";
+      return {
+        version: 1,
+        view,
+        mode,
+        order,
+        pos,
+        answers: normalizeAnswersMap(parsed.answers),
+        setName: typeof parsed.setName === "string" && parsed.setName ? parsed.setName : `All ${order.length || QUESTIONS.length}`,
+        wrongList: normalizeWrongList(parsed.wrongList),
+        fullQuizSnapshot: sanitizeSnapshot(parsed.fullQuizSnapshot)
+      };
     } catch (e) {}
     return null;
   }
 
-
-  // 4B. Wrong Answers Persistence & Mode Helpers
-  const WRONG_KEY = "cd_mcq_wrong_v1";
-
-  function loadWrongIds() {
+  function hasSavedBundleKey() {
     try {
-      const raw = localStorage.getItem(WRONG_KEY);
-      if (!raw) return [];
-      const arr = JSON.parse(raw);
-      if (!Array.isArray(arr)) return [];
-      const seen = new Set();
-      return arr.filter(i => Number.isInteger(i) && i >= 0 && i < QUESTIONS.length && !seen.has(i) && seen.add(i));
+      return localStorage.getItem(CD_STORE_KEY) !== null;
     } catch (e) {
-      return [];
+      return false;
     }
   }
 
-  let wrongIds = loadWrongIds();
-
-  function saveWrongIds() {
+  function saveState(viewOverride) {
+    if (state.mode === "read") return;
     try {
-      localStorage.setItem(WRONG_KEY, JSON.stringify(wrongIds));
+      const payload = {
+        version: 1,
+        view: viewOverride || currentView || "home",
+        mode: state.mode === "retake" ? "retake" : "test",
+        order: state.order.slice(),
+        pos: state.pos,
+        answers: Object.assign({}, state.answers),
+        setName: state.setName,
+        wrongList: wrongList.map(w => ({
+          questionId: w.questionId,
+          questionText: w.questionText,
+          userAnswer: w.userAnswer,
+          correctAnswer: w.correctAnswer
+        })),
+        fullQuizSnapshot: fullQuizSnapshot
+          ? {
+              order: fullQuizSnapshot.order.slice(),
+              pos: fullQuizSnapshot.pos,
+              answers: Object.assign({}, fullQuizSnapshot.answers),
+              preAnswers: Object.assign({}, fullQuizSnapshot.preAnswers),
+              setName: fullQuizSnapshot.setName
+            }
+          : null
+      };
+      localStorage.setItem(CD_STORE_KEY, JSON.stringify(payload));
     } catch (e) {}
   }
 
-  function recordWrong(qIdx) {
-    if (!wrongIds.includes(qIdx)) {
-      wrongIds.push(qIdx);
-      saveWrongIds();
+  // 4B. Wrong Answers Tracking Helpers
+  function upsertWrong(qIdx, userLetter) {
+    const qId = qIdx + 1;
+    const record = {
+      questionId: qId,
+      questionText: QUESTIONS[qIdx].q,
+      userAnswer: formatOptionText(qIdx, userLetter),
+      correctAnswer: formatCorrectAnswer(qIdx)
+    };
+    const existingIdx = wrongList.findIndex(w => w.questionId === qId);
+    if (existingIdx !== -1) {
+      wrongList[existingIdx] = record;
+    } else {
+      wrongList.push(record);
+      wrongList.sort((a, b) => a.questionId - b.questionId);
     }
   }
 
   function removeWrong(qIdx) {
-    const next = wrongIds.filter(i => i !== qIdx);
-    if (next.length !== wrongIds.length) {
-      wrongIds = next;
-      saveWrongIds();
+    const qId = qIdx + 1;
+    const next = wrongList.filter(w => w.questionId !== qId);
+    if (next.length !== wrongList.length) {
+      wrongList = next;
     }
   }
 
-  function clearWrongIds() {
-    wrongIds = [];
-    saveWrongIds();
+  function clearWrongList() {
+    wrongList = [];
+  }
+
+  function updateWrongBadges() {
+    const count = wrongList.length;
+    const labelText = `${count} Wrong`;
+    const aria = `${count} wrong ${count === 1 ? "answer" : "answers"}. View wrong answers`;
+    const pairs = [
+      { btn: document.getElementById("desktopWrongBadge"), txt: document.getElementById("desktopWrongText") },
+      { btn: document.getElementById("mobileWrongBadge"), txt: document.getElementById("mobileWrongText") }
+    ];
+    pairs.forEach(({ btn, txt }) => {
+      if (!btn || !txt) return;
+      txt.textContent = labelText;
+      btn.classList.toggle("has-wrong", count > 0);
+      btn.setAttribute("aria-label", aria);
+    });
+    const bannerRetakeBtn = document.getElementById("btnRetakeWrongBanner");
+    if (bannerRetakeBtn) {
+      bannerRetakeBtn.disabled = count === 0;
+      bannerRetakeBtn.textContent = count > 0 ? `Retake Wrong (${count})` : "Retake Wrong (0)";
+    }
+    const quizWrongWrap = document.getElementById("quizWrongAction");
+    const quizWrongBtn = document.getElementById("btnQuizRetakeWrong");
+    if (quizWrongWrap && quizWrongBtn) {
+      quizWrongWrap.hidden = state.mode !== "test" || count === 0;
+      quizWrongBtn.textContent = `Retake Wrong Questions (${count})`;
+    }
+    updateHomeWrongUI();
   }
 
   function updateHomeWrongUI() {
     const btnWrong = document.getElementById("btnWrong");
     const hint = document.getElementById("homeHint");
     if (!btnWrong) return;
-    const count = wrongIds.length;
+    const count = wrongList.length;
     btnWrong.disabled = count === 0;
     btnWrong.textContent = count > 0 ? `Test wrong answers (${count})` : "Test wrong answers";
     if (hint) {
       hint.textContent = count > 0
         ? `${count} wrong ${count === 1 ? "answer" : "answers"} saved. Test these again until you get all right.`
         : "This option unlocks after you get any answer wrong in a test.";
+    }
+  }
+
+  function resetProgress() {
+    try {
+      localStorage.removeItem(CD_STORE_KEY);
+    } catch (e) {}
+    closeWrongModal(false);
+    closeDrawer();
+    wrongList = [];
+    fullQuizSnapshot = null;
+    state = {
+      mode: "test",
+      order: [],
+      pos: 0,
+      answers: {},
+      setName: `All ${QUESTIONS.length}`
+    };
+    updateWrongBadges();
+    updateHeaderMetrics();
+    setView("home", { skipSave: true });
+    refreshResumeCard();
+    const hint = document.getElementById("homeHint");
+    if (hint) {
+      hint.textContent = "Progress cleared. This option unlocks after you get any answer wrong in a test.";
     }
   }
 
@@ -2416,10 +3025,12 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
   }
 
   function refreshResumeCard() {
-    const saved = loadSavedState();
+    const saved = loadSavedBundle();
     const card = document.getElementById("resumeCard");
-    if (!saved) {
+    const resetWrap = document.getElementById("homeResetWrap");
+    if (!saved || saved.order.length === 0) {
       card.hidden = true;
+      if (resetWrap) resetWrap.hidden = !hasSavedBundleKey();
       return;
     }
     const total = saved.order.length;
@@ -2432,14 +3043,18 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
         if (QUESTIONS[qIdx].c.includes(pick)) correct++;
       }
     });
-    if (answered === 0 && saved.pos === 0) {
+    if (answered === 0 && saved.pos === 0 && saved.mode !== "retake" && saved.wrongList.length === 0) {
       card.hidden = true;
+      if (resetWrap) resetWrap.hidden = !hasSavedBundleKey();
       return;
     }
-    document.getElementById("resumeSetLabel").textContent = saved.setName || `All ${total}`;
+    document.getElementById("resumeSetLabel").textContent = saved.mode === "retake"
+      ? `Retake Mode (${total} wrong)`
+      : (saved.setName || `All ${total}`);
     document.getElementById("resumeStats").textContent = `${answered} of ${total} answered, ${correct} correct`;
-    document.getElementById("resumeBar").style.width = `${Math.round((answered / total) * 100)}%`;
+    document.getElementById("resumeBar").style.width = `${total > 0 ? Math.round((answered / total) * 100) : 0}%`;
     card.hidden = false;
+    if (resetWrap) resetWrap.hidden = true;
   }
 
   // 6. View Switching
@@ -2449,8 +3064,11 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
     result: document.getElementById("viewResult")
   };
 
-  function setView(name) {
+  function setView(name, opts) {
+    const skipSave = Boolean(opts && opts.skipSave);
+    currentView = name;
     document.body.dataset.v = name;
+    document.body.dataset.quizMode = state.mode || "test";
     const ox = name === "quiz" ? "none" : "";
     document.documentElement.style.overscrollBehaviorX = ox;
     document.body.style.overscrollBehaviorX = ox;
@@ -2458,7 +3076,33 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
       views[k].classList.toggle("active", k === name);
     });
     if (name === "home") {
-      updateHomeWrongUI();
+      if (state.mode === "read") {
+        const saved = loadSavedBundle();
+        if (saved) {
+          wrongList = saved.wrongList;
+          fullQuizSnapshot = saved.fullQuizSnapshot;
+          state = {
+            mode: saved.mode,
+            order: saved.order,
+            pos: saved.pos,
+            answers: saved.answers,
+            setName: saved.setName
+          };
+        } else {
+          state = {
+            mode: "test",
+            order: [],
+            pos: 0,
+            answers: {},
+            setName: `All ${QUESTIONS.length}`
+          };
+        }
+        document.body.dataset.quizMode = state.mode || "test";
+      }
+      if (!skipSave && hasSavedBundleKey()) {
+        saveState("home");
+      }
+      updateWrongBadges();
       refreshResumeCard();
     }
     if (window.__navRecord) window.__navRecord(name);
@@ -2494,6 +3138,7 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
   let pendingSlide = null;
 
   function updateHeaderMetrics() {
+    document.body.dataset.quizMode = state.mode || "test";
     if (state.mode === "read") {
       const total = state.order.length;
       const readText = `Read · ${total}`;
@@ -2501,6 +3146,7 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
       document.getElementById("mobileScore").textContent = readText;
       const pct = total > 0 ? ((state.pos + 1) / total) * 100 : 0;
       document.getElementById("progFill").style.width = `${pct}%`;
+      updateWrongBadges();
       return;
     }
     const { total, answered, correct } = computeStats();
@@ -2509,6 +3155,7 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
     document.getElementById("mobileScore").textContent = scoreText;
     const pct = total > 0 ? (answered / total) * 100 : 0;
     document.getElementById("progFill").style.width = `${pct}%`;
+    updateWrongBadges();
   }
 
   // 9. Build a Single Question Card
@@ -2559,18 +3206,26 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
       btn.type = "button";
       btn.className = "opt-tile";
 
-      if (isRead || isAnswered) {
+      if (isRead) {
         btn.disabled = true;
-        const isCorrectOpt = item.c.includes(letter);
-        const isPickedOpt = !isRead && picked === letter;
-        if (isCorrectOpt) {
+        if (item.c.includes(letter)) {
           btn.classList.add("is-correct");
-        } else if (isPickedOpt) {
-          btn.classList.add("is-wrong");
         } else {
           btn.classList.add("is-dim");
         }
       } else {
+        if (isAnswered) {
+          const isCorrectOpt = item.c.includes(letter);
+          const isPickedOpt = picked === letter;
+          if (isCorrectOpt) {
+            btn.classList.add("is-correct");
+          } else if (isPickedOpt) {
+            btn.classList.add("is-wrong");
+          } else {
+            btn.classList.add("is-dim");
+          }
+          btn.setAttribute("aria-pressed", isPickedOpt ? "true" : "false");
+        }
         btn.addEventListener("click", () => handleAnswer(orderPos, letter));
       }
 
@@ -2625,15 +3280,37 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
   function handleAnswer(orderPos, letter) {
     if (state.mode === "read") return;
     const qIdx = state.order[orderPos];
-    if (state.answers[qIdx]) return; // Locked answer never changes
+    if (!isValidIdx(qIdx)) return;
+    if (state.answers[qIdx] === letter) return;
     state.answers[qIdx] = letter;
     state.pos = orderPos;
-    if (QUESTIONS[qIdx].c.includes(letter)) {
-      removeWrong(qIdx);
+    const isCorrect = QUESTIONS[qIdx].c.includes(letter);
+
+    if (state.mode === "retake") {
+      if (isCorrect) {
+        removeWrong(qIdx);
+        if (fullQuizSnapshot) {
+          fullQuizSnapshot.answers[qIdx] = letter;
+        }
+      } else {
+        upsertWrong(qIdx, letter);
+        if (fullQuizSnapshot) {
+          if (fullQuizSnapshot.preAnswers && Object.prototype.hasOwnProperty.call(fullQuizSnapshot.preAnswers, qIdx)) {
+            fullQuizSnapshot.answers[qIdx] = fullQuizSnapshot.preAnswers[qIdx];
+          } else {
+            delete fullQuizSnapshot.answers[qIdx];
+          }
+        }
+      }
     } else {
-      recordWrong(qIdx);
+      if (isCorrect) {
+        removeWrong(qIdx);
+      } else {
+        upsertWrong(qIdx, letter);
+      }
     }
-    saveState();
+
+    saveState("quiz");
     updateHeaderMetrics();
     pendingSlide = null;
 
@@ -2648,8 +3325,12 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
   // 10. Render Paginated Slide View (1 MCQ per page)
   function renderQuizView() {
     const isRead = state.mode === "read";
+    const isRetake = state.mode === "retake";
     const fTop = document.getElementById("btnFinish");
     if (fTop) fTop.textContent = isRead ? "Take test" : "Finish";
+
+    const retakeBanner = document.getElementById("retakeBanner");
+    if (retakeBanner) retakeBanner.hidden = !isRetake;
 
     const host = document.getElementById("cardsHost");
     const pager = document.getElementById("mobilePager");
@@ -2678,18 +3359,18 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
   }
 
   function stepQuestion(delta) {
-    if (document.body.dataset.v !== "quiz") return;
+    if (document.body.dataset.v !== "quiz") return false;
     const target = state.pos + delta;
     if (target < 0 || target >= state.order.length) return false;
     pendingSlide = delta > 0 ? "next" : "prev";
     state.pos = target;
-    if (state.mode !== "read") saveState();
+    if (state.mode !== "read") saveState("quiz");
     renderQuizView();
     window.scrollTo({ top: 0, behavior: "smooth" });
     return true;
   }
 
-  // 11. Read / Test / Wrong-Only Flows
+  // 11. Read / Test / Retake Flows
   function startReadMode() {
     const order = [];
     for (let i = 0; i < QUESTIONS.length; i++) {
@@ -2703,7 +3384,7 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
       setName: `Read all ${QUESTIONS.length}`
     };
     pendingSlide = null;
-    setView("quiz");
+    setView("quiz", { skipSave: true });
     renderQuizView();
   }
 
@@ -2716,7 +3397,10 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
     const isFullReset = Boolean(options.resetWrongs) || (!order && setObj.id === SETS[0].id && mode === "test");
 
     if (isFullReset) {
-      clearWrongIds();
+      clearWrongList();
+      fullQuizSnapshot = null;
+    } else if (mode === "test") {
+      fullQuizSnapshot = null;
     }
 
     if (!order) {
@@ -2743,7 +3427,7 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
       setName: name
     };
     pendingSlide = null;
-    saveState();
+    saveState("quiz");
     setView("quiz");
     renderQuizView();
   }
@@ -2765,31 +3449,106 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
     startNewQuiz(order, shuffled ? `${SETS[0].label} (Shuffled)` : SETS[0].label, { mode: "test", resetWrongs: true });
   }
 
-  function startWrongTest() {
-    if (wrongIds.length === 0) return;
-    const order = wrongIds.slice();
-    startNewQuiz(order, `Wrong answers (${order.length})`, { mode: "wrong", resetWrongs: false });
+  function startRetakeMode() {
+    if (wrongList.length === 0) return;
+
+    if (state.mode !== "retake") {
+      if (state.mode === "test" && state.order.length > 0) {
+        fullQuizSnapshot = {
+          order: state.order.slice(),
+          pos: state.pos,
+          answers: Object.assign({}, state.answers),
+          preAnswers: Object.assign({}, state.answers),
+          setName: state.setName || `All ${state.order.length}`
+        };
+      } else {
+        const saved = loadSavedBundle();
+        if (saved && saved.fullQuizSnapshot) {
+          fullQuizSnapshot = saved.fullQuizSnapshot;
+        } else if (saved && saved.mode === "test" && saved.order.length > 0) {
+          fullQuizSnapshot = {
+            order: saved.order.slice(),
+            pos: saved.pos,
+            answers: Object.assign({}, saved.answers),
+            preAnswers: Object.assign({}, saved.answers),
+            setName: saved.setName || `All ${saved.order.length}`
+          };
+        }
+      }
+    }
+
+    const retakeOrder = wrongList.map(w => w.questionId - 1);
+    startNewQuiz(retakeOrder, "Retake Mode – Wrong Questions Only", { mode: "retake", resetWrongs: false });
+  }
+
+  function backToFullQuiz() {
+    if (fullQuizSnapshot && Array.isArray(fullQuizSnapshot.order) && fullQuizSnapshot.order.length > 0) {
+      state = {
+        mode: "test",
+        order: fullQuizSnapshot.order.slice(),
+        pos: Math.max(0, Math.min(fullQuizSnapshot.pos || 0, fullQuizSnapshot.order.length - 1)),
+        answers: Object.assign({}, fullQuizSnapshot.answers),
+        setName: fullQuizSnapshot.setName || `All ${fullQuizSnapshot.order.length}`
+      };
+    } else {
+      const order = [];
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        order.push(i);
+      }
+      state = {
+        mode: "test",
+        order,
+        pos: 0,
+        answers: {},
+        setName: `All ${QUESTIONS.length}`
+      };
+    }
+    fullQuizSnapshot = null;
+    pendingSlide = null;
+    saveState("quiz");
+    setView("quiz");
+    renderQuizView();
   }
 
   document.getElementById("btnRead").addEventListener("click", startReadMode);
   document.getElementById("btnStart").addEventListener("click", () => startNewQuiz());
-  document.getElementById("btnWrong").addEventListener("click", startWrongTest);
+  document.getElementById("btnWrong").addEventListener("click", startRetakeMode);
+  document.getElementById("btnRetakeWrongBanner").addEventListener("click", startRetakeMode);
+  document.getElementById("btnQuizRetakeWrong").addEventListener("click", startRetakeMode);
+  document.getElementById("btnBackToFull").addEventListener("click", backToFullQuiz);
+  document.getElementById("btnResetResume").addEventListener("click", resetProgress);
+  document.getElementById("btnResetHome").addEventListener("click", resetProgress);
 
   document.getElementById("btnResumeContinue").addEventListener("click", () => {
-    const saved = loadSavedState();
-    if (!saved) return startNewQuiz();
-    state = saved;
-    if (!state.mode || state.mode === "read") state.mode = "test";
+    const saved = loadSavedBundle();
+    if (!saved || saved.order.length === 0) return startNewQuiz();
+    wrongList = saved.wrongList;
+    fullQuizSnapshot = saved.fullQuizSnapshot;
+    state = {
+      mode: saved.mode === "retake" ? "retake" : "test",
+      order: saved.order,
+      pos: saved.pos,
+      answers: saved.answers,
+      setName: saved.setName
+    };
     pendingSlide = null;
+    saveState("quiz");
     setView("quiz");
     renderQuizView();
   });
 
   document.getElementById("btnResumeResults").addEventListener("click", () => {
-    const saved = loadSavedState();
-    if (!saved) return;
-    state = saved;
-    if (!state.mode || state.mode === "read") state.mode = "test";
+    const saved = loadSavedBundle();
+    if (!saved || saved.order.length === 0) return;
+    wrongList = saved.wrongList;
+    fullQuizSnapshot = saved.fullQuizSnapshot;
+    state = {
+      mode: saved.mode === "retake" ? "retake" : "test",
+      order: saved.order,
+      pos: saved.pos,
+      answers: saved.answers,
+      setName: saved.setName
+    };
     showResults();
   });
 
@@ -2820,23 +3579,43 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
   document.getElementById("brandBtn").addEventListener("click", () => setView("home"));
 
   // 12. Result Screen
-  function showResults() {
+  function showResults(opts) {
+    const skipSave = Boolean(opts && opts.skipSave);
     closeDrawer();
     const { total, correct, wrong, skipped } = computeStats();
     const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+    const isRetake = state.mode === "retake";
+    const wrongCount = wrongList.length;
 
-    setView("result");
+    if (!skipSave && state.mode !== "read") {
+      saveState("result");
+    }
+    setView("result", { skipSave: true });
+    updateHeaderMetrics();
+
+    const retakeBadge = document.getElementById("retakeResultBadge");
+    const retakeSummary = document.getElementById("retakeResultSummary");
+    if (retakeBadge) retakeBadge.hidden = !isRetake;
+    if (retakeSummary) {
+      retakeSummary.hidden = !isRetake;
+      if (isRetake) {
+        retakeSummary.textContent = `Correct: ${correct} | Still wrong: ${wrongCount}`;
+      }
+    }
+
     document.getElementById("marksTitle").textContent = `${correct} out of ${total} marks`;
     document.getElementById("statCorrect").textContent = correct;
-    document.getElementById("statWrong").textContent = wrong;
+    document.getElementById("statWrong").textContent = isRetake ? wrongCount : wrong;
     document.getElementById("statSkipped").textContent = skipped;
     document.getElementById("statTotal").textContent = total;
 
     let band = "Read all the answers first, then take the test again.";
-    if (wrongIds.length === 0 && pct === 100) {
-      band = state.mode === "wrong"
-        ? "You fixed all the wrong answers. Take the full test again or go back to the menu."
-        : "Full marks. Zero wrong answers.";
+    if (isRetake) {
+      band = wrongCount === 0
+        ? "You fixed all the wrong answers. Head back to the full quiz or menu."
+        : "Some wrong questions remain. Retake the remaining wrong questions or return to the full quiz.";
+    } else if (wrongCount === 0 && pct === 100) {
+      band = "Full marks. Zero wrong answers.";
     } else if (pct >= 85) {
       band = "Good score. Check any missed questions below if needed.";
     } else if (pct >= 70) {
@@ -2877,52 +3656,77 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
     const actionsHost = document.getElementById("resultActions");
     actionsHost.innerHTML = "";
 
-    const wrongCount = wrongIds.length;
+    if (isRetake) {
+      const btnRetakeRem = document.createElement("button");
+      btnRetakeRem.type = "button";
+      btnRetakeRem.id = "btnRetakeRemaining";
+      btnRetakeRem.className = "primary-btn";
+      btnRetakeRem.textContent = "Retake Remaining Wrong Questions";
+      btnRetakeRem.disabled = wrongCount === 0;
+      btnRetakeRem.addEventListener("click", startRetakeMode);
+      actionsHost.appendChild(btnRetakeRem);
 
-    if (wrongCount > 0) {
-      const btnWrongRes = document.createElement("button");
-      btnWrongRes.type = "button";
-      btnWrongRes.className = skipped === 0 ? "primary-btn" : "secondary-btn";
-      btnWrongRes.textContent = `Test wrong answers (${wrongCount})`;
-      btnWrongRes.addEventListener("click", startWrongTest);
-      actionsHost.appendChild(btnWrongRes);
+      const btnBackFull = document.createElement("button");
+      btnBackFull.type = "button";
+      btnBackFull.id = "btnResultBackToFull";
+      btnBackFull.className = wrongCount === 0 ? "primary-btn" : "secondary-btn";
+      btnBackFull.textContent = "Back to Full Quiz";
+      btnBackFull.addEventListener("click", backToFullQuiz);
+      actionsHost.appendChild(btnBackFull);
+    } else {
+      if (wrongCount > 0) {
+        const btnWrongRes = document.createElement("button");
+        btnWrongRes.type = "button";
+        btnWrongRes.className = skipped === 0 ? "primary-btn" : "secondary-btn";
+        btnWrongRes.textContent = `Test wrong answers (${wrongCount})`;
+        btnWrongRes.addEventListener("click", startRetakeMode);
+        actionsHost.appendChild(btnWrongRes);
+      }
+
+      if (skipped > 0) {
+        const btnCont = document.createElement("button");
+        btnCont.type = "button";
+        btnCont.className = "primary-btn";
+        btnCont.textContent = "Continue test";
+        btnCont.addEventListener("click", () => {
+          const firstUnanswered = state.order.findIndex(qIdx => !state.answers[qIdx]);
+          if (firstUnanswered !== -1) state.pos = firstUnanswered;
+          pendingSlide = null;
+          saveState("quiz");
+          setView("quiz");
+          renderQuizView();
+        });
+        actionsHost.appendChild(btnCont);
+      }
+
+      const btnFull = document.createElement("button");
+      btnFull.type = "button";
+      btnFull.className = wrongCount === 0 && skipped === 0 ? "primary-btn" : "secondary-btn";
+      btnFull.textContent = "Take full test again";
+      btnFull.addEventListener("click", startFullTestAgain);
+      actionsHost.appendChild(btnFull);
+
+      const btnReadRes = document.createElement("button");
+      btnReadRes.type = "button";
+      btnReadRes.className = "secondary-btn";
+      btnReadRes.textContent = "Read answers";
+      btnReadRes.addEventListener("click", startReadMode);
+      actionsHost.appendChild(btnReadRes);
+
+      const btnResetRes = document.createElement("button");
+      btnResetRes.type = "button";
+      btnResetRes.className = "secondary-btn";
+      btnResetRes.textContent = "Reset progress";
+      btnResetRes.addEventListener("click", resetProgress);
+      actionsHost.appendChild(btnResetRes);
+
+      const btnMenuRes = document.createElement("button");
+      btnMenuRes.type = "button";
+      btnMenuRes.className = "secondary-btn";
+      btnMenuRes.textContent = "Menu";
+      btnMenuRes.addEventListener("click", () => setView("home"));
+      actionsHost.appendChild(btnMenuRes);
     }
-
-    if (skipped > 0) {
-      const btnCont = document.createElement("button");
-      btnCont.type = "button";
-      btnCont.className = "primary-btn";
-      btnCont.textContent = "Continue test";
-      btnCont.addEventListener("click", () => {
-        const firstUnanswered = state.order.findIndex(qIdx => !state.answers[qIdx]);
-        if (firstUnanswered !== -1) state.pos = firstUnanswered;
-        pendingSlide = null;
-        setView("quiz");
-        renderQuizView();
-      });
-      actionsHost.appendChild(btnCont);
-    }
-
-    const btnFull = document.createElement("button");
-    btnFull.type = "button";
-    btnFull.className = wrongCount === 0 && skipped === 0 ? "primary-btn" : "secondary-btn";
-    btnFull.textContent = "Take full test again";
-    btnFull.addEventListener("click", startFullTestAgain);
-    actionsHost.appendChild(btnFull);
-
-    const btnReadRes = document.createElement("button");
-    btnReadRes.type = "button";
-    btnReadRes.className = "secondary-btn";
-    btnReadRes.textContent = "Read answers";
-    btnReadRes.addEventListener("click", startReadMode);
-    actionsHost.appendChild(btnReadRes);
-
-    const btnMenuRes = document.createElement("button");
-    btnMenuRes.type = "button";
-    btnMenuRes.className = "secondary-btn";
-    btnMenuRes.textContent = "Menu";
-    btnMenuRes.addEventListener("click", () => setView("home"));
-    actionsHost.appendChild(btnMenuRes);
 
     // Missed Review Cards
     const missedOrder = state.order.filter(qIdx => {
@@ -2931,8 +3735,8 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
     });
 
     const missedSection = document.getElementById("missedSection");
-    const missedList = document.getElementById("missedList");
-    missedList.innerHTML = "";
+    const missedListEl = document.getElementById("missedList");
+    missedListEl.innerHTML = "";
 
     if (missedOrder.length === 0) {
       missedSection.hidden = true;
@@ -2976,9 +3780,200 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
 
         frag.appendChild(card);
       });
-      missedList.appendChild(frag);
+      missedListEl.appendChild(frag);
     }
   }
+
+  // 12B. Wrong Answers Pop-up Card (Accessible Dialog + Focus Trap)
+  const wrongModalBackdrop = document.getElementById("wrongModalBackdrop");
+  const wrongModal = document.getElementById("wrongModal");
+  let wrongModalTrigger = null;
+  let wrongModalCloseTimer = 0;
+
+  function isWrongModalOpen() {
+    return Boolean(wrongModalBackdrop && wrongModalBackdrop.classList.contains("open"));
+  }
+
+  function getModalFocusableElements() {
+    if (!wrongModal) return [];
+    const selector = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    return Array.from(wrongModal.querySelectorAll(selector)).filter(el => el.offsetParent !== null || el === document.activeElement);
+  }
+
+  function jumpToQuestionFromModal(qIdx) {
+    closeWrongModal(false);
+    if (!isValidIdx(qIdx)) return;
+
+    if (state.mode === "read") {
+      const saved = loadSavedBundle();
+      if (saved && saved.order.length > 0) {
+        wrongList = saved.wrongList;
+        fullQuizSnapshot = saved.fullQuizSnapshot;
+        state = {
+          mode: saved.mode === "retake" ? "retake" : "test",
+          order: saved.order,
+          pos: saved.pos,
+          answers: saved.answers,
+          setName: saved.setName
+        };
+      } else {
+        const order = [];
+        for (let i = 0; i < QUESTIONS.length; i++) order.push(i);
+        state = { mode: "test", order, pos: 0, answers: {}, setName: `All ${QUESTIONS.length}` };
+      }
+    }
+
+    let targetPos = state.order.indexOf(qIdx);
+    if (targetPos === -1) {
+      if (state.mode === "retake" && fullQuizSnapshot) {
+        backToFullQuiz();
+        targetPos = state.order.indexOf(qIdx);
+      }
+      if (targetPos === -1) {
+        const order = [];
+        for (let i = 0; i < QUESTIONS.length; i++) order.push(i);
+        state.mode = "test";
+        state.order = order;
+        state.setName = `All ${QUESTIONS.length}`;
+        targetPos = qIdx;
+      }
+    }
+
+    state.pos = Math.max(0, targetPos);
+    pendingSlide = null;
+    saveState("quiz");
+    setView("quiz");
+    renderQuizView();
+
+    const card = document.querySelector("#cardsHost .q-card");
+    if (card) {
+      card.setAttribute("tabindex", "-1");
+      card.focus({ preventScroll: true });
+    }
+  }
+
+  function renderWrongModal() {
+    const count = wrongList.length;
+    const sub = document.getElementById("wrongModalSub");
+    const body = document.getElementById("wrongModalBody");
+    const btnRetake = document.getElementById("btnModalRetake");
+
+    if (sub) {
+      sub.textContent = count === 0
+        ? "0 questions wrong"
+        : (count === 1 ? "You got 1 question wrong" : `You got ${count} questions wrong`);
+    }
+    if (btnRetake) {
+      btnRetake.disabled = count === 0;
+    }
+
+    body.innerHTML = "";
+    if (count === 0) {
+      const empty = document.createElement("p");
+      empty.className = "wrong-empty";
+      empty.textContent = "No wrong answers yet 🎉";
+      body.appendChild(empty);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    wrongList.forEach(entry => {
+      const itemBtn = document.createElement("button");
+      itemBtn.type = "button";
+      itemBtn.className = "wrong-item";
+
+      const top = document.createElement("div");
+      top.className = "wrong-item-top";
+      const num = document.createElement("span");
+      num.className = "wrong-item-num";
+      num.textContent = `Question ${entry.questionId}`;
+      const jump = document.createElement("span");
+      jump.className = "wrong-item-jump";
+      jump.textContent = "Jump →";
+      top.appendChild(num);
+      top.appendChild(jump);
+      itemBtn.appendChild(top);
+
+      const qText = document.createElement("p");
+      qText.className = "wrong-item-q";
+      qText.innerHTML = formatRichText(entry.questionText);
+      itemBtn.appendChild(qText);
+
+      const ansWrap = document.createElement("div");
+      ansWrap.className = "wrong-item-ans";
+
+      const yourLine = document.createElement("span");
+      yourLine.className = "wrong-item-your";
+      yourLine.innerHTML = `Your answer: ${formatRichText(entry.userAnswer)}`;
+      ansWrap.appendChild(yourLine);
+
+      const okLine = document.createElement("span");
+      okLine.className = "wrong-item-correct";
+      okLine.innerHTML = `Correct answer: ${formatRichText(entry.correctAnswer)}`;
+      ansWrap.appendChild(okLine);
+
+      itemBtn.appendChild(ansWrap);
+      itemBtn.addEventListener("click", () => jumpToQuestionFromModal(entry.questionId - 1));
+      frag.appendChild(itemBtn);
+    });
+    body.appendChild(frag);
+  }
+
+  function openWrongModal(triggerEl) {
+    if (!wrongModalBackdrop || !wrongModal) return;
+    closeDrawer();
+    clearTimeout(wrongModalCloseTimer);
+    wrongModalTrigger = triggerEl || document.activeElement;
+    renderWrongModal();
+    wrongModalBackdrop.hidden = false;
+    wrongModalBackdrop.setAttribute("aria-hidden", "false");
+    void wrongModalBackdrop.offsetWidth;
+    wrongModalBackdrop.classList.add("open");
+    document.body.classList.add("modal-open");
+    const closeBtn = document.getElementById("btnCloseWrongX");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeWrongModal(restoreFocus) {
+    if (!wrongModalBackdrop) return;
+    const wasOpen = isWrongModalOpen() || !wrongModalBackdrop.hidden;
+    wrongModalBackdrop.classList.remove("open");
+    wrongModalBackdrop.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    clearTimeout(wrongModalCloseTimer);
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      wrongModalBackdrop.hidden = true;
+    } else {
+      wrongModalCloseTimer = setTimeout(() => {
+        if (!isWrongModalOpen()) wrongModalBackdrop.hidden = true;
+      }, 190);
+    }
+    if (wasOpen && restoreFocus !== false && wrongModalTrigger && typeof wrongModalTrigger.focus === "function") {
+      wrongModalTrigger.focus();
+    }
+  }
+
+  const desktopWrongBadge = document.getElementById("desktopWrongBadge");
+  const mobileWrongBadge = document.getElementById("mobileWrongBadge");
+  if (desktopWrongBadge) {
+    desktopWrongBadge.addEventListener("click", () => openWrongModal(desktopWrongBadge));
+  }
+  if (mobileWrongBadge) {
+    mobileWrongBadge.addEventListener("click", () => openWrongModal(mobileWrongBadge));
+  }
+  document.getElementById("btnCloseWrongX").addEventListener("click", () => closeWrongModal(true));
+  document.getElementById("btnModalClose").addEventListener("click", () => closeWrongModal(true));
+  document.getElementById("btnModalRetake").addEventListener("click", () => {
+    if (wrongList.length === 0) return;
+    closeWrongModal(false);
+    startRetakeMode();
+  });
+  wrongModalBackdrop.addEventListener("click", e => {
+    if (e.target === wrongModalBackdrop) {
+      closeWrongModal(true);
+    }
+  });
 
   // 13. Questions Drawer
   const drawer = document.getElementById("drawer");
@@ -3007,7 +4002,7 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
       btn.addEventListener("click", () => {
         pendingSlide = orderPos > state.pos ? "next" : (orderPos < state.pos ? "prev" : null);
         state.pos = orderPos;
-        if (!isRead) saveState();
+        if (!isRead) saveState("quiz");
         closeDrawer();
         renderQuizView();
       });
@@ -3032,6 +4027,36 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
 
   // 14. Keyboard, Swipe, Drag & Touchpad Horizontal Slide Gestures
   document.addEventListener("keydown", e => {
+    if (isWrongModalOpen()) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeWrongModal(true);
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = getModalFocusableElements();
+        if (focusables.length === 0) {
+          e.preventDefault();
+          wrongModal.focus();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !wrongModal.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last || !wrongModal.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+      return;
+    }
+
     if (e.key === "Escape" && drawer.classList.contains("open")) {
       closeDrawer();
       return;
@@ -3061,7 +4086,7 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
     if (!stage || !dragTarget) return;
 
     const reducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isQuizActive = () => document.body.dataset.v === "quiz" && !drawer.classList.contains("open");
+    const isQuizActive = () => document.body.dataset.v === "quiz" && !drawer.classList.contains("open") && !isWrongModalOpen();
     const getCard = () => stage.querySelector(".q-card");
     const canStep = delta => {
       const t = state.pos + delta;
@@ -3198,7 +4223,7 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
       if (!isQuizActive()) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const tgt = e.target && e.target.nodeType === 1 ? e.target : null;
-      if (tgt && tgt.closest("#subjSidebar, #questionDrawer, input, textarea, select")) return;
+      if (tgt && tgt.closest("#subjSidebar, #questionDrawer, #drawer, #wrongModal, input, textarea, select")) return;
 
       const unit = e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? window.innerWidth : 1);
       let dx = e.deltaX * unit;
@@ -3365,7 +4390,7 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
     }
 
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape" && document.body.classList.contains("sb-open")) {
+      if (e.key === "Escape" && !isWrongModalOpen() && document.body.classList.contains("sb-open")) {
         setSidebarOpen(false);
       }
     });
@@ -3433,11 +4458,37 @@ const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equiv
     syncNavBtns();
   })();
 
-  // Init
-  buildMountainScene();
-  updateHomeWrongUI();
-  renderSetChips();
-  refreshResumeCard();
+  // Init & Restore State
+  function restoreOnLoad() {
+    buildMountainScene();
+    renderSetChips();
+    const saved = loadSavedBundle();
+    if (saved) {
+      wrongList = saved.wrongList;
+      fullQuizSnapshot = saved.fullQuizSnapshot;
+      state = {
+        mode: saved.mode === "retake" ? "retake" : "test",
+        order: saved.order,
+        pos: saved.pos,
+        answers: saved.answers,
+        setName: saved.setName
+      };
+      if (saved.view === "quiz" && state.order.length > 0) {
+        setView("quiz", { skipSave: true });
+        renderQuizView();
+        return;
+      }
+      if (saved.view === "result" && state.order.length > 0) {
+        showResults({ skipSave: true });
+        return;
+      }
+    }
+    setView("home", { skipSave: true });
+    updateWrongBadges();
+    refreshResumeCard();
+  }
+
+  restoreOnLoad();
 })();
 </script>
 </body>
