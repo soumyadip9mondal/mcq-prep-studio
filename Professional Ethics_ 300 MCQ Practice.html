@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Professional Ethics: 300 MCQ Practice</title>
     <link rel="icon"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d4f91'/%3E%3Cpath d='M4 22h24M8 22l8-10 8 10M16 12v10' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Cpath d='M4 22h24M8 22l8-10 8 10M16 12v10' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <style>
         :root {
@@ -507,6 +507,7 @@
             background: rgba(5, 15, 35, .55);
             opacity: 0;
             visibility: hidden;
+            pointer-events: none;
             transition: opacity .35s, visibility .35s;
             z-index: 40
         }
@@ -529,7 +530,8 @@
 
         body.pn .ov {
             opacity: 1;
-            visibility: visible
+            visibility: visible;
+            pointer-events: auto
         }
 
         body.pn .panel {
@@ -771,13 +773,959 @@
             display: none !important
         }
 
+        html:has(body[data-v="quiz"]),
+        body[data-v="quiz"] {
+            overscroll-behavior-x: none
+        }
+
+        #main {
+            overflow-x: hidden
+        }
+
+        body[data-v="quiz"] #appFrame,
+        body[data-v="quiz"] #main {
+            touch-action: pan-y
+        }
+
+        #appFrame.is-dragging,
+        #main.is-dragging {
+            user-select: none;
+            cursor: grabbing
+        }
+
+        .card {
+            touch-action: pan-y
+        }
+
+        .card.slide-next {
+            animation: mcqSlideNext .28s cubic-bezier(.22, 1, .36, 1) both
+        }
+
+        .card.slide-prev {
+            animation: mcqSlidePrev .28s cubic-bezier(.22, 1, .36, 1) both
+        }
+
+        @keyframes mcqSlideNext {
+            from {
+                opacity: 0;
+                transform: translateX(44px)
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0)
+            }
+        }
+
+        @keyframes mcqSlidePrev {
+            from {
+                opacity: 0;
+                transform: translateX(-44px)
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0)
+            }
+        }
+
+        .nav {
+            margin-top: 16px
+        }
+
+        .nav span {
+            color: color-mix(in srgb, var(--ink) 72%, transparent);
+            font-weight: 700;
+            font-size: 14px
+        }
+
+        .slide-hint {
+            margin: 12px 0 4px;
+            text-align: center;
+            font-size: 12.5px;
+            color: color-mix(in srgb, var(--ink) 68%, transparent)
+        }
+
+        /* Unified Theme & Mobile-First Polish */
+        :root {
+            --bg: #FBFBFA;
+            --surf: #FFFFFF;
+            --surf2: #F7F6F3;
+            --ink: #111111;
+            --mut: #6F6E6A;
+            --line: #EAEAEA;
+            --line-strong: #CECDC8;
+            --acc: #111111;
+            --acc-hover: #2C2C2C;
+            --accT: #FFFFFF;
+            --acc2: #F7F6F3;
+            --ok: #166534;
+            --okbg: #EAF8F1;
+            --ok-line: #86EFAC;
+            --bad: #991B1B;
+            --badbg: #FEF2F2;
+            --bad-line: #FCA5A5;
+            --hd: 'Fraunces', Georgia, serif;
+            --bd: 'Manrope', system-ui, -apple-system, sans-serif
+        }
+
+        :root[data-theme=dark] {
+            --bg: #000000;
+            --surf: #09090B;
+            --surf2: #111114;
+            --ink: #FAFAFA;
+            --mut: #9898A0;
+            --line: #1C1C21;
+            --line-strong: #32323A;
+            --acc: #FAFAFA;
+            --acc-hover: #E4E4E7;
+            --accT: #000000;
+            --acc2: #111114;
+            --ok: #4ADE80;
+            --okbg: #081F12;
+            --ok-line: #166534;
+            --bad: #F87171;
+            --badbg: #240A0B;
+            --bad-line: #7F1D1D
+        }
+
+        .scene {
+            display: none !important
+        }
+
+        html,
+        body {
+            background: var(--bg) !important;
+            background-image: none !important;
+            color: var(--ink);
+            overflow-x: hidden;
+            font: 500 16px/1.6 var(--bd)
+        }
+
+        header {
+            background: var(--bg) !important;
+            border-bottom: 1px solid var(--line) !important;
+            padding: 12px max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
+            position: sticky;
+            top: 0
+        }
+
+        body[data-v=home] header {
+            background: var(--bg) !important;
+            border-bottom-color: var(--line) !important
+        }
+
+        .brand {
+            font: 700 18px/1.2 var(--hd);
+            letter-spacing: -0.015em
+        }
+
+        .bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            top: auto;
+            height: 3px;
+            background: var(--line)
+        }
+
+        .bar i {
+            background: var(--acc)
+        }
+
+        main {
+            max-width: 54rem;
+            padding: 24px max(16px, env(safe-area-inset-right)) 64px max(16px, env(safe-area-inset-left))
+        }
+
+        .home {
+            padding-top: clamp(20px, 5vh, 48px);
+            max-width: 720px
+        }
+
+        .home h1 {
+            font: 700 clamp(1.75rem, 5vw, 2.75rem)/1.12 var(--hd);
+            letter-spacing: -0.025em;
+            margin: 0 0 12px
+        }
+
+        .home p {
+            font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+            color: var(--mut);
+            margin: 0 0 22px
+        }
+
+        .btn {
+            border-radius: 8px;
+            border: 1px solid var(--line-strong);
+            background: var(--surf);
+            color: var(--ink);
+            min-height: 44px;
+            padding: 0 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-weight: 600
+        }
+
+        .btn:not(:disabled):hover {
+            background: var(--surf2);
+            border-color: var(--ink)
+        }
+
+        .btn.pri {
+            background: var(--acc);
+            color: var(--accT);
+            border-color: var(--acc)
+        }
+
+        .btn.pri:not(:disabled):hover {
+            background: var(--acc-hover);
+            border-color: var(--acc-hover);
+            opacity: 1
+        }
+
+        .btn.big {
+            min-height: 50px;
+            font-size: 15.5px;
+            padding: 0 22px;
+            font-weight: 700
+        }
+
+        .chipS {
+            background: var(--surf2);
+            border-color: var(--line-strong);
+            border-radius: 999px;
+            min-height: 32px;
+            font-size: 13px;
+            padding: 4px 12px
+        }
+
+        .sw {
+            background: var(--surf2);
+            border-color: var(--line-strong)
+        }
+
+        .sw span {
+            background: var(--acc);
+            color: var(--accT)
+        }
+
+        .chip {
+            border-radius: 999px;
+            border: 1px solid var(--line-strong);
+            background: var(--surf);
+            color: var(--ink)
+        }
+
+        .chip[aria-pressed=true] {
+            background: var(--acc);
+            border-color: var(--acc);
+            color: var(--accT)
+        }
+
+        .card,
+        .resume {
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--surf);
+            box-shadow: none
+        }
+
+        .qt {
+            font: 600 18.5px/1.45 var(--bd);
+            gap: 12px
+        }
+
+        .qn {
+            min-width: 40px;
+            padding: 2px 8px;
+            border: 1px solid var(--line-strong);
+            background: var(--surf2);
+            color: var(--mut);
+            border-radius: 6px;
+            font: 700 14px/1.4 var(--bd)
+        }
+
+        .opts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .opt {
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: var(--surf);
+            color: var(--ink);
+            min-height: 56px;
+            padding: 14px 16px;
+            font-size: 15px;
+            line-height: 1.45
+        }
+
+        .opt:not(:disabled):hover {
+            background: var(--surf2);
+            border-color: var(--line-strong)
+        }
+
+        .lt {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: var(--surf2);
+            border: 1px solid var(--line-strong);
+            color: var(--ink);
+            font: 700 13.5px var(--bd)
+        }
+
+        .opt.ok {
+            background: var(--okbg);
+            border-color: var(--ok-line)
+        }
+
+        .opt.ok .lt {
+            background: var(--ok);
+            border-color: var(--ok);
+            color: #fff
+        }
+
+        .opt.bad {
+            background: var(--badbg);
+            border-color: var(--bad-line)
+        }
+
+        .opt.bad .lt {
+            background: var(--bad);
+            border-color: var(--bad);
+            color: #fff
+        }
+
+        :root[data-theme=dark] .opt.ok .lt,
+        :root[data-theme=dark] .opt.bad .lt,
+        :root[data-theme=dark] .grid .ok,
+        :root[data-theme=dark] .grid .bad {
+            color: #000
+        }
+
+        .note {
+            border-radius: 8px
+        }
+
+        .grid .ok {
+            background: var(--ok);
+            border-color: var(--ok);
+            color: #fff
+        }
+
+        .grid .bad {
+            background: var(--bad);
+            border-color: var(--bad);
+            color: #fff
+        }
+
+        .grid button {
+            border-color: var(--line-strong);
+            background: var(--surf);
+            color: var(--ink)
+        }
+
+        @media (max-width:640px) {
+            header {
+                padding: 10px 14px;
+                gap: 8px 6px
+            }
+
+            .brand {
+                flex: 1 1 calc(100% - 70px);
+                font-size: 16.5px !important
+            }
+
+            .hq {
+                min-height: 36px;
+                padding: 0 10px;
+                font-size: 12.5px;
+                flex: 0 1 auto !important
+            }
+
+            #score {
+                margin-right: auto;
+                min-height: 30px;
+                padding: 4px 10px;
+                font-size: 12.5px
+            }
+
+            main {
+                padding: 18px max(14px, env(safe-area-inset-right)) 56px max(14px, env(safe-area-inset-left))
+            }
+
+            .opts {
+                grid-template-columns: 1fr !important;
+                gap: 10px
+            }
+
+            .opt {
+                flex-direction: row !important;
+                align-items: flex-start !important;
+                min-height: 52px !important;
+                padding: 13px 14px !important;
+                font-size: 14.5px !important;
+                gap: 12px !important
+            }
+
+            .card {
+                padding: 18px 16px
+            }
+
+            .qt {
+                font-size: 17px
+            }
+
+            .home-acts .btn,
+            .acts .btn,
+            .resume div .btn {
+                width: 100% !important;
+                min-height: 46px
+            }
+
+            .nav {
+                display: grid !important;
+                grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+                align-items: center;
+                gap: 8px
+            }
+
+            .nav .btn {
+                width: auto !important;
+                min-width: 84px;
+                min-height: 44px;
+                padding: 0 14px
+            }
+
+            .nav [data-act="prev"] {
+                justify-self: start
+            }
+
+            .nav span {
+                text-align: center;
+                white-space: nowrap
+            }
+
+            .nav [data-act="next"],
+            .nav [data-act="fin"] {
+                justify-self: end
+            }
+
+            .counts {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+.how-card {
+  margin-top: 28px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surf);
+}
+
+.how-title {
+  margin: 0 0 14px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.how-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 720px) {
+  .how-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.how-item {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surf2);
+}
+
+.how-step {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.how-item h3 {
+  margin: 0 0 6px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.how-item p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--mut);
+}
+
+.how-note {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--mut);
+}
+
+@media (max-width: 640px) {
+  .how-card {
+    margin-top: 22px;
+    padding: 16px;
+  }
+}
+
+        .home { max-width: 100%; }
+/* VS Code / LLM-Style Push Sidebar, Corner Nav & Top Short/Long Strip */
+.app-frame {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  transition: margin-left 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sb-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 54;
+  background: var(--overlay, rgba(0, 0, 0, 0.5));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.subj-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 55;
+  width: min(296px, 86vw);
+  background: var(--surf);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body.sb-open .subj-sidebar {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+@media (min-width: 768px) {
+  body.sb-open .app-frame {
+    margin-left: 296px;
+    width: calc(100% - 296px);
+  }
+}
+
+@media (max-width: 767px) {
+  body.sb-open {
+    overflow: hidden;
+  }
+  body.sb-open .sb-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  body.sb-open .app-frame {
+    transform: translateX(52px);
+  }
+}
+
+.sb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sb-title {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sb-head-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sb-mini-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surf2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sb-mini-btn:hover {
+  border-color: var(--ink);
+}
+
+.sb-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sb-card {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.sb-card:hover {
+  border-color: var(--line-strong);
+  background: var(--surf2);
+}
+
+.sb-card.is-current {
+  border-color: var(--line-strong);
+  background: var(--surf2);
+}
+
+.sb-card.is-current {
+  border-color: var(--ink);
+  background: var(--surf2);
+}
+
+.sb-num {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--surf);
+  display: grid;
+  place-items: center;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.sb-card.is-current .sb-num {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--btn-ink, var(--btnT, var(--accT, #fff)));
+}
+
+.sb-card-info {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sb-card-name {
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.sb-card-meta {
+  font-size: 11.5px;
+  color: var(--mut);
+  margin-top: 2px;
+}
+
+
+
+.corner-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.icon-nav-btn {
+  appearance: none;
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--surf);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.icon-nav-btn:not(:disabled):hover {
+  background: var(--surf2);
+  border-color: var(--ink);
+}
+
+.icon-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: var(--bar-bg, var(--bg));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.sticky-top > header,
+.sticky-top > .topbar {
+  position: relative;
+  top: auto;
+  z-index: auto;
+}
+
+body[data-v="home"] .sticky-top > header {
+  background: var(--bar-bg, var(--bg));
+  border-bottom: 1px solid var(--line);
+}
+
+.top-action-strip {
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  background: var(--surf2);
+}
+
+.top-action-inner {
+  width: 100%;
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.top-strip-sub {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.top-sl-btn {
+  flex: none;
+  appearance: none;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--surf);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.top-sl-btn:hover {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--btn-ink, var(--btnT, var(--accT, #fff)));
+}
+
+@media (max-width: 640px) {
+  .top-action-inner {
+    padding: 7px max(12px, env(safe-area-inset-right)) 7px max(12px, env(safe-area-inset-left));
+    gap: 8px;
+  }
+  .top-strip-sub {
+    font-size: 12px;
+  }
+  .top-sl-btn {
+    margin-left: auto;
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: 11.5px;
+  }
+  .corner-nav .icon-nav-btn {
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+  }
+}
+
+.bar-break {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .bar-break {
+    display: block;
+    flex-basis: 100%;
+    width: 100%;
+    height: 0;
+    order: 2;
+  }
+  body[data-v="home"] .bar-break {
+    display: none !important;
+  }
+  .corner-nav {
+    order: 0;
+  }
+  header .brand {
+    order: 1;
+    flex: 1 1 0 !important;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #bTh, #sw {
+    order: 1;
+    margin-left: auto;
+  }
+  #score, .bar .btn, header .hq {
+    order: 3 !important;
+  }
+}
+
+        body { padding: 0 !important; }
     </style>
 </head>
 
 <body data-v="home">
     <div class="scene" aria-hidden="true" id="scene"></div>
-    <header>
-        <div class="brand">Professional Ethics</div>
+<div class="sb-overlay" id="sbOverlay"></div>
+<aside class="subj-sidebar" id="subjSidebar" data-cur-id="pe" aria-label="All subjects sidebar" aria-hidden="true">
+  <div class="sb-head">
+    <h2 class="sb-title">All Subjects</h2>
+    <div class="sb-head-btns">
+      <button type="button" class="sb-mini-btn" id="btnAllHub">Main Page</button>
+      <button type="button" class="sb-mini-btn" id="btnCloseSb" aria-label="Close sidebar">Close</button>
+    </div>
+  </div>
+  <div class="sb-list" id="sbCardList">
+      <button type="button" class="sb-card" data-sb-id="ai" data-sb-name="Artificial Intelligence" data-sb-href="./AI_MCQ.html">
+        <span class="sb-num">01</span>
+        <span class="sb-card-info">
+          <span class="sb-card-name">Artificial Intelligence</span>
+          <span class="sb-card-meta">223 MCQs</span>
+        </span>
+      </button>
+      <button type="button" class="sb-card" data-sb-id="cc" data-sb-name="Cloud Computing" data-sb-href="./Cloud_Computing_MCQ.html">
+        <span class="sb-num">02</span>
+        <span class="sb-card-info">
+          <span class="sb-card-name">Cloud Computing</span>
+          <span class="sb-card-meta">150 MCQs</span>
+        </span>
+      </button>
+      <button type="button" class="sb-card" data-sb-id="cd" data-sb-name="Compiler Design" data-sb-href="./Compiler_Design_MCQ.html">
+        <span class="sb-num">03</span>
+        <span class="sb-card-info">
+          <span class="sb-card-name">Compiler Design</span>
+          <span class="sb-card-meta">155 MCQs</span>
+        </span>
+      </button>
+      <button type="button" class="sb-card" data-sb-id="cn" data-sb-name="Computer Networks" data-sb-href="./Computer%20Networks%20%E2%80%93%20235%20MCQ%20Practice%20final.html">
+        <span class="sb-num">04</span>
+        <span class="sb-card-info">
+          <span class="sb-card-name">Computer Networks</span>
+          <span class="sb-card-meta">235 MCQs</span>
+        </span>
+      </button>
+      <button type="button" class="sb-card is-current" data-sb-id="pe" data-sb-name="Professional Ethics" data-sb-href="./Professional%20Ethics_%20300%20MCQ%20Practice.html">
+        <span class="sb-num">05</span>
+        <span class="sb-card-info">
+          <span class="sb-card-name">Professional Ethics</span>
+          <span class="sb-card-meta">300 MCQs</span>
+        </span>
+      </button>
+  </div>
+</aside>
+
+    <div class="app-frame" id="appFrame">
+    <div class="sticky-top">
+<header>
+        <div class="corner-nav">
+        <button type="button" class="icon-nav-btn" id="btnSidebar" aria-label="Toggle subjects sidebar" aria-expanded="false" aria-controls="subjSidebar" title="Subjects sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+        </button>
+        <button type="button" class="icon-nav-btn" id="btnNavBack" aria-label="Go back" title="Back">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="icon-nav-btn" id="btnNavFwd" aria-label="Go forward" title="Forward" disabled>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="brand">Professional Ethics</div><span class="bar-break" aria-hidden="true"></span>
         <span class="chipS hq" id="score" aria-live="polite">0 / 0</span>
         <button class="btn hq" data-act="qs">Questions</button>
         <button class="btn hq" id="bFin" data-act="fin">Finish</button>
@@ -789,9 +1737,17 @@
                 </svg><svg class="mo" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
                 </svg></span></button>
+        <div class="bar"><i id="pb"></i></div>
     </header>
-    <div class="bar"><i id="pb"></i></div>
+<div class="top-action-strip">
+  <div class="top-action-inner">
+    <span class="top-strip-sub">Professional Ethics</span>
+    <button type="button" class="top-sl-btn" id="btnTopSl" data-url="https://examprepstudio.vercel.app/">Read Short and Long Questions ↗</button>
+  </div>
+</div>
+</div>
     <main id="main"></main>
+    </div>
     <div class="ov" data-act="close"></div>
     <aside class="panel" id="panel" aria-label="Questions">
         <h2>Questions <button class="btn" data-act="close">Close</button></h2>
@@ -824,7 +1780,7 @@
                 if (!S.order.length) S = null;
             }
         } catch (e) { S = null }
-        try { if (localStorage.getItem(TK) === 'dark') theme = 'dark' } catch (e) { }
+        try { if ((localStorage.getItem(TK) || localStorage.getItem('bwu_sem5_mcq_theme')) === 'dark') theme = 'dark' } catch (e) { }
         function save() { if (S && S.mode !== 'read') { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) { } } }
         function setTheme(t) { theme = t; document.documentElement.dataset.theme = t; $('#sw').setAttribute('aria-checked', t === 'dark'); try { localStorage.setItem(TK, t) } catch (e) { } }
         $('#sw').addEventListener('click', () => setTheme(theme === 'dark' ? 'light' : 'dark'));
@@ -840,12 +1796,13 @@
         })();
         const label = k => k === 'all' ? 'All ' + D.length : (k * 50 + 1) + ' to ' + Math.min(D.length, k * 50 + 50);
         function stats() { let c = 0, a = 0; if (S) for (const i of S.order) { const x = S.ans[i]; if (x) { a++; if (D[i].c.includes(x)) c++ } } return { c, a, n: S ? S.order.length : 0 } }
+        let pendingSlide = null;
         function head() {
             const fb = $('#bFin');
             if (S && S.mode === 'read') {
                 const n = S.order.length;
                 $('#score').textContent = `Read · ${n}`;
-                $('#pb').style.width = (wide() ? 100 : (n ? (S.pos + 1) / n * 100 : 0)) + '%';
+                $('#pb').style.width = (n ? (S.pos + 1) / n * 100 : 0) + '%';
                 if (fb) fb.textContent = 'Take test';
                 return;
             }
@@ -853,9 +1810,9 @@
             if (fb) fb.textContent = 'Finish';
         }
         function show(v) {
-            view = v; document.body.dataset.v = v; document.body.classList.remove('pn'); const m = $('#main'); m.style.animation = 'none'; m.offsetHeight; m.style.animation = '';
+            view = v; document.body.dataset.v = v; const ox = v === 'quiz' ? 'none' : ''; document.documentElement.style.overscrollBehaviorX = ox; document.body.style.overscrollBehaviorX = ox; document.body.classList.remove('pn'); const m = $('#main'); m.style.animation = 'none'; m.offsetHeight; m.style.animation = '';
             if (v === 'home') home(); else if (v === 'quiz') quiz(); else result();
-            head(); window.scrollTo(0, 0)
+            head(); if (window.__navRecord) window.__navRecord(v); window.scrollTo(0, 0)
         }
         function home() {
             if (S && S.mode === 'read') {
@@ -872,15 +1829,17 @@
             const wc = wrongIds.length;
             let h = '<div class="home"><h1>Professional Ethics</h1><p>' + D.length + ' questions, each with the reasoning behind the answer.</p>';
             h += `<div class="home-acts"><button class="btn big" id="bRead" data-act="read">Read answers</button><button class="btn pri big" data-act="start">Take test</button><button class="btn big" id="bWrong" data-act="wrong"${wc ? '' : ' disabled'}>${wc ? `Test wrong answers (${wc})` : 'Test wrong answers'}</button></div>`;
-            h += `<p class="home-hint" id="hHint">${wc ? `${wc} wrong ${wc === 1 ? 'answer' : 'answers'} saved — re-test them until you get all right.` : 'Test wrong answers unlocks automatically after you miss any question in a test.'}</p>`;
+            h += `<p class="home-hint" id="hHint">${wc ? `${wc} wrong ${wc === 1 ? 'answer' : 'answers'} saved. Test these again until you get all right.` : 'This option unlocks after you get any answer wrong in a test.'}</p>`;
             if (r) h += `<div class="resume"><b>Resume: ${esc(S.name)}</b><br>${t.a} of ${t.n} answered, ${t.c} correct<div><button class="btn pri" data-act="cont">Continue</button><button class="btn" data-act="res">See results</button></div></div>`;
             h += '<details><summary>Choose a set or shuffle</summary><div class="chips">';
             const sets = ['all']; for (let k = 0; k < Math.ceil(D.length / 50); k++)sets.push(k);
             for (const k of sets) h += `<button class="chip" data-act="chip" data-v="${k}" aria-pressed="${k === setSel}">${label(k)}</button>`;
             h += `</div><label class="ck"><input type="checkbox" id="shuf" ${shuf ? 'checked' : ''}> Shuffle the question order</label></details></div>`;
+            h += `<section class="how-card" aria-label="How these options work">   <h2 class="how-title">How these options work</h2>   <div class="how-grid">     <div class="how-item">       <span class="how-step">01</span>       <h3>Read answers</h3>       <p>Shows all ${D.length} questions one by one with the right answer and explanation visible.</p>     </div>     <div class="how-item">       <span class="how-step">02</span>       <h3>Take test</h3>       <p>Lets you answer each question one by one and checks your choice right away. You can pick a set or shuffle above.</p>     </div>     <div class="how-item">       <span class="how-step">03</span>       <h3>Test wrong answers</h3>       <p>Starts disabled. Once you miss any question in a test, it enables so you can practice only those wrong questions again until none are left.</p>     </div>   </div>   <p class="how-note">Use Previous and Next buttons, left and right arrow keys, or swipe left and right to move between questions. Use Questions at the top to jump to any number.</p> </section>`;
             $('#main').innerHTML = h
         }
         function startRead() {
+            pendingSlide = null;
             S = { mode: 'read', order: D.map((_, i) => i), pos: 0, ans: {}, name: 'Read all ' + D.length };
             show('quiz');
         }
@@ -888,22 +1847,26 @@
             if (setSel === 'all') clearWrongs();
             let idx = D.map((_, i) => i); if (setSel !== 'all') idx = idx.slice(setSel * 50, setSel * 50 + 50);
             if (shuf) for (let i = idx.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [idx[i], idx[j]] = [idx[j], idx[i]] }
+            pendingSlide = null;
             S = { mode: 'test', order: idx, pos: 0, ans: {}, name: label(setSel) + (shuf ? ' (shuffled)' : '') }; save(); show('quiz')
         }
         function startFullAgain() {
             setSel = 'all'; clearWrongs();
             let idx = D.map((_, i) => i);
             if (shuf) for (let i = idx.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [idx[i], idx[j]] = [idx[j], idx[i]] }
+            pendingSlide = null;
             S = { mode: 'test', order: idx, pos: 0, ans: {}, name: label('all') + (shuf ? ' (shuffled)' : '') }; save(); show('quiz')
         }
         function startWrongTest() {
             if (!wrongIds.length) return;
             const idx = wrongIds.slice();
+            pendingSlide = null;
             S = { mode: 'wrong', order: idx, pos: 0, ans: {}, name: `Wrong answers (${idx.length})` }; save(); show('quiz')
         }
-        function card(k, fresh) {
+        function card(k, fresh, dir) {
             const i = S.order[k], d = D[i], isR = S.mode === 'read', a = isR ? null : S.ans[i];
-            let h = `<article class="card${(isR || a) ? ' done' : ''}" id="c${k}" data-k="${k}"><h2 class="qt"><span class="qn">${k + 1}</span><span>${esc(d.q)}</span></h2><div class="opts">`;
+            const sl = dir === 'next' ? ' slide-next' : (dir === 'prev' ? ' slide-prev' : '');
+            let h = `<article class="card${(isR || a) ? ' done' : ''}${sl}" id="c${k}" data-k="${k}"><h2 class="qt"><span class="qn">${k + 1}</span><span>${esc(d.q)}</span></h2><div class="opts">`;
             d.o.forEach((t, n) => {
                 const l = L[n]; let c = 'opt';
                 if (isR) { c += d.c.includes(l) ? ' ok' : ' dim' }
@@ -918,17 +1881,28 @@
             return h + '</article>'
         }
         function quiz() {
-            const n = S.order.length, isR = S.mode === 'read'; let h = '';
-            if (wide()) { for (let k = 0; k < n; k++)h += card(k); h += `<div class="end"><button class="btn pri big" data-act="fin">${isR ? 'Take test' : 'Finish and see marks'}</button></div>` }
-            else { const k = S.pos; h = card(k) + `<div class="nav"><button class="btn" data-act="prev" ${k ? '' : 'disabled'}>Previous</button><span>${k + 1} of ${n}</span>${k < n - 1 ? '<button class="btn pri" data-act="next">Next</button>' : `<button class="btn pri" data-act="fin">${isR ? 'Take test' : 'Finish'}</button>`}</div>` }
-            $('#main').innerHTML = h; head(); if (wide() && S.pos > 0) document.getElementById('c' + S.pos).scrollIntoView()
+            const n = S.order.length, isR = S.mode === 'read';
+            if (S.pos < 0) S.pos = 0; if (S.pos >= n) S.pos = Math.max(0, n - 1);
+            const k = S.pos, dir = pendingSlide; pendingSlide = null;
+            const h = (n ? card(k, false, dir) : '')
+                + `<div class="nav"><button class="btn" data-act="prev" ${k ? '' : 'disabled'}>Previous</button><span>${k + 1} / ${n}</span>${k < n - 1 ? '<button class="btn pri" data-act="next">Next</button>' : `<button class="btn pri" data-act="fin">${isR ? 'Take test' : 'Finish'}</button>`}</div>`
+                + '<p class="slide-hint">Use Next and Previous, arrow keys, or swipe (touch or touchpad) left and right to change questions.</p>';
+            $('#main').innerHTML = h; head();
+        }
+        function stepQuestion(delta) {
+            if (view !== 'quiz' || !S) return false;
+            const target = S.pos + delta;
+            if (target < 0 || target >= S.order.length) return false;
+            pendingSlide = delta > 0 ? 'next' : 'prev';
+            S.pos = target; save(); quiz(); window.scrollTo(0, 0);
+            return true;
         }
         function answer(k, l) {
             if (!S || S.mode === 'read') return;
             const i = S.order[k]; if (S.ans[i]) return; S.ans[i] = l; S.pos = k;
             if (D[i].c.includes(l)) dropWrong(i); else addWrong(i);
-            save();
-            const el = document.getElementById('c' + k); if (el) el.outerHTML = card(k, true); head(); grid()
+            pendingSlide = null; save();
+            const el = document.getElementById('c' + k); if (el) el.outerHTML = card(k, true, null); head(); grid()
         }
         function grid() {
             if (!S) return;
@@ -937,11 +1911,15 @@
             S.order.forEach((i, k) => { const a = isR ? null : S.ans[i]; h += `<button data-act="jump" data-k="${k}" class="${a ? (D[i].c.includes(a) ? 'ok' : 'bad') : ''}${k === S.pos ? ' cur' : ''}" aria-label="Question ${k + 1}">${k + 1}</button>` });
             $('#grid').innerHTML = h
         }
-        function jump(k) { S.pos = k; save(); document.body.classList.remove('pn'); if (view !== 'quiz') show('quiz'); else if (wide()) document.getElementById('c' + k).scrollIntoView(); else quiz() }
+        function jump(k) {
+            pendingSlide = k > S.pos ? 'next' : (k < S.pos ? 'prev' : null);
+            S.pos = k; save(); document.body.classList.remove('pn');
+            if (view !== 'quiz') show('quiz'); else quiz()
+        }
         function result() {
             const t = stats(), n = t.n, w = t.a - t.c, sk = n - t.a, p = n ? Math.round(t.c / n * 100) : 0, wc = wrongIds.length;
-            let msg = p >= 85 ? 'Strong command of the material.' : p >= 70 ? 'Good work — test your wrong answers again to lock them in.' : p >= 50 ? 'Good foundation — test your wrong answers again to raise your score.' : 'A fair start — review below and test your wrong answers again.';
-            if (wc === 0 && p === 100) msg = S.mode === 'wrong' ? 'All wrong answers cleared! Take the full test again or return to the menu.' : 'Perfect score! Zero wrong answers.';
+            let msg = p >= 85 ? 'Good score. Check any missed questions below if needed.' : p >= 70 ? 'Nice score. Test your wrong answers again to fix the mistakes.' : p >= 50 ? 'You got more than half right. Read the answers below and test your wrong ones again.' : 'Read all the answers first, then take the test again.';
+            if (wc === 0 && p === 100) msg = S.mode === 'wrong' ? 'You fixed all the wrong answers. Take the full test again or go back to the menu.' : 'Full marks. Zero wrong answers.';
             const miss = S.order.filter(i => !S.ans[i] || !D[i].c.includes(S.ans[i]));
             let acts = '';
             if (wc) acts += `<button class="btn ${sk ? '' : 'pri'}" data-act="wrong">Test wrong answers (${wc})</button>`;
@@ -963,7 +1941,7 @@
                 case 'wrong': startWrongTest(); break;
                 case 'full': startFullAgain(); break;
                 case 'chip': setSel = b.dataset.v === 'all' ? 'all' : +b.dataset.v; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b)); break;
-                case 'cont': if (S) show('quiz'); break;
+                case 'cont': if (S) { pendingSlide = null; show('quiz') } break;
                 case 'res': if (S) show('result'); break;
                 case 'fin': if (S && S.mode === 'read') startFullAgain(); else if (S) show('result'); break;
                 case 'menu': show('home'); break;
@@ -971,25 +1949,228 @@
                 case 'close': document.body.classList.remove('pn'); break;
                 case 'jump': jump(+b.dataset.k); break;
                 case 'opt': answer(+b.closest('.card').dataset.k, b.dataset.l); break;
-                case 'prev': if (S && S.pos > 0) { S.pos--; save(); quiz(); window.scrollTo(0, 0) } break;
-                case 'next': if (S && S.pos < S.order.length - 1) { S.pos++; save(); quiz(); window.scrollTo(0, 0) } break;
-                case 'contq': { if (S) { const k = S.order.findIndex(i => !S.ans[i]); S.pos = Math.max(0, k); save(); show('quiz'); if (wide()) document.getElementById('c' + S.pos).scrollIntoView() } break }
+                case 'prev': stepQuestion(-1); break;
+                case 'next': stepQuestion(1); break;
+                case 'contq': { if (S) { const k = S.order.findIndex(i => !S.ans[i]); S.pos = Math.max(0, k); pendingSlide = null; save(); show('quiz') } break }
             }
         }
         document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b || b.disabled) return; if (b.classList.contains('ov') && e.target !== b) return; go(b.dataset.act, b, e) });
         document.addEventListener('change', e => { if (e.target.id === 'shuf') shuf = e.target.checked });
         document.addEventListener('keydown', e => {
-            if (view !== 'quiz' || wide() || !S || e.ctrlKey || e.metaKey || e.altKey) return;
+            if (e.key === 'Escape' && document.body.classList.contains('pn')) { document.body.classList.remove('pn'); return }
+            if (view !== 'quiz' || !S || document.body.classList.contains('pn') || e.ctrlKey || e.metaKey || e.altKey) return;
+            const tag = (e.target && e.target.tagName) || ''; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
             const k = e.key.toUpperCase();
             if (S.mode !== 'read') {
-                if ('ABCD'.includes(k) && k.length === 1) { answer(S.pos, k); return }
-                if ('1234'.includes(e.key) && e.key.length === 1) { answer(S.pos, L[+e.key - 1]); return }
+                if ('ABCD'.includes(k) && k.length === 1) { e.preventDefault(); answer(S.pos, k); return }
+                if ('1234'.includes(e.key) && e.key.length === 1) { e.preventDefault(); answer(S.pos, L[+e.key - 1]); return }
             }
-            if (e.key === 'ArrowRight') go('next');
-            else if (e.key === 'ArrowLeft') go('prev');
-            else if (e.key === 'Escape') document.body.classList.remove('pn');
+            if (e.key === 'ArrowRight') { e.preventDefault(); stepQuestion(1) }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); stepQuestion(-1) }
         });
-        matchMedia('(min-width:900px)').addEventListener('change', () => { if (view === 'quiz') quiz() });
+        (() => {
+            const stage = $('#main'), dragTarget = $('#appFrame') || stage; if (!stage || !dragTarget) return;
+            const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const isQuizActive = () => view === 'quiz' && !document.body.classList.contains('pn');
+            const getCard = () => stage.querySelector('.card');
+            const canStep = d => { const t = S ? S.pos + d : -1; return Boolean(S && t >= 0 && t < S.order.length); };
+            const applyOffset = px => {
+                const c = getCard(); if (!c || reducedMotion()) return;
+                c.classList.remove('slide-next', 'slide-prev'); c.style.animation = 'none'; c.style.transition = 'none'; c.style.transform = `translateX(${px}px)`;
+            };
+            const resetOffset = () => {
+                const c = getCard(); if (!c) return;
+                c.style.transition = reducedMotion() ? 'none' : 'transform .2s cubic-bezier(.22,1,.36,1)'; c.style.transform = 'translateX(0)';
+            };
+            let suppressClickUntil = 0;
+            dragTarget.addEventListener('click', e => {
+                if (Date.now() < suppressClickUntil && !e.target.closest('.nav')) { suppressClickUntil = 0; e.stopPropagation(); e.preventDefault() }
+            }, true);
+            let sx = 0, sy = 0, dx = 0, axis = null, act = false, pid = null;
+            const beg = (x, y, id, t) => { if (!isQuizActive() || (t && t.closest && t.closest('header, .top-action-strip, .nav, input, textarea, select, a'))) return; sx = x; sy = y; dx = 0; axis = null; act = true; pid = id };
+            const mov = (x, y) => {
+                if (!act) return; const mx = x - sx, my = y - sy;
+                if (!axis) {
+                    if (Math.abs(mx) > 12 && Math.abs(mx) > Math.abs(my) * 1.15) {
+                        axis = 'x'; dragTarget.classList.add('is-dragging');
+                        if (window.getSelection) { const sel = window.getSelection(); if (sel && sel.rangeCount) sel.removeAllRanges(); }
+                    }
+                    else if (Math.abs(my) > 12) { axis = 'y'; act = false; return }
+                    else return;
+                }
+                dx = mx;
+                const dir = dx < 0 ? 1 : -1;
+                const clamped = canStep(dir) ? Math.max(-135, Math.min(135, dx * 0.55)) : Math.max(-36, Math.min(36, dx * 0.22));
+                applyOffset(clamped);
+            };
+            const end = (cancelled) => {
+                if (!act) return; act = false; dragTarget.classList.remove('is-dragging');
+                const wasX = axis === 'x', tdx = dx; axis = null; dx = 0; pid = null; if (!wasX) return;
+                if (cancelled) { resetOffset(); return }
+                if (Math.abs(tdx) >= 12) suppressClickUntil = Date.now() + 80;
+                const moved = tdx <= -48 ? stepQuestion(1) : (tdx >= 48 ? stepQuestion(-1) : false);
+                if (moved) suppressClickUntil = 0;
+                if (!moved) resetOffset();
+            };
+            if (window.PointerEvent) {
+                dragTarget.addEventListener('pointerdown', e => { if (e.isPrimary === false) { if (act) end(true); return } if (e.pointerType === 'mouse' && e.button !== 0) return; beg(e.clientX, e.clientY, e.pointerId, e.target) });
+                window.addEventListener('pointermove', e => { if (act && e.pointerId === pid) mov(e.clientX, e.clientY) });
+                window.addEventListener('pointerup', e => { if (act && e.pointerId === pid) end(false) });
+                window.addEventListener('pointercancel', e => { if (act && e.pointerId === pid) end(true) });
+            } else {
+                dragTarget.addEventListener('touchstart', e => { if (e.touches && e.touches.length === 1) beg(e.touches[0].clientX, e.touches[0].clientY, 0, e.target); else if (act) end(true) }, { passive: true });
+                dragTarget.addEventListener('touchmove', e => { if (act && e.touches && e.touches.length === 1) mov(e.touches[0].clientX, e.touches[0].clientY) }, { passive: true });
+                dragTarget.addEventListener('touchend', () => end(false)); dragTarget.addEventListener('touchcancel', () => end(true));
+            }
+            let wAx = null, wRx = 0, wRy = 0, wAcc = 0, wTs = 0, wInert = false, wTdir = 0, wCool = 0, wAbs = 0, wOpp = 0, wSnap = 0;
+            const clearW = snap => { clearTimeout(wSnap); wSnap = 0; if (snap && wAx === 'x') resetOffset(); wAx = null; wRx = 0; wRy = 0; wAcc = 0; wInert = false; wTdir = 0; wAbs = 0; wOpp = 0 };
+            window.addEventListener('wheel', e => {
+                if (!isQuizActive() || e.ctrlKey || e.metaKey || e.altKey) return;
+                const tgt = e.target && e.target.nodeType === 1 ? e.target : null;
+                if (tgt && tgt.closest('#subjSidebar, #panel, input, textarea, select')) return;
+                const unit = e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? window.innerWidth : 1);
+                let wx = e.deltaX * unit; const wy = e.deltaY * unit;
+                if (e.shiftKey && Math.abs(wx) < 0.01 && Math.abs(wy) >= 0.01) wx = wy;
+                if (Math.abs(wx) < 0.1 && Math.abs(wy) < 0.1) return;
+                const now = performance.now(); clearTimeout(wSnap);
+                if (now - wTs > 180) { if (wAx === 'x' && !wInert && wAcc !== 0) resetOffset(); wAx = null; wRx = 0; wRy = 0; wAcc = 0; wInert = false; wTdir = 0; wAbs = 0; wOpp = 0 }
+                wTs = now;
+                if (wInert) {
+                    if (Math.abs(wx) >= Math.abs(wy) * 0.6 && e.cancelable) e.preventDefault();
+                    const aw = Math.abs(wx);
+                    if (now >= wCool) {
+                        const d = wx > 0 ? 1 : (wx < 0 ? -1 : 0);
+                        if (d !== 0 && d !== wTdir) { wOpp += aw; if (wOpp >= 14) { wInert = false; wAx = 'x'; wAcc = wx > 0 ? wOpp : -wOpp; wOpp = 0 } }
+                        else if (aw > Math.max(18, wAbs * 1.85)) { wInert = false; wAx = 'x'; wAcc = wx; wOpp = 0 }
+                    }
+                    wAbs = wAbs * 0.65 + aw * 0.35;
+                    if (wInert) return;
+                }
+                if (!wAx) {
+                    wRx += wx; wRy += wy;
+                    if (Math.abs(wx) > Math.abs(wy) && Math.abs(wx) > 0.4 && e.cancelable) e.preventDefault();
+                    if ((Math.abs(wRx) >= 8 && Math.abs(wRx) >= Math.abs(wRy) * 1.15) || (Math.abs(wRx) >= 4 && Math.abs(wRy) < 1.5)) { wAx = 'x'; wAcc = wRx }
+                    else if (Math.abs(wRy) >= 10 && Math.abs(wRy) > Math.abs(wRx) * 1.15) { wAx = 'y'; return }
+                    else return;
+                } else if (wAx === 'y') return;
+                else {
+                    if (e.cancelable) e.preventDefault();
+                    if (wAcc !== 0 && wx !== 0 && Math.sign(wx) !== Math.sign(wAcc) && !canStep(wAcc > 0 ? 1 : -1)) wAcc = wx; else wAcc += wx;
+                }
+                const sdir = wAcc > 0 ? 1 : -1, TH = 44;
+                if (Math.abs(wAcc) >= TH && canStep(sdir)) {
+                    if (stepQuestion(sdir)) { clearTimeout(wSnap); wAcc = 0; wRx = 0; wRy = 0; wInert = true; wTdir = sdir; wCool = now + 260; wAbs = Math.abs(wx); wOpp = 0; return }
+                }
+                if (Math.abs(wAcc) >= TH && !canStep(sdir)) wAcc = sdir * TH;
+                const cl = canStep(sdir) ? Math.max(-135, Math.min(135, -wAcc * 0.55)) : Math.max(-36, Math.min(36, -wAcc * 0.22));
+                applyOffset(cl);
+                wSnap = setTimeout(() => clearW(true), 160);
+            }, { passive: false });
+        })();
+
+        (() => {
+            const sbOverlay = $('#sbOverlay');
+            const sidebar = $('#subjSidebar');
+            const btnSidebar = $('#btnSidebar');
+            const btnCloseSb = $('#btnCloseSb');
+            const btnAllHub = $('#btnAllHub');
+            const sbList = $('#sbCardList');
+            const btnTopSl = $('#btnTopSl');
+            const btnBack = $('#btnNavBack');
+            const btnFwd = $('#btnNavFwd');
+
+            function setSidebarOpen(open) {
+                document.body.classList.toggle('sb-open', Boolean(open));
+                if (sidebar) sidebar.setAttribute('aria-hidden', open ? 'false' : 'true');
+                if (btnSidebar) btnSidebar.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+
+            if (btnSidebar) btnSidebar.addEventListener('click', () => setSidebarOpen(!document.body.classList.contains('sb-open')));
+            if (btnCloseSb) btnCloseSb.addEventListener('click', () => setSidebarOpen(false));
+            if (sbOverlay) sbOverlay.addEventListener('click', () => setSidebarOpen(false));
+            if (btnAllHub) btnAllHub.addEventListener('click', () => { window.location.href = './index.html'; });
+
+            if (sbList) {
+                sbList.addEventListener('click', e => {
+                    const card = e.target.closest('.sb-card');
+                    if (!card) return;
+                    const curId = sidebar ? sidebar.getAttribute('data-cur-id') : '';
+                    const sid = card.getAttribute('data-sb-id') || '';
+                    if (sid && sid === curId) {
+                        setSidebarOpen(false);
+                        return;
+                    }
+                    const href = card.getAttribute('data-sb-href') || '';
+                    if (href) window.location.href = href;
+                });
+            }
+
+            if (btnTopSl) {
+                btnTopSl.addEventListener('click', () => {
+                    const u = btnTopSl.getAttribute('data-url');
+                    if (u) window.open(u, '_blank', 'noopener,noreferrer');
+                });
+            }
+
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && document.body.classList.contains('sb-open')) setSidebarOpen(false);
+            });
+
+            const navHist = ['home'];
+            let navCur = 0;
+            let navApplying = false;
+
+            function syncNavBtns() {
+                if (btnBack) btnBack.disabled = false;
+                if (btnFwd) btnFwd.disabled = navCur >= navHist.length - 1;
+            }
+
+            window.__navRecord = function (v) {
+                if (navApplying || navHist[navCur] === v) { syncNavBtns(); return; }
+                navHist.length = navCur + 1;
+                navHist.push(v);
+                navCur = navHist.length - 1;
+                syncNavBtns();
+            };
+
+            function applyNavView(v) {
+                navApplying = true;
+                if (v === 'home') show('home');
+                else if (v === 'quiz') {
+                    if (!S || !S.order || !S.order.length) startRead();
+                    else show('quiz');
+                } else if (v === 'result') {
+                    if (!S || !S.order || !S.order.length) show('home');
+                    else show('result');
+                }
+                navApplying = false;
+                syncNavBtns();
+            }
+
+            if (btnBack) {
+                btnBack.addEventListener('click', () => {
+                    if (navCur > 0) {
+                        navCur--;
+                        applyNavView(navHist[navCur]);
+                    } else {
+                        if (window.history.length > 1 && document.referrer && document.referrer.indexOf('index.html') !== -1) window.history.back();
+                        else window.location.href = './index.html';
+                    }
+                });
+            }
+
+            if (btnFwd) {
+                btnFwd.addEventListener('click', () => {
+                    if (navCur < navHist.length - 1) {
+                        navCur++;
+                        applyNavView(navHist[navCur]);
+                    }
+                });
+            }
+
+            syncNavBtns();
+        })();
+
         show('home');
     </script>
 </body>
