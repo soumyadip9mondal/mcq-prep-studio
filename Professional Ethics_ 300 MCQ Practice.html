@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Professional Ethics: 300 MCQ Practice</title>
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d4f91'/%3E%3Cpath d='M4 22h24M8 22l8-10 8 10M16 12v10' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f2f6fb;
+            --surf: #fbfdff;
+            --ink: #11294d;
+            --mut: #4a678c;
+            --line: #b7cbe4;
+            --grid: rgba(29, 79, 145, .07);
+            --gridM: rgba(29, 79, 145, .13);
+            --acc: #1a1a1b;
+            --accT: #fff;
+            --acc2: #e0ebf8;
+            --ok: #1f8a4c;
+            --okbg: #e0f4e8;
+            --bad: #c8452f;
+            --badbg: #fbe9e4;
+            --hd: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+            --bd: 'Barlow', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif
+        }
+
+        :root[data-theme=dark] {
+            --bg: #000000;
+            --surf: #000000;
+            --ink: #ffffff;
+            --mut: #0f0f10;
+            --line: #191a1a;
+            --grid: rgba(255, 255, 255, .06);
+            --gridM: rgba(255, 255, 255, .12);
+            --acc: #eaf3ff;
+            --accT: #0c2850;
+            --acc2: #1a447f;
+            --ok: #62e3a2;
+            --okbg: #0d4a45;
+            --bad: #ff8c78;
+            --badbg: #52263a
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 150px
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font: 400 17px/1.5 var(--bd);
+            color: var(--ink);
+            overflow-wrap: anywhere;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+            background-color: var(--bg);
+            background-image: linear-gradient(var(--gridM) 1px, transparent 1px), linear-gradient(90deg, var(--gridM) 1px, transparent 1px), linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+            background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+            background-attachment: fixed
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+            cursor: pointer
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--ok);
+            outline-offset: 2px
+        }
+
+        .scene {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 1;
+            transition: opacity .8s;
+            color: var(--acc)
+        }
+
+        .scene svg {
+            width: 100%;
+            height: 100%;
+            display: block
+        }
+
+        body:not([data-v=home]) .scene {
+            opacity: .12
+        }
+
+        body:not([data-v=home]) .scene text {
+            display: none
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--bg);
+            border-bottom: 1px solid var(--line);
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px
+        }
+
+        body[data-v=home] header {
+            background: transparent;
+            border-color: transparent
+        }
+
+        .brand {
+            font: 700 24px/1 var(--hd);
+            letter-spacing: .01em;
+            margin-right: auto
+        }
+
+        .bar {
+            position: sticky;
+            top: 0;
+            height: 5px;
+            background: var(--line);
+            z-index: 21;
+            margin: 0
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: var(--acc);
+            transition: width .5s
+        }
+
+        body[data-v=home] .bar,
+        body[data-v=home] .hq {
+            display: none
+        }
+
+        .btn {
+            min-height: 42px;
+            padding: 0 16px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surf);
+            font-weight: 600
+        }
+
+        .btn:hover {
+            background: var(--acc2)
+        }
+
+        .btn.pri {
+            background: var(--acc);
+            color: var(--accT);
+            border-color: var(--acc)
+        }
+
+        .btn.pri:hover {
+            background: var(--acc);
+            opacity: .92
+        }
+
+        .btn.big {
+            min-height: 56px;
+            font-size: 19px;
+            padding: 0 32px
+        }
+
+        .chipS {
+            min-height: 42px;
+            display: inline-flex;
+            align-items: center;
+            padding: 0 14px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surf);
+            font-weight: 600;
+            font-variant-numeric: tabular-nums
+        }
+
+        .sw {
+            position: relative;
+            width: 58px;
+            height: 34px;
+            border-radius: 17px;
+            border: 1px solid var(--line);
+            background: var(--surf);
+            padding: 0
+        }
+
+        .sw span {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--acc);
+            color: var(--accT);
+            display: grid;
+            place-items: center;
+            transition: transform .3s
+        }
+
+        .sw[aria-checked=true] span {
+            transform: translateX(24px)
+        }
+
+        .sw svg {
+            width: 16px;
+            height: 16px
+        }
+
+        .sw .mo {
+            display: none
+        }
+
+        .sw[aria-checked=true] .mo {
+            display: block
+        }
+
+        .sw[aria-checked=true] .su {
+            display: none
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 16px 90px;
+            animation: fade .35s
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        .home {
+            padding-top: 9vh;
+            max-width: 620px;
+            margin: 0
+        }
+
+        .home h1 {
+            font: 700 clamp(54px, 11vw, 104px)/.92 var(--hd);
+            letter-spacing: -.01em;
+            margin: 0 0 18px
+        }
+
+        .home p {
+            font-size: 19px;
+            color: var(--mut);
+            margin: 0 0 26px;
+            max-width: 30em
+        }
+
+        details {
+            margin-top: 18px;
+            max-width: 520px;
+            background: var(--surf);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 16px
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            min-height: 28px
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0
+        }
+
+        .chip {
+            min-height: 40px;
+            padding: 0 14px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: transparent;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums
+        }
+
+        .chip[aria-pressed=true] {
+            background: var(--acc);
+            color: var(--accT);
+            border-color: var(--acc)
+        }
+
+        label.ck {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            min-height: 42px
+        }
+
+        label.ck input {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--acc)
+        }
+
+        .resume {
+            max-width: 520px;
+            margin-bottom: 18px;
+            padding: 16px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--surf) 70%, transparent);
+            backdrop-filter: blur(8px)
+        }
+
+        .resume b {
+            font: 700 22px var(--hd)
+        }
+
+        .resume div {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px
+        }
+
+        .card {
+            background: var(--surf);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 18px
+        }
+
+        .qt {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            margin: 0 0 16px;
+            font: 600 20px/1.35 var(--bd)
+        }
+
+        .qn {
+            flex: none;
+            min-width: 52px;
+            padding: 2px 8px;
+            border: 1px solid var(--acc);
+            border-radius: 4px;
+            font: 700 20px/1.3 var(--hd);
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+            color: var(--acc)
+        }
+
+        .opts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .opt {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            text-align: left;
+            padding: 14px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: transparent;
+            transition: background .3s, border-color .3s, opacity .3s;
+            min-height: 64px
+        }
+
+        .opt:hover {
+            background: var(--acc2)
+        }
+
+        .lt {
+            flex: none;
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--mut);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font: 700 16px var(--hd);
+            transition: background .3s, border-color .3s
+        }
+
+        .card.done .opt {
+            cursor: default
+        }
+
+        .card.done .opt:hover {
+            background: transparent
+        }
+
+        .opt.ok {
+            background: var(--okbg);
+            border-color: var(--ok)
+        }
+
+        .opt.ok .lt {
+            background: var(--ok);
+            border-color: var(--ok);
+            color: #fff
+        }
+
+        .opt.bad {
+            background: var(--badbg);
+            border-color: var(--bad)
+        }
+
+        .opt.bad .lt {
+            background: var(--bad);
+            border-color: var(--bad);
+            color: #fff
+        }
+
+        :root[data-theme=dark] .opt.ok .lt,
+        :root[data-theme=dark] .opt.bad .lt {
+            color: #000
+        }
+
+        .opt.dim {
+            opacity: .5
+        }
+
+        .opt.shake {
+            animation: shake .4s
+        }
+
+        @keyframes shake {
+            25% {
+                transform: translateX(-6px)
+            }
+
+            75% {
+                transform: translateX(6px)
+            }
+        }
+
+        .note {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-left: 4px solid var(--ok);
+            background: var(--okbg);
+            border-radius: 0 8px 8px 0
+        }
+
+        .note.bad {
+            border-color: var(--bad);
+            background: var(--badbg)
+        }
+
+        .note p {
+            margin: 4px 0
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 6px
+        }
+
+        .nav span {
+            color: var(--mut);
+            font-variant-numeric: tabular-nums
+        }
+
+        .end {
+            display: flex;
+            justify-content: center;
+            margin: 26px 0
+        }
+
+        .ov {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 15, 35, .55);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .35s, visibility .35s;
+            z-index: 40
+        }
+
+        .panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: min(380px, 92vw);
+            background: var(--surf);
+            border-left: 1px solid var(--line);
+            z-index: 41;
+            padding: calc(16px + env(safe-area-inset-top)) 16px 16px;
+            transform: translateX(100%);
+            visibility: hidden;
+            transition: transform .35s, visibility .35s;
+            overflow: auto
+        }
+
+        body.pn .ov {
+            opacity: 1;
+            visibility: visible
+        }
+
+        body.pn .panel {
+            transform: none;
+            visibility: visible
+        }
+
+        .panel h2 {
+            font: 700 26px var(--hd);
+            margin: 0 0 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+            gap: 8px
+        }
+
+        .grid button {
+            min-height: 44px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: transparent;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums
+        }
+
+        .grid .ok {
+            background: var(--ok);
+            border-color: var(--ok);
+            color: #fff
+        }
+
+        .grid .bad {
+            background: var(--bad);
+            border-color: var(--bad);
+            color: #fff
+        }
+
+        :root[data-theme=dark] .grid .ok,
+        :root[data-theme=dark] .grid .bad {
+            color: #000
+        }
+
+        .grid .cur {
+            outline: 3px solid var(--acc);
+            outline-offset: 1px
+        }
+
+        .res {
+            text-align: center;
+            padding-top: 20px
+        }
+
+        .res h1 {
+            font: 700 clamp(38px, 8vw, 60px)/1 var(--hd);
+            margin: 14px 0 6px
+        }
+
+        .ring {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            position: relative
+        }
+
+        .ring svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg)
+        }
+
+        .ring b {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            font: 700 52px var(--hd);
+            font-variant-numeric: tabular-nums
+        }
+
+        .counts {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 22px 0
+        }
+
+        .counts div {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surf);
+            padding: 12px 4px
+        }
+
+        .counts b {
+            display: block;
+            font: 700 32px var(--hd)
+        }
+
+        .counts span {
+            color: var(--mut);
+            font-size: 15px
+        }
+
+        .acts {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px
+        }
+
+        .rv {
+            text-align: left
+        }
+
+        .rv h2 {
+            font: 700 30px var(--hd)
+        }
+
+        @media (max-width:640px) {
+            body {
+                font-size: 16px
+            }
+
+            header {
+                padding: 8px 12px
+            }
+
+            .brand {
+                flex: 1 1 calc(100% - 80px);
+                font-size: 22px
+            }
+
+            .sw {
+                order: 2;
+                margin-left: auto
+            }
+
+            .hq {
+                order: 3;
+                flex: 1 1 auto;
+                white-space: nowrap;
+                text-align: center;
+                justify-content: center
+            }
+
+            .hq.btn {
+                padding: 0 10px
+            }
+
+            .home .btn.big {
+                width: 100%
+            }
+
+            .opts {
+                gap: 10px
+            }
+
+            .opt {
+                flex-direction: column;
+                min-height: 116px;
+                padding: 12px
+            }
+
+            .qt {
+                font-size: 18px;
+                gap: 10px
+            }
+
+            .card {
+                padding: 14px
+            }
+
+            .counts {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+        }
+
+        .home {
+            max-width: 720px
+        }
+
+        .home-acts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin: 18px 0 10px
+        }
+
+        .btn:disabled {
+            opacity: .42;
+            cursor: not-allowed
+        }
+
+        .btn:disabled:hover {
+            border-color: var(--line);
+            background: var(--surf);
+            color: var(--ink)
+        }
+
+        .btn.pri:disabled:hover {
+            background: var(--acc);
+            color: var(--accT)
+        }
+
+        .home-hint {
+            margin: 0 0 20px;
+            font-size: 13.5px;
+            color: color-mix(in srgb, var(--ink) 70%, transparent);
+            min-height: 20px
+        }
+
+        @media (max-width:560px) {
+            .home-acts {
+                flex-direction: column;
+                align-items: stretch
+            }
+            .home-acts .btn {
+                width: 100%;
+                justify-content: center
+            }
+        }
+
+        .hide {
+            display: none !important
+        }
+
+    </style>
+</head>
+
+<body data-v="home">
+    <div class="scene" aria-hidden="true" id="scene"></div>
+    <header>
+        <div class="brand">Professional Ethics</div>
+        <span class="chipS hq" id="score" aria-live="polite">0 / 0</span>
+        <button class="btn hq" data-act="qs">Questions</button>
+        <button class="btn hq" id="bFin" data-act="fin">Finish</button>
+        <button class="btn hq" data-act="menu">Menu</button>
+        <button class="sw" id="sw" role="switch" aria-checked="false" aria-label="Dark mode"><span><svg class="su"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" />
+                </svg><svg class="mo" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+                </svg></span></button>
+    </header>
+    <div class="bar"><i id="pb"></i></div>
+    <main id="main"></main>
+    <div class="ov" data-act="close"></div>
+    <aside class="panel" id="panel" aria-label="Questions">
+        <h2>Questions <button class="btn" data-act="close">Close</button></h2>
+        <div class="grid" id="grid"></div>
+    </aside>
+    <script>
+        const D = [{ "q": "If an engineer is asked to sign off on a design they have not fully reviewed, applying professional responsibility, they should:", "o": ["Sign it to save time", "Refuse until a full review is complete", "Delegate it to a junior", "Sign with a disclaimer"], "c": ["B"], "n": "Signing unreviewed work puts your name on risks you never checked." }, { "q": "During the performance of a risk-benefit analysis for a new highway, the primary ethical consideration is:", "o": ["Minimizing cost", "Maximizing traffic flow", "Public safety and well-being", "Aesthetic appeal"], "c": ["C"], "n": "Public safety comes before cost, speed or looks." }, { "q": "An engineer discovers a potential safety flaw in a product already released. The first ethical step is to:", "o": ["Inform the management immediately", "Ignore it if no one has been hurt", "Go to the press", "Sell their company stock"], "c": ["A"], "n": "Tell management first; internal reporting comes before going outside." }, { "q": "Applying the concept of 'acceptable risk', a risk is acceptable when:", "o": ["It is entirely eliminated", "The probability of harm is zero", "Those exposed are informed and accept it", "It is hidden from the public"], "c": ["C"], "n": "A risk is acceptable only when people know it and freely accept it." }, { "q": "In a situation when management ignores a safety warning, applying professional rights, the engineer should:", "o": ["Document the warning and escalate the issue", "Accept management's decision silently", "Resign immediately without notice", "Sabotage the project"], "c": ["A"], "n": "Document the warning and escalate; silence or sabotage helps nobody." }, { "q": "Best applies the concept of 'informed consent' in engineering:", "o": ["Hiding risks from the public", "Providing public with full details of risks and benefits", "Making decisions for the public", "Ignoring public opinion"], "c": ["B"], "n": "Informed consent means people get the full risks and benefits to decide for themselves." }, { "q": "If a project requires bypassing a standard safety code to meet a deadline, an engineer must:", "o": ["Follow management orders", "Refuse to bypass the code", "Bypass it but leave a note", "Bypass it if the client agrees"], "c": ["B"], "n": "Safety codes are not optional, whatever the deadline." }, { "q": "An engineer evaluating a new chemical plant's location must prioritize:", "o": ["Tax benefits", "Public health and environmental impact", "Proximity to the CEO's house", "Media coverage"], "c": ["B"], "n": "Public health and the environment outrank tax savings or publicity." }, { "q": "Applying professional responsibility, how should an engineer handle a conflict of interest?", "o": ["Hide it", "Disclose it to all relevant parties", "Use it to their advantage", "Ignore it"], "c": ["B"], "n": "Disclosing a conflict of interest lets others judge fairly." }, { "q": "For analyzing risk, 'Safe Exit' refers to:", "o": ["Evacuating a building", "Ensuring a product fails safely without causing harm", "Leaving a job safely", "Exiting a contract"], "c": ["B"], "n": "A safe exit means the product fails without causing harm." }, { "q": "An engineer uses proprietary software from a previous employer. This violates:", "o": ["Professional rights", "Confidentiality and IP rights", "Public safety", "Risk analysis"], "c": ["B"], "n": "Using a former employer's software breaks confidentiality and IP rights." }, { "q": "To apply a 'factor of safety' ethically in design, an engineer must:", "o": ["Use the lowest possible factor to save money", "Base it on standard codes and worst-case scenarios", "Ignore standard codes", "Let the client decide the factor"], "c": ["B"], "n": "The factor of safety must follow codes and worst cases, not the client's wish." }, { "q": "If a client demands an unsafe modification to a building design, the engineer should:", "o": ["Comply to keep the client", "Refuse and explain the safety code violations", "Charge extra for the modification", "Do it but don't sign it"], "c": ["B"], "n": "Refuse and explain the code violation; an unsafe change is never signed." }, { "q": "Applying the concept of whistleblowing, it is considered morally permissible only when:", "o": ["Internal channels have been exhausted", "The engineer wants a promotion", "The company is losing money", "The media pays for the story"], "c": ["A"], "n": "Whistleblowing is justified only after internal channels have failed." }, { "q": "In a risk-benefit analysis, quantifying human life is:", "o": ["Simple and straightforward", "Ethically complex but sometimes necessary for comparison", "Always illegal", "Done only by accountants"], "c": ["B"], "n": "Putting a value on life is ethically hard, but sometimes needed to compare options." }, { "q": "An engineer's 'right of professional conscience' allows them to:", "o": ["Refuse to work on projects that violate their moral beliefs", "Ignore safety codes", "Arrive late to work", "Steal company property"], "c": ["A"], "n": "Professional conscience lets you refuse work that violates your moral beliefs." }, { "q": "A new technology that has unknown long-term risks, the engineer should apply:", "o": ["The precautionary principle", "The cost-saving principle", "The profit-maximizing principle", "The ignore-and-wait principle"], "c": ["A"], "n": "When long-term risk is unknown, the precautionary principle says act carefully." }, { "q": "If a cost-benefit analysis shows that paying for injuries is cheaper than fixing a defect, the ethical engineer should:", "o": ["Follow the cheapest option", "Advocate for fixing the defect to protect public safety", "Hide the analysis", "Quit without saying anything"], "c": ["B"], "n": "Cheaper-than-fixing injuries is never a good reason; protect the public." }, { "q": "Applying employee rights, an engineer is entitled to:", "o": ["A safe working environment", "Unlimited paid time off", "Ownership of the company", "Immunity from the law"], "c": ["A"], "n": "Every employee has a right to a safe working environment." }, { "q": "A subordinate reports a safety concern. The lead engineer must:", "o": ["Ignore it if it costs money", "Investigate it thoroughly", "Fire the subordinate", "Tell the subordinate to keep quiet"], "c": ["B"], "n": "Investigate every safety concern a subordinate raises." }, { "q": "For the development of a public bridge, the responsibility for its safety ultimately rests with:", "o": ["The construction workers", "The marketing team", "The professional engineer of record", "The city mayor"], "c": ["C"], "n": "The engineer of record carries final responsibility for the structure." }, { "q": "Applying 'collegiality', if an engineer disagrees with a colleague's safety assessment, they should:", "o": ["Insult the colleague", "Discuss it professionally and review the data together", "Ignore the disagreement", "Report them to the police"], "c": ["B"], "n": "Colleagues should settle a disagreement by reviewing the data together." }, { "q": "If an engineer lacks the competence for a specific safety analysis, they must:", "o": ["Guess the results", "Use an online calculator without understanding it", "Seek assistance from a qualified expert", "Skip the analysis"], "c": ["C"], "n": "If you lack the competence, ask a qualified expert instead of guessing." }, { "q": "In evaluating a risk, 'voluntariness' means:", "o": ["Risks forced upon people", "Risks people willingly take knowing the consequences", "Risks caused by volunteers", "Risks with no consequences"], "c": ["B"], "n": "Voluntariness means people take the risk knowingly and by choice." }, { "q": "Applying professional rights, an engineer cannot be forced to:", "o": ["Perform acts that are illegal or unethical", "Work a 40-hour week", "Attend meetings", "Write reports"], "c": ["A"], "n": "No engineer can be forced into illegal or unethical acts." }, { "q": "The concept of 'strict liability' in engineering implies:", "o": ["The manufacturer is liable for defects even if not negligent", "The engineer is strictly punished", "Liability is strictly limited", "The consumer is strictly liable"], "c": ["A"], "n": "Strict liability: the maker is liable for defects even without negligence." }, { "q": "For balancing cost and safety, the ethical priority is:", "o": ["Keeping the project under budget", "Ensuring the product is safe for its intended use", "Maximizing company shares", "Finishing the project early"], "c": ["B"], "n": "Safety for the intended use comes before budget or speed." }, { "q": "An engineer observing a contractor cutting corners on safety should:", "o": ["Look the other way", "Report the violation to the site supervisor", "Join in the cutting corners", "Post it on social media"], "c": ["B"], "n": "Report the corner-cutting to the site supervisor." }, { "q": "Applying environmental responsibility, an engineer must:", "o": ["Ensure the project meets or exceeds environmental protection standards", "Dump waste in the river to save money", "Ignore environmental laws", "Only care about profit"], "c": ["A"], "n": "Environmental responsibility means meeting or beating protection standards." }, { "q": "If asked to falsify safety test data, the engineer's obligation is to:", "o": ["Refuse to falsify the data", "Falsify it if the boss says so", "Falsify it but keep a copy of the real data", "Ask a junior to do it"], "c": ["A"], "n": "Never falsify test data, whoever asks." }, { "q": "Explain the primary objective of professional ethics in engineering.", "o": ["Maximize profit", "Ensure responsible conduct", "Increase competition", "Reduce workload"], "c": ["B"], "n": "The aim of professional ethics is responsible conduct." }, { "q": "Explain the ethical principle that requires engineers to prioritize public safety.", "o": ["Loyalty", "Confidentiality", "Non-maleficence", "Transparency"], "c": ["C"], "n": "Non-maleficence means \"do no harm\", the base of putting public safety first." }, { "q": "Explain the main purpose of a professional code of ethics.", "o": ["Increase salaries", "Guide professional behavior", "Reduce technical work", "Promote marketing"], "c": ["B"], "n": "A code of ethics guides how professionals behave." }, { "q": "Explain the role of IEEE in engineering ethics.", "o": ["IEEE", "FIFA", "UNESCO", "WHO"], "c": ["A"], "n": "IEEE is the engineering body with a code of ethics; the others are not." }, { "q": "Explain the meaning of an ethical dilemma.", "o": ["There is only one solution", "Two ethical values conflict", "Rules are absent", "Work is delayed"], "c": ["B"], "n": "A dilemma is two ethical values pulling in different directions." }, { "q": "Explain the concept of professional accountability.", "o": ["Avoiding responsibility", "Accepting responsibility for actions", "Delegating all tasks", "Ignoring consequences"], "c": ["B"], "n": "Accountability means accepting responsibility for your actions." }, { "q": "Explain a life skill that is important for engineers.", "o": ["Procrastination", "Communication", "Negligence", "Bias"], "c": ["B"], "n": "Communication is a core life skill for engineers." }, { "q": "Explain the concept of emotional intelligence.", "o": ["Technical expertise", "Managing emotions effectively", "Financial management", "Project scheduling"], "c": ["B"], "n": "Emotional intelligence is managing emotions well." }, { "q": "Explain the significance of value education.", "o": ["Earn more money", "Develop ethical values", "Avoid teamwork", "Increase authority"], "c": ["B"], "n": "Value education builds ethical values." }, { "q": "Explain the dimension of ethics that focuses on individual conduct.", "o": ["Personal ethics", "Environmental ethics", "Business ethics", "Global ethics"], "c": ["A"], "n": "Personal ethics is about an individual's own conduct." }, { "q": "Apply ethical principles when a safety flaw is discovered in a product before release.", "o": ["Ignore it", "Report it to management", "Hide it from customers", "Release product quickly"], "c": ["B"], "n": "Report the flaw to management before release." }, { "q": "Apply professional ethics to address accidental exposure of confidential client data.", "o": ["Conceal the incident", "Report and mitigate the issue", "Blame coworkers", "Delete evidence"], "c": ["B"], "n": "Report the leak and reduce the damage; never hide it." }, { "q": "Apply the principle of public welfare while selecting materials for a bridge project.", "o": ["Integrity", "Public welfare", "Competition", "Loyalty"], "c": ["B"], "n": "Choosing bridge materials must put public welfare first." }, { "q": "Apply ethical decision-making to address bias in an AI system.", "o": ["Ignore bias", "Document and correct bias", "Sell the software", "Reduce testing"], "c": ["B"], "n": "Document and correct the bias in the AI system." }, { "q": "Apply ethical reasoning to identify the issue arising from accepting gifts from a vendor.", "o": ["Professional success", "Conflict of interest", "Better teamwork", "Transparency"], "c": ["B"], "n": "Gifts from a vendor create a conflict of interest." }, { "q": "Apply professional integrity while reporting engineering findings.", "o": ["Falsifying reports", "Reporting accurate findings", "Hiding errors", "Manipulating results"], "c": ["B"], "n": "Integrity means reporting findings accurately." }, { "q": "Apply ethical practices when assigned a task beyond your competence.", "o": ["Proceed anyway", "Seek guidance or training", "Guess the solution", "Refuse all work"], "c": ["B"], "n": "Beyond your competence, get guidance or training." }, { "q": "Apply engineering ethics when pressured to overlook safety standards.", "o": ["Comply immediately", "Follow ethical standards", "Ignore regulations", "Leave documentation incomplete"], "c": ["B"], "n": "Follow ethical standards even under pressure." }, { "q": "Apply ethical judgment to evaluate the professional risks of unethical decisions.", "o": ["Enhanced reputation", "Legal liability", "Increased trust", "Career growth"], "c": ["B"], "n": "Unethical decisions expose you to legal liability." }, { "q": "Apply confidentiality principles when handling proprietary information.", "o": ["Accountability", "Innovation", "Professional growth", "Confidentiality"], "c": ["D"], "n": "Handling proprietary information is a matter of confidentiality." }, { "q": "Explain the concept of ethics.", "o": ["A set of legal penalties", "Principles governing right and wrong behavior", "Technical procedures", "Business regulations"], "c": ["B"], "n": "Ethics is the set of principles of right and wrong behaviour." }, { "q": "Explain the role of professional associations in engineering practice.", "o": ["Providing ethical guidelines", "Eliminating regulations", "Increasing taxes", "Replacing employers"], "c": ["A"], "n": "Professional associations provide ethical guidelines." }, { "q": "Explain the concept of professionalism.", "o": ["Competence and ethical conduct", "Only technical knowledge", "Financial expertise only", "Authority over others"], "c": ["A"], "n": "Professionalism is competence plus ethical conduct." }, { "q": "Explain the ethical value of honesty in professional practice.", "o": ["Honesty", "Negligence", "Corruption", "Bias"], "c": ["A"], "n": "Honesty is the ethical value being described." }, { "q": "Explain the importance of transparency in professional practice.", "o": ["To hide mistakes", "To build trust", "To reduce communication", "To avoid responsibility"], "c": ["B"], "n": "Transparency builds trust." }, { "q": "Apply ethical principles to address environmental harm caused by a project.", "o": ["Ignore it", "Assess and report impacts", "Continue work silently", "Shift responsibility"], "c": ["B"], "n": "Assess and report the environmental harm." }, { "q": "Apply negotiation skills to resolve workplace conflicts effectively.", "o": ["Aggression", "Isolation", "Negotiation", "Avoidance"], "c": ["C"], "n": "Negotiation settles conflict without aggression or avoidance." }, { "q": "Apply an ethical decision-making framework to resolve an ethical dilemma.", "o": ["Consider stakeholders and consequences", "Focus only on profit", "Ignore policies", "Follow majority opinion blindly"], "c": ["A"], "n": "Weigh stakeholders and consequences to resolve a dilemma." }, { "q": "Apply professional accountability while approving engineering reports.", "o": ["Accountability", "Innovation", "Teamwork", "Leadership"], "c": ["A"], "n": "Approving a report makes you accountable for it." }, { "q": "Apply ethical responsibilities toward public safety and welfare in engineering practice.", "o": ["Employer profits", "Public safety and welfare", "Personal benefits", "Organizational politics"], "c": ["B"], "n": "Public safety and welfare come first." }, { "q": "Identify a fundamental workplace right for an engineer.", "o": ["Right to a safe environment", "Right to ignore managers", "Right to unlimited vacation", "Right to steal IP"], "c": ["A"], "n": "A safe working environment is a basic workplace right." }, { "q": "According to the US government, specify the option that constitutes research misconduct.", "o": ["Honest error", "Differences of opinion", "Fabrication, falsification, or plagiarism", "Poor experimental design"], "c": ["C"], "n": "Research misconduct is fabrication, falsification or plagiarism, not honest error." }, { "q": "Explain the difference between research misconduct and an honest mistake.", "o": ["Misconduct is intentional, a mistake is not", "Misconduct is always legal", "Mistakes are punishable by law", "There is no difference"], "c": ["A"], "n": "Misconduct is intentional; an honest mistake is not." }, { "q": "State the primary role of an organizational complaint procedure.", "o": ["To fire whistleblowers", "To provide a structured way to raise and resolve issues", "To bypass management", "To hide safety violations"], "c": ["B"], "n": "A complaint procedure gives a structured way to raise and resolve issues." }, { "q": "The Hanford Nuclear Reservation case is primarily an example of ethical issues concerning:", "o": ["Software piracy", "Environmental contamination and legacy waste", "Marketing fraud", "Financial embezzlement"], "c": ["B"], "n": "Hanford is about contamination and nuclear waste left behind." }, { "q": "In resolving differences of professional judgment, the NRC (Nuclear Regulatory Commission) emphasizes:", "o": ["Ignoring dissenting opinions", "A formal process for evaluating differing views", "Firing the dissenter", "Voting on the facts"], "c": ["B"], "n": "The NRC uses a formal process to weigh differing professional views." }, { "q": "Define the entailments of 'responsible authorship' in research.", "o": ["Including everyone in the department as an author", "Only including the lead researcher", "Accurately reflecting the contributions of all individuals", "Paying for authorship"], "c": ["C"], "n": "Responsible authorship credits every real contribution accurately." }, { "q": "During the review and editing of research, an ethical reviewer should:", "o": ["Steal ideas for their own work", "Be biased against competitors", "Provide objective, timely, and confidential feedback", "Approve everything without reading"], "c": ["C"], "n": "Reviewers must be objective, timely and keep the work confidential." }, { "q": "Select the option that is typically a responsibility of an engineer towards their manager.", "o": ["Keeping them uninformed", "Providing accurate and objective technical advice", "Making all business decisions", "Ignoring project budgets"], "c": ["B"], "n": "Give your manager accurate, objective technical advice." }, { "q": "The recent history of attention to research misconduct was largely driven by:", "o": ["A decrease in research funding", "High-profile cases of data fabrication and plagiarism", "The invention of the internet", "A desire to slow down scientific progress"], "c": ["B"], "n": "High-profile fabrication and plagiarism cases drove the attention." }, { "q": "Fostering 'responsible conduct' in research primarily involves:", "o": ["Creating a culture of integrity and ethical awareness", "Increasing the number of publications", "Reducing the time spent on experiments", "Eliminating all research regulations"], "c": ["A"], "n": "Responsible conduct is about building a culture of integrity." }, { "q": "A conflict between engineers and managers often arises from the tension between:", "o": ["Technical quality and business constraints (cost/time)", "Personalities", "Different engineering disciplines", "Lack of communication skills only"], "c": ["A"], "n": "Engineers and managers clash over technical quality against cost and time." }, { "q": "Workplace responsibilities for an engineer include:", "o": ["Protecting public safety", "Maximizing personal profit", "Ignoring company policies", "Refusing to work with others"], "c": ["A"], "n": "Protecting public safety is a core workplace responsibility." }, { "q": "Plagiarism is best defined as:", "o": ["Making up data", "Manipulating research materials", "Appropriating another person's ideas or words without giving appropriate credit", "An honest error in citation"], "c": ["C"], "n": "Plagiarism is using someone's ideas or words without credit." }, { "q": "Falsification in research means:", "o": ["Making up data or results and recording or reporting them", "Manipulating research materials, equipment, or processes", "Using someone else's words", "Making a typo in a paper"], "c": ["B"], "n": "Falsification is manipulating materials, equipment or processes." }, { "q": "Fabrication in research means:", "o": ["Making up data or results and recording or reporting them", "Manipulating research materials", "Using someone else's words", "Making a typo in a paper"], "c": ["A"], "n": "Fabrication is making up data and reporting it as real." }, { "q": "Identify the entity that provides the standard wide definition of research misconduct in the US.", "o": ["The local police", "The US federal government (e.g., OSTP)", "The United Nations", "Individual universities"], "c": ["B"], "n": "The US federal government (OSTP) set the standard definition." }, { "q": "An engineer's right to refuse to carry out an illegal or unethical directive is:", "o": ["A violation of their contract", "A fundamental professional right", "Only applicable to managers", "Not recognized by any professional society"], "c": ["B"], "n": "Refusing illegal or unethical orders is a fundamental professional right." }, { "q": "Select the key element of a fair organizational complaint procedure.", "o": ["Retaliation against the complainant", "Confidentiality and non-retaliation", "Public shaming", "Immediate dismissal of the complaint"], "c": ["B"], "n": "A fair procedure keeps complaints confidential and protects against retaliation." }, { "q": "The ethical domain of research is 'changing' primarily due to:", "o": ["New technologies like AI and big data", "A decrease in the number of scientists", "The elimination of ethical codes", "A return to older, simpler research methods"], "c": ["A"], "n": "New technologies like AI and big data keep changing research ethics." }, { "q": "In the context of the NRC, a 'difference of professional judgment' refers to:", "o": ["A personal argument", "A disagreement over technical or safety issues", "A dispute over salary", "A scheduling conflict"], "c": ["B"], "n": "It is a disagreement over technical or safety questions, not pay or schedules." }, { "q": "Responsible editing requires an editor to:", "o": ["Publish based on personal friendships", "Ensure the peer review process is fair and unbiased", "Rewrite the paper entirely", "Ignore conflicts of interest"], "c": ["B"], "n": "Editors must keep peer review fair and unbiased." }, { "q": "The primary purpose of highlighting the distinction between mistakes and misconduct is to:", "o": ["Punish everyone who makes a mistake", "Protect researchers who make honest errors from being falsely accused", "Encourage careless work", "Complicate the legal system"], "c": ["B"], "n": "The distinction protects honest researchers from false accusations." }, { "q": "State an engineer's primary obligation upon identifying a severe safety risk that management ignores.", "o": ["Keep quiet to protect their job", "Escalate the issue, potentially whistleblowing if necessary", "Fix it themselves without telling anyone", "Resign immediately without explanation"], "c": ["B"], "n": "Escalate the risk, and whistleblow if nothing else works." }, { "q": "The emerging emphasis on responsible conduct in research focuses on:", "o": ["Proactive education and prevention", "Strictly reactive punishment", "Ignoring minor infractions", "Reducing the number of researchers"], "c": ["A"], "n": "The newer focus is education and prevention, not only punishment." }, { "q": "Identify the option that is NOT a right of a professional engineer.", "o": ["Right to professional recognition", "Right to a safe workplace", "Right to accept bribes", "Right to refuse unethical work"], "c": ["C"], "n": "Accepting bribes is never a professional right." }, { "q": "A manager's primary ethical responsibility to their engineering team is to:", "o": ["Provide adequate resources and support for safe practices", "Micromanage every technical detail", "Force them to work unpaid overtime", "Take credit for their technical innovations"], "c": ["A"], "n": "A manager should provide resources that allow safe practice." }, { "q": "If an engineer makes an honest calculation error that leads to a flaw, this is considered:", "o": ["Research misconduct", "Fabrication", "A mistake/error, not misconduct", "Plagiarism"], "c": ["C"], "n": "An honest calculation error is a mistake, not misconduct." }, { "q": "Describe a conflict of interest in the context of reviewing research.", "o": ["Reviewing a paper in your field of expertise", "Reviewing a paper written by a close collaborator or competitor", "Taking too long to review a paper", "Writing a detailed review"], "c": ["B"], "n": "Reviewing a close collaborator's or competitor's paper is a conflict of interest." }, { "q": "The Hanford site is primarily known for:", "o": ["Being a model of clean energy", "The massive cleanup effort required due to nuclear waste", "Inventing the internet", "Being the headquarters of the NRC"], "c": ["B"], "n": "Hanford is known for the huge nuclear-waste cleanup." }, { "q": "An MNC plans to transfer outdated technology to a developing country to reduce costs. What should an ethical manager do?", "o": ["Approve transfer", "Evaluate environmental and social impacts first", "Ignore regulations", "Hide information"], "c": ["B"], "n": "Check environmental and social impact before moving outdated technology abroad." }, { "q": "A company discovers a defect in an exported product. Which action best reflects ethical international trade?", "o": ["Continue sales", "Recall affected products", "Change labels only", "Ignore complaints"], "c": ["B"], "n": "Recall affected products when a defect is found." }, { "q": "An engineer is designing a factory after a climate summit commitment. Which measure supports sustainable development?", "o": ["Increase fossil fuel use", "Install renewable energy systems", "Ignore emissions", "Reduce worker safety"], "c": ["B"], "n": "Renewable energy supports sustainable development." }, { "q": "A manufacturing plant exceeds pollution limits. What should management do first?", "o": ["Hide reports", "Bribe inspectors", "Implement pollution-control measures", "Increase production"], "c": ["C"], "n": "Fix the pollution first with control measures." }, { "q": "A company uses misleading advertisements to increase sales. Which ethical principle is violated?", "o": ["Transparency", "Innovation", "Competition", "Globalization"], "c": ["A"], "n": "Misleading ads break the principle of transparency." }, { "q": "During a board meeting, directors conceal financial losses from investors. This violates which principle of corporate governance?", "o": ["Accountability", "Marketing", "Productivity", "Branding"], "c": ["A"], "n": "Hiding losses from investors breaks accountability." }, { "q": "A firm wants to reduce energy costs while supporting sustainability. Which option should it choose?", "o": ["Renewable energy", "More diesel generators", "Illegal connections", "Energy wastage"], "c": ["A"], "n": "Renewable energy cuts cost and supports sustainability." }, { "q": "A company replaces CFC-based cooling systems. What environmental issue is it addressing?", "o": ["Water scarcity", "Ozone depletion", "Soil erosion", "Deforestation"], "c": ["B"], "n": "CFCs damage the ozone layer." }, { "q": "A factory manager must choose between profit and environmental compliance. Which choice is ethically correct?", "o": ["Ignore compliance", "Follow environmental regulations", "Hide emissions data", "Shift blame"], "c": ["B"], "n": "Environmental rules come before profit." }, { "q": "A social media company verifies news before publication. Which ethical principle is being applied?", "o": ["Media responsibility", "Monopoly", "Copyright violation", "Market dominance"], "c": ["A"], "n": "Verifying news before publishing is media responsibility." }, { "q": "A pharmaceutical company conducts clinical trials without informed consent. Which area of ethics is violated?", "o": ["War ethics", "Bioethics", "Media ethics", "Corporate branding"], "c": ["B"], "n": "Trials without informed consent break bioethics." }, { "q": "A startup uses patented technology without permission. Which right is violated?", "o": ["Human rights", "Intellectual Property Rights", "Consumer rights", "Trade rights"], "c": ["B"], "n": "Using a patent without permission violates IPR." }, { "q": "An engineer recommends recyclable packaging for exported goods. This decision supports:", "o": ["Sustainable development", "Tax evasion", "Monopoly", "Trade barriers"], "c": ["A"], "n": "Recyclable packaging supports sustainable development." }, { "q": "A company wants to expand globally while maintaining ethical standards. What should it prioritize?", "o": ["Short-term profits", "Compliance with local and global ethical standards", "Hidden contracts", "Reduced transparency"], "c": ["B"], "n": "Expand while meeting both local and global ethical standards." }, { "q": "An industrial plant introduces wastewater treatment before discharge. Which issue is addressed?", "o": ["Air pollution", "Water pollution", "Noise pollution", "Copyright protection"], "c": ["B"], "n": "Treating wastewater tackles water pollution." }, { "q": "During international negotiations, a company provides accurate product information to buyers. This demonstrates:", "o": ["Ethical trade practice", "Tax avoidance", "Monopoly control", "False advertising"], "c": ["A"], "n": "Accurate product information is ethical trade practice." }, { "q": "A board of directors establishes an audit committee to monitor finances. This improves:", "o": ["Corporate governance", "Pollution", "Ozone depletion", "Trade deficit"], "c": ["A"], "n": "An audit committee strengthens corporate governance." }, { "q": "A company adopts energy-efficient machinery. What is the most likely outcome?", "o": ["Increased emissions", "Reduced energy consumption", "More waste generation", "Lower product quality"], "c": ["B"], "n": "Efficient machines reduce energy use." }, { "q": "A journalist receives confidential information that may harm public safety if hidden. What is the ethical action?", "o": ["Suppress information", "Report responsibly after verification", "Sell information", "Ignore facts"], "c": ["B"], "n": "Verify, then report responsibly when public safety is at stake." }, { "q": "A military operation avoids targeting civilians despite strategic advantages. This reflects:", "o": ["Bioethics", "War ethics", "Marketing ethics", "Trade ethics"], "c": ["B"], "n": "Sparing civilians is a war-ethics principle." }, { "q": "A biotechnology firm develops genetically modified crops and conducts risk assessments before release. Which ethical principle is applied?", "o": ["Bioethical responsibility", "Corporate monopoly", "Tax planning", "Trade protectionism"], "c": ["A"], "n": "Risk assessment before release is bioethical responsibility." }, { "q": "An employee notices software piracy within the organization. What should be done?", "o": ["Ignore it", "Report and stop unauthorized use", "Share copies", "Sell software"], "c": ["B"], "n": "Report piracy and stop the unauthorised use." }, { "q": "A company signs a global climate agreement and reduces carbon emissions. This supports:", "o": ["Sustainable industrial growth", "Market monopoly", "Tax reduction", "Trade restriction"], "c": ["A"], "n": "Cutting carbon under a climate deal supports sustainable growth." }, { "q": "A multinational company ensures fair wages in all countries where it operates. This demonstrates:", "o": ["Ethical globalization", "Trade secrecy", "Copyright infringement", "Market manipulation"], "c": ["A"], "n": "Fair wages everywhere is ethical globalization." }, { "q": "A manufacturer discovers that raw materials are sourced through child labor. What is the ethical response?", "o": ["Continue sourcing", "Change suppliers and enforce ethical sourcing", "Ignore issue", "Hide records"], "c": ["B"], "n": "Change suppliers and enforce ethical sourcing." }, { "q": "A company obtains environmental certification by meeting strict standards. This action enhances:", "o": ["Sustainability and credibility", "Pollution levels", "Energy wastage", "Patent disputes"], "c": ["A"], "n": "Certification builds sustainability and credibility." }, { "q": "A marketing team collects customer data without consent. Which ethical principle is violated?", "o": ["Privacy", "Innovation", "Globalization", "Productivity"], "c": ["A"], "n": "Collecting data without consent breaches privacy." }, { "q": "A firm invests in solar energy to reduce dependence on fossil fuels. This primarily addresses:", "o": ["Energy concerns", "Intellectual property", "Media ethics", "Trade barriers"], "c": ["A"], "n": "Solar investment answers energy concerns." }, { "q": "A researcher publishes another author's work as his own. Which ethical issue arises?", "o": ["Corporate governance", "Plagiarism and IPR violation", "Sustainable development", "Pollution control"], "c": ["B"], "n": "Passing off someone's work as your own is plagiarism and an IPR violation." }, { "q": "An engineer proposes a cleaner production process that slightly increases cost but reduces waste. What should management do?", "o": ["Reject proposal", "Adopt cleaner production process", "Ignore waste concerns", "Delay indefinitely"], "c": ["B"], "n": "Adopt the cleaner process; slightly higher cost is worth the lower waste." }, { "q": "Ethics is primarily concerned with?", "o": ["Right and wrong conduct", "Economic growth", "Technology", "Politics"], "c": ["A"], "n": "Ethics is about right and wrong conduct." }, { "q": "The term refers to principles guiding human behavior?", "o": ["Ethics", "Profit", "Law", "Marketing"], "c": ["A"], "n": "Ethics means principles guiding human behaviour, unlike profit or law." }, { "q": "Governing ethics in organizations are often expressed through?", "o": ["Code of ethics", "Product catalog", "Payroll", "Advertisement"], "c": ["A"], "n": "Organisations express ethics through a code of ethics." }, { "q": "Personal ethics are based on an individual's....?", "o": ["Values and beliefs", "Salary", "Designation", "Age"], "c": ["A"], "n": "Personal ethics come from your own values and beliefs." }, { "q": "Professional ethics guide behavior in?", "o": ["Sports only", "Workplace settings", "Family events", "Entertainment"], "c": ["B"], "n": "Professional ethics guide behaviour at work." }, { "q": "Explain the clause of ethical dilemma?", "o": ["Two ethical choices conflict", "Rules are clear", "No decision is needed", "Work is completed"], "c": ["A"], "n": "A dilemma is when two ethical choices conflict." }, { "q": "__ is considered a core life skill?", "o": ["Guessing", "Complaining", "Decision making", "Blaming"], "c": ["C"], "n": "Decision making is a core life skill." }, { "q": "Emotional intelligence involves the ability to?", "o": ["Understand emotions", "Memorize facts", "Write code", "Manage finances"], "c": ["A"], "n": "Emotional intelligence is the ability to understand emotions." }, { "q": "Self-regulation is a component of", "o": ["Emotional intelligence", "Accounting", "Programming", "Marketing"], "c": ["A"], "n": "Self-regulation is one component of emotional intelligence." }, { "q": "Define dimension of ethics focuses on society", "o": ["Social ethics", "Personal ethics", "Technical ethics", "Business profit"], "c": ["A"], "n": "Social ethics is the dimension that looks at society." }, { "q": "A profession typically requires?", "o": ["Specialized knowledge", "No training", "Random skills", "Temporary interest"], "c": ["A"], "n": "A profession needs specialised knowledge." }, { "q": "Professionalism is best described as?", "o": ["Competent and ethical conduct", "Personal popularity", "High income", "Strict authority"], "c": ["A"], "n": "Professionalism is competent and ethical conduct, not popularity or income." }, { "q": "Professional associations primarily help to?", "o": ["Increase Gossip", "Maintain standards", "Reduce learning", "Avoid accountability"], "c": ["B"], "n": "Associations help maintain professional standards." }, { "q": "benefit of joining a professional association is ........", "o": ["Networking opportunities", "Reduced responsibility", "Less learning", "Isolation"], "c": ["A"], "n": "Networking is a real benefit of joining an association." }, { "q": "Professional risk may result from?", "o": ["Negligent actions", "Team cooperation", "Skill development", "Ethical conduct"], "c": ["A"], "n": "Negligent actions create professional risk." }, { "q": "Professional accountability means?", "o": ["Being answerable for actions", "Avoiding responsibility", "Ignoring outcomes", "Delegating blame"], "c": ["A"], "n": "Accountability means being answerable for your actions." }, { "q": "A key factor in professional success is?", "o": ["Bias", "Dishonesty", "Carelessness", "Integrity"], "c": ["D"], "n": "Integrity is the key to lasting professional success." }, { "q": "Ethics enhances a profession by building?", "o": ["Public trust", "Confusion", "Conflict", "Secrecy"], "c": ["A"], "n": "Ethics builds public trust in a profession." }, { "q": "Mention the thought that ethics emphasises duty?", "o": ["Deontology", "Hedonism", "Relativism", "Materialism"], "c": ["A"], "n": "Deontology is the duty-based way of thinking." }, { "q": "Empathy refers to?", "o": ["Understanding others' feelings", "Controlling people", "Avoiding interaction", "Ignoring emotions"], "c": ["A"], "n": "Empathy is understanding others' feelings." }, { "q": "Life skill that helps analyze alternatives before action", "o": ["Imitation", "Memorization", "Critical thinking", "Guesswork"], "c": ["C"], "n": "Critical thinking weighs alternatives before acting." }, { "q": "Conflict of interest is an example of?", "o": ["Ethical dilemma", "Professional success", "Value education", "Life skill"], "c": ["A"], "n": "Conflict of interest is a classic ethical dilemma." }, { "q": "Honesty is regarded as a?", "o": ["Moral value", "Professional risk", "Liability", "Constraint"], "c": ["A"], "n": "Honesty is a moral value." }, { "q": "Explain the dimension that examines ethical business practices", "o": ["Family ethics", "Personal ethics", "Medical ethics", "Business ethics"], "c": ["D"], "n": "Business ethics covers ethical business practice." }, { "q": "A profession differs from an occupation because it requires?", "o": ["Formal expertise", "Higher salary", "Short hours", "Government ownership"], "c": ["A"], "n": "A profession needs formal expertise, not just a higher salary." }, { "q": "Professional accountability contributes to?", "o": ["Quality assurance", "Uncertainty", "Misconduct", "Negligence"], "c": ["A"], "n": "Accountability supports quality assurance." }, { "q": "Life skill that is essential for resolving conflicts?", "o": ["Communication", "Avoidance", "Isolation", "Aggression"], "c": ["A"], "n": "Good communication resolves conflicts." }, { "q": "Professional risks can be minimized through?", "o": ["Secrecy", "Rule violation", "Ethical compliance", "Shortcuts"], "c": ["C"], "n": "Ethical compliance lowers professional risk; shortcuts raise it." }, { "q": "The relationship between ethics and profession is that ethics?", "o": ["Guides professional behavior", "Replaces expertise", "Eliminates rules", "Prevents accountability"], "c": ["A"], "n": "Ethics guides professional behaviour; it does not replace expertise." }, { "q": "The word 'Ethics' originates from which Greek word, meaning character or custom?", "o": ["Nomos", "Ethos", "Pathos", "Logos"], "c": ["B"], "n": "\"Ethos\" is the Greek word for character or custom." }, { "q": "Morals are best described as:", "o": ["Government laws regulating an industry", "Formal codes issued by professional bodies", "Personal beliefs about right and wrong shaped by upbringing, culture or religion", "International trade agreements"], "c": ["C"], "n": "Morals are personal beliefs about right and wrong, shaped by upbringing, culture or religion." }, { "q": "Governing ethics refers to:", "o": ["A single philosopher's opinion on right and wrong", "Laws, codes of conduct and organisational policies that regulate professional behaviour", "An individual's private conscience", "A type of engineering license"], "c": ["B"], "n": "Governing ethics are the laws, codes and policies that regulate conduct." }, { "q": "Personal ethics primarily guides:", "o": ["Private conduct such as relationships with family and friends", "International trade rules", "Government policy-making", "Workplace and client-facing conduct only"], "c": ["A"], "n": "Personal ethics guides private conduct such as family and friends." }, { "q": "Professional ethics is best defined as:", "o": ["An optional set of personal preferences", "A legal contract between two companies", "A religious doctrine", "The codified standards a person is expected to follow while performing a professional role"], "c": ["D"], "n": "Professional ethics are codified standards for a professional role." }, { "q": "An ethical dilemma is a situation where:", "o": ["Two or more conflicting values are at stake and every option carries some ethical cost", "There is only one correct and easy choice", "No moral principle is involved at all", "A person has unlimited resources to solve a problem"], "c": ["A"], "n": "In a dilemma, values conflict and every option has an ethical cost." }, { "q": "As per the WHO classification, life skills are grouped into thinking skills, social skills and:", "o": ["Marketing skills", "Technical skills", "Financial skills", "Emotional skills"], "c": ["D"], "n": "WHO groups life skills into thinking, social and emotional skills." }, { "q": "Emotional Intelligence (EI) is defined as the capacity to:", "o": ["Solve complex mathematical equations", "Memorise facts quickly", "Predict stock market trends", "Recognise, understand and manage one's own and others' emotions"], "c": ["D"], "n": "EI is recognising, understanding and managing emotions, yours and others'." }, { "q": "Which psychologist popularised the concept of Emotional Intelligence with five components?", "o": ["Daniel Goleman", "Lawrence Kohlberg", "Immanuel Kant", "John Stuart Mill"], "c": ["A"], "n": "Daniel Goleman popularised the five-component model." }, { "q": "Value education is best described as:", "o": ["A legal requirement for company registration", "The deliberate process of helping individuals internalise core human values such as honesty and respect", "A method of calculating professional risk", "Teaching only technical subjects"], "c": ["B"], "n": "Value education helps people internalise values like honesty and respect." }, { "q": "Which dimension of ethics describes what people actually believe and how they behave?", "o": ["Applied Ethics", "Normative Ethics", "Descriptive Ethics", "Meta-Ethics"], "c": ["C"], "n": "Descriptive ethics studies what people actually believe and do." }, { "q": "A profession is best defined as an occupation that:", "o": ["Has no professional association", "Is only practised by self-employed individuals", "Requires no special training", "Requires specialised training, is governed by a code of ethics, and serves the public interest"], "c": ["D"], "n": "A profession needs training, a code of ethics and service to the public." }, { "q": "Professionalism refers to:", "o": ["A type of professional risk", "The conduct, behaviour and attitude displayed while practising one's profession", "A synonym for profession", "The legal registration of a company"], "c": ["B"], "n": "Professionalism is the conduct and attitude shown in practice." }, { "q": "A professional association is best described as an organisation that:", "o": ["Replaces the need for any law", "Represents a profession, sets codes of conduct, and certifies competence", "Only exists to organise social events", "Sells professional services to clients"], "c": ["B"], "n": "A professional association sets codes of conduct and certifies competence." }, { "q": "Professional accountability means:", "o": ["Working only when supervised", "A type of insurance policy", "Avoiding any responsibility for one's work", "Being answerable for one's professional decisions and their consequences"], "c": ["D"], "n": "Accountability means answering for decisions and their results." }, { "q": "Which statement best differentiates personal ethics from professional ethics?", "o": ["Personal ethics guides private life; professional ethics is codified to guide workplace conduct affecting third parties", "Professional ethics applies only to engineers", "Personal ethics is codified in law, professional ethics is not", "They are exactly the same concept"], "c": ["A"], "n": "Personal ethics guides private life; professional ethics is codified for work." }, { "q": "Compared to IQ, Emotional Intelligence is best understood as a measure of:", "o": ["Physical strength and endurance", "Mathematical reasoning ability", "One's ability to manage emotions and relationships, not raw cognitive ability", "Memory capacity"], "c": ["C"], "n": "EI measures handling emotions and relationships, not raw cognitive ability." }, { "q": "Which of the following correctly classifies the dimensions of ethics?", "o": ["K1, K2, K3, K4", "Deontology, Utilitarianism, Virtue, Rights", "Personal, Professional, Legal, Religious", "Descriptive, Normative, Meta-Ethics, Applied Ethics"], "c": ["D"], "n": "The dimensions are descriptive, normative, meta-ethics and applied ethics." }, { "q": "How does professionalism differ from a profession?", "o": ["Professionalism is a legal requirement, profession is not", "A profession is the occupation itself; professionalism is the quality of practising it well and ethically", "A profession is the conduct displayed; professionalism is the occupation itself", "There is no real difference between them"], "c": ["B"], "n": "A profession is the occupation; professionalism is practising it well." }, { "q": "Which best explains why governing ethics structures (codes, laws) are necessary in a profession?", "o": ["Because they replace the need for personal ethics entirely", "Because individual judgment under pressure is always reliable", "Because they are required only in government jobs", "Because individual judgment alone is unreliable under pressure, so shared standards protect the public and the professional"], "c": ["D"], "n": "Judgment under pressure is unreliable, so shared standards protect everyone." }, { "q": "Which of the following is a correct example illustrating an ethical dilemma at work?", "o": ["A junior engineer must choose between meeting a launch deadline and reporting a safety defect", "Deciding what to eat for lunch", "Choosing between two identical brands of stationery", "Selecting a font for a report"], "c": ["A"], "n": "A deadline against a safety defect is a true workplace dilemma." }, { "q": "Which set correctly lists Goleman's five components of Emotional Intelligence?", "o": ["Self-awareness, Self-regulation, Motivation, Empathy, Social Skills", "Memory, Logic, Speed, Strength, Focus", "Honesty, Loyalty, Courage, Patience, Wisdom", "Autonomy, Beneficence, Justice, Non-maleficence, Fairness"], "c": ["A"], "n": "Goleman's five: self-awareness, self-regulation, motivation, empathy and social skills." }, { "q": "Why is engineering classified as a profession rather than a simple occupation?", "o": ["Because it requires no licensing", "Because it pays a high salary", "Because it combines specialised technical expertise with a duty to protect public safety, health and welfare", "Because it has no governing code of ethics"], "c": ["C"], "n": "Engineering pairs expertise with a duty to protect public safety." }, { "q": "Which best explains the function of a professional association such as the Institution of Engineers (India)?", "o": ["It has no role in continuing education", "It only organises annual dinners for members", "It drafts codes of ethics, accredits programmes, and can take disciplinary action against violations", "It replaces government regulation entirely"], "c": ["C"], "n": "Associations draft codes, accredit programmes and can discipline members." }, { "q": "Professional risk is best understood as:", "o": ["The possibility that a professional's action, inaction, or judgment leads to harm to the public, organisation, or self", "A term used only in the insurance industry", "A risk that only affects company shareholders", "A risk that can never be reduced"], "c": ["A"], "n": "Professional risk is possible harm from your action, inaction or judgment." }, { "q": "Which best classifies 'applied ethics' among the dimensions of ethics?", "o": ["It only studies what people believe without prescribing any action", "It is unrelated to professional ethics", "It applies ethical theory to real-world domains such as bioethics or engineering ethics", "It questions the meaning of moral language itself"], "c": ["C"], "n": "Applied ethics applies theory to real fields like bioethics." }, { "q": "How do professional accountabilities operate, according to this module?", "o": ["Only at one single level — to the employer", "Only to oneself, with no obligation to the public", "Only when a law specifically requires it", "At multiple levels — to the public, employer, profession, and oneself"], "c": ["D"], "n": "Accountability runs to the public, the employer, the profession and yourself." }, { "q": "Which best explains 'professional success' as discussed in this module?", "o": ["Success measured only by salary and title", "Success measured purely by speed of task completion", "A status granted automatically after graduation", "Consistent, ethical, and competent delivery of value to clients, employers, and society over time"], "c": ["D"], "n": "Success is steady, ethical, competent value to clients and society." }, { "q": "Which best distinguishes 'thoughts of ethics' viewpoints introduced in Module I from formal theories in Module II?", "o": ["Module I covers global issues, not foundational ideas", "They are identical and use the same vocabulary", "There is no relationship between the two modules", "Module I introduces underlying ideas (duty, consequence, character, social contract) informally; Module II formalises them as theories"], "c": ["D"], "n": "Module I introduces the ideas informally; Module II makes them formal theories." }, { "q": "Why does ethics and profession remain inseparable, as discussed in Module I?", "o": ["Because professions are exempt from legal accountability", "Because a profession earns public trust by promising to act ethically with its specialised knowledge/power", "Because ethics applies only outside the workplace", "Because professions never make mistakes"], "c": ["B"], "n": "A profession earns trust by promising to use its power ethically." }, { "q": "An engineer reports a safety defect close to a launch deadline simply because 'honesty and public-safety duty are non-negotiable', regardless of cost. Which theory is being applied?", "o": ["Casuist Theory", "Utilitarianism", "Deontology", "Ethical Egoism"], "c": ["C"], "n": "Duty regardless of cost is deontology." }, { "q": "A company chooses a cheaper material because it produces the best overall safety-to-cost outcome for the largest number of customers. Which theory is this?", "o": ["Moral Absolutism", "Utilitarianism", "Virtue Theory", "Rights Theory"], "c": ["B"], "n": "Best overall outcome for the most people is utilitarianism." }, { "q": "An engineer admits a calculation error without being asked, simply because that is the kind of professional they choose to be. This best reflects:", "o": ["Ethical Egoism", "Virtue Theory", "Casuist Theory", "Moral Pluralism"], "c": ["B"], "n": "Choosing to be an honest professional is virtue theory." }, { "q": "A firm refuses to sell a customer's private data even though doing so would benefit many other people financially, because the customer has a fundamental right to privacy. This is an application of:", "o": ["Utilitarianism", "Ethical Egoism", "Moral Rationalism", "Rights Theory"], "c": ["D"], "n": "A right to privacy that cannot be traded away is rights theory." }, { "q": "A new conflict-of-interest case is resolved by comparing it closely to a similar, previously settled case in the company's ethics records. This approach is:", "o": ["Moral Absolutism", "Deontology", "Feminist Consequentialism", "Casuist Theory"], "c": ["D"], "n": "Comparing with a settled similar case is casuist reasoning." }, { "q": "A manager insists that 'falsifying safety data is always wrong, in every circumstance, with no exceptions.' This view reflects:", "o": ["Ethical Egoism", "Moral Pluralism", "Moral Absolutism", "Casuist Theory"], "c": ["C"], "n": "\"Always wrong, no exceptions\" is moral absolutism." }, { "q": "A team argues that moral truths about workplace honesty can be logically justified through reasoned argument rather than tradition or emotion. This reflects:", "o": ["Moral Rationalism", "Moral Pluralism", "Rights Theory", "Ethical Egoism"], "c": ["A"], "n": "Justifying morals by reasoned argument is moral rationalism." }, { "q": "An engineer combines duty-based rules, outcome-based thinking, and character-based judgment together to resolve a single complex dilemma, accepting that no one theory has all the answers. This is:", "o": ["Moral Pluralism", "Ethical Egoism", "Moral Absolutism", "Deontology"], "c": ["A"], "n": "Using duty, outcomes and character together is moral pluralism." }, { "q": "An employee hides a product flaw specifically to protect their own annual bonus. Which theory, if misapplied, would attempt to justify this?", "o": ["Casuist Theory", "Rights Theory", "Ethical Egoism", "Virtue Theory"], "c": ["C"], "n": "Protecting your own bonus is ethical egoism, misapplied." }, { "q": "A team evaluating a new workplace policy specifically checks whether it disproportionately disadvantages women or other under-represented groups, even though the 'average' outcome looks positive. This reflects:", "o": ["Moral Absolutism", "Casuist Theory", "Feminist Consequentialism", "Ethical Egoism"], "c": ["C"], "n": "Checking harm to women and under-represented groups is feminist consequentialism." }, { "q": "A situation where using customer data without consent is being evaluated for the first time, with a fairly clear correct answer once examined, is best classified as a:", "o": ["Moral Dilemma", "Casuist precedent", "Moral Autonomy case", "Moral Issue"], "c": ["D"], "n": "A clear-cut wrong with no real conflict is a moral issue, not a dilemma." }, { "q": "An engineer must choose between loyalty to a friend who made an error and honesty to their supervisor, with no option free of ethical cost. This is best classified as a:", "o": ["Moral Absolutism case", "Moral Issue", "Casuist precedent", "Moral Dilemma"], "c": ["D"], "n": "Loyalty against honesty, each with a cost, is a moral dilemma." }, { "q": "An engineer explains exactly why a decision is right using a specific ethical principle, rather than simply following a manager's instruction. This demonstrates:", "o": ["Moral Autonomy", "Casuist Theory", "Ethical Egoism", "Moral Absolutism"], "c": ["A"], "n": "Giving your own reasons for a decision shows moral autonomy." }, { "q": "A hospital is deciding how to allocate a scarce drug. Applying the basic ethical principle of justice would mean:", "o": ["Distributing the benefit fairly and equitably among patients", "Giving the drug to whoever pays the highest price", "Ignoring the patients' rights entirely", "Selling the drug to the largest company"], "c": ["A"], "n": "Justice means fair, equitable sharing of benefit." }, { "q": "A nurse avoids administering a treatment likely to cause more harm than good. Which basic ethical principle is being applied?", "o": ["Justice", "Non-maleficence", "Beneficence", "Autonomy"], "c": ["B"], "n": "Avoiding harm is non-maleficence." }, { "q": "A doctor asks for a patient's informed consent before starting treatment. Which basic ethical principle does this reflect?", "o": ["Autonomy", "Justice", "Non-maleficence", "Beneficence"], "c": ["A"], "n": "Informed consent respects autonomy." }, { "q": "An employee follows a workplace rule strictly only because they fear being fired if caught violating it. This reasoning best reflects Kohlberg's:", "o": ["Casuist level", "Conventional level", "Pre-conventional level", "Post-conventional level"], "c": ["C"], "n": "Obeying out of fear of punishment is the pre-conventional level." }, { "q": "An employee follows a company policy mainly because 'everyone else follows it and it avoids social disapproval.' This best reflects Kohlberg's:", "o": ["Post-conventional level", "Conventional level", "Moral Pluralism", "Pre-conventional level"], "c": ["B"], "n": "Following rules for social approval is the conventional level." }, { "q": "An engineer refuses to follow a company policy because they have independently reasoned that the policy itself is ethically inadequate. This best reflects Kohlberg's:", "o": ["Conventional level", "Post-conventional level", "Ethical Egoism", "Pre-conventional level"], "c": ["B"], "n": "Judging the policy itself by your own reasoning is the post-conventional level." }, { "q": "In the Ford Pinto case, applying Rights Theory instead of the cost-benefit calculation actually used would have meant:", "o": ["Calculating whether the fix was cheaper than expected lawsuits", "Recognising that the right to life and safety cannot simply be traded off for cost savings", "Ignoring the issue entirely as it was not Ford's responsibility", "Selling the car at a discount instead of fixing it"], "c": ["B"], "n": "Rights theory says the right to life cannot be traded for savings." }, { "q": "A self-driving car's software is programmed to swerve and hit one pedestrian instead of continuing toward five. This default rule applies which theory?", "o": ["Rights Theory", "Casuist Theory", "Virtue Theory", "Utilitarianism"], "c": ["D"], "n": "Sacrificing one to save five is the utilitarian rule." }, { "q": "Arguing instead that the swerving car should not target the one legally-standing pedestrian, since they did nothing wrong and have a right not to be harmed, applies:", "o": ["Moral Absolutism", "Ethical Egoism", "Rights Theory", "Utilitarianism"], "c": ["C"], "n": "Not harming someone who did nothing wrong is rights theory." }, { "q": "A researcher under deadline pressure is tempted to round up a borderline data result. Applying Virtue Theory, the researcher should ask:", "o": ["What rule technically allows this?", "What benefits me the most personally?", "What did a similar past case decide?", "What would a person of honest, good character do in this situation?"], "c": ["D"], "n": "Virtue theory asks what an honest person of good character would do." }, { "q": "Applying Deontology to the same researcher's situation above would mean:", "o": ["Whatever the researcher personally prefers is correct", "Comparing the case to an unrelated precedent", "Whatever produces the best citation count is acceptable", "Falsifying data is wrong as a matter of duty, regardless of the consequences of publishing or not"], "c": ["D"], "n": "Deontology says falsifying is wrong as a duty, whatever the result." }, { "q": "An employee discovers illegal chemical dumping and must decide whether to report it. Applying Rights Theory, the strongest argument for reporting is:", "o": ["The company's profits are more important", "No theory applies to this situation", "Villagers downstream have a fundamental right to safe drinking water that cannot be overridden by company convenience", "It would benefit the employee's own career"], "c": ["C"], "n": "Under rights theory, villagers have a right to safe water." }, { "q": "A canteen committee debates banning an unhygienic but popular food stall. The Utilitarian argument would most likely be:", "o": ["Use only Casuist precedent, ignoring outcomes", "It is not a moral issue at all", "Allow it with a hygiene warning, since the benefit to many regular customers may outweigh limited harm", "Ban it regardless of how many students enjoy it, because hygiene rules are absolute"], "c": ["C"], "n": "Utilitarians weigh the benefit to many against limited harm." }, { "q": "Applying Moral Pluralism to a complex workplace dilemma means the professional should:", "o": ["Wait for a law to be passed before deciding", "Pick exactly one theory and ignore all others permanently", "Recognise that deontological, utilitarian and virtue-based reasoning may each offer valid, sometimes competing, insight", "Avoid using any ethical theory at all"], "c": ["C"], "n": "Pluralism accepts that duty, outcome and virtue reasoning can all help." }, { "q": "A whistle-blower decides to report wrongdoing through internal channels first, weighing both their duty to disclose and the practical risk to their job. This decision-making process best demonstrates:", "o": ["Moral Absolutism", "Moral Autonomy applied through reasoned judgment", "Casuist Theory only", "Ethical Egoism"], "c": ["B"], "n": "Weighing duty and risk with reasoning shows moral autonomy." }, { "q": "Using the basic ethical principle of beneficence, a company designing a new product should primarily ask:", "o": ["Does this action genuinely promote the welfare and well-being of users?", "Will this maximise our profit regardless of effect on users?", "Will this avoid all forms of competition?", "Does this match a previous unrelated product?"], "c": ["A"], "n": "Beneficence asks whether the action promotes users' welfare." }, { "q": "A project manager must decide between two designs: one follows the standard rulebook exactly; the other deviates slightly but produces clearly better safety outcomes in this unusual case. Choosing the second design over the rulebook reflects tension between:", "o": ["Moral Rationalism and Feminist Consequentialism", "Deontology (follow the rule) and Utilitarianism (best outcome)", "Two identical theories with no tension", "Ethical Egoism and Casuist Theory"], "c": ["B"], "n": "Rulebook against better outcome is deontology against utilitarianism." }, { "q": "Norms of professional conduct are best described as:", "o": ["The specific, expected standards of behaviour members of a profession follow in practice", "The occupation itself", "A legal document with no ethical content", "A synonym for a professional association"], "c": ["A"], "n": "Norms of conduct are the expected standards members follow in practice." }, { "q": "Which best differentiates 'profession' from 'norms of professional conduct'?", "o": ["They are exactly identical concepts", "Norms of conduct define the entire field while profession defines only daily behaviour", "Neither concept relates to engineering", "A profession is the broad occupation (the 'what'); norms of conduct are the practical, day-to-day rules (the 'how')"], "c": ["D"], "n": "A profession is the \"what\"; norms of conduct are the day-to-day \"how\"." }, { "q": "Which best explains the relationship between moral values, responsibilities, and obligations?", "o": ["Responsibilities only exist in written contracts", "Obligations always come before moral values", "Moral values explain why a duty exists, responsibilities define what must be done, obligations make it formally enforceable", "They are unrelated and independent concepts"], "c": ["C"], "n": "Values explain why, responsibilities say what, obligations make it enforceable." }, { "q": "A professional code of ethics primarily functions to:", "o": ["Guarantee zero risk in all engineering projects", "Eliminate the need for any government regulation", "Educate members, set shared minimum standards, and provide a basis for disciplinary action", "Replace the need for any personal judgment permanently"], "c": ["C"], "n": "A code educates, sets minimum standards and allows discipline." }, { "q": "Which best explains the 'limits of predictability' in engineering?", "o": ["Not every failure mode can be predicted in advance, so responsibility is judged by whether foreseeable risks were properly managed", "Only unforeseeable failures are considered ethical failures", "Predictability has no relevance to engineering ethics", "Engineers can guarantee zero risk in every design"], "c": ["A"], "n": "Not every failure can be foreseen; judge whether foreseeable risks were managed." }, { "q": "Which best distinguishes an unforeseeable failure from a foreseeable risk that was ignored?", "o": ["Both are treated as equally serious ethical failures", "A genuinely unforeseeable failure despite diligent practice is a tragedy, while an ignored foreseeable risk is an ethical failure", "Foreseeable risks can never be identified in advance", "There is no meaningful distinction in professional ethics"], "c": ["B"], "n": "Unforeseeable despite diligence is a tragedy; ignoring a foreseeable risk is a failure." }, { "q": "The 'central responsibility' of engineers is best described as:", "o": ["An optional consideration secondary to cost and schedule", "A responsibility that applies only to senior management", "A responsibility that disappears once a product launches", "Public safety being a core, non-negotiable duty regardless of commercial pressure"], "c": ["D"], "n": "Public safety is a non-negotiable duty under commercial pressure." }, { "q": "In the DC-10 Crash case, the central professional failure is best described as:", "o": ["A maintenance shortcut not approved by the manufacturer, combined with a failure to escalate concerns", "A failure entirely unrelated to engineering decisions", "A natural disaster with no human cause", "An issue caused only by passenger error"], "c": ["A"], "n": "DC-10: an unapproved maintenance shortcut, and concerns that were not escalated." }, { "q": "In the Hyatt Regency Walkway Collapse, the central professional failure is best described as:", "o": ["A problem with the hotel's catering service", "An issue with the building's electrical wiring", "A weather-related event beyond any control", "A last-minute design change to the connection that was not adequately re-verified before construction"], "c": ["D"], "n": "Hyatt Regency: a connection design change that was not re-verified." }, { "q": "Which best explains why 'responsibilities' and 'obligations' are distinct, even though related?", "o": ["Obligations apply only outside the workplace", "They are entirely unrelated and never overlap", "Responsibilities are duties tied to a role; obligations are binding commitments from contracts or codes that enforce those duties", "Responsibilities are binding contractual commitments; obligations are simply moral preferences"], "c": ["C"], "n": "Responsibilities come with a role; obligations are binding commitments." }, { "q": "Why can a professional code of ethics never fully replace an engineer's moral autonomy?", "o": ["Because codes cannot anticipate every possible situation an engineer may face", "Because codes apply only to senior engineers", "Because moral autonomy is illegal in regulated professions", "Because codes are always wrong"], "c": ["A"], "n": "Codes cannot foresee every situation, so moral autonomy is still needed." }, { "q": "Which best classifies competence, honesty, confidentiality, and avoiding conflicts of interest?", "o": ["Examples of casuist precedent", "Examples of professional risk", "Examples of norms of professional conduct", "Examples of moral absolutism"], "c": ["C"], "n": "These are norms of professional conduct." }, { "q": "Which statement best reflects how engineering responsibility should be judged given unpredictability?", "o": ["By whether reasonable, foreseeable risks were properly identified and addressed through diligent practice", "By whether every possible failure, however rare, was prevented", "By whether the project was completed ahead of schedule", "By whether the client was satisfied with the price"], "c": ["A"], "n": "Judge by whether reasonable, foreseeable risks were addressed with diligence." }, { "q": "Which best explains why a design change, however small, carries the same responsibility for re-verification as the original design?", "o": ["Only changes larger than 50% of the original design require review", "Small changes never affect load distribution", "Even minor changes (as in the Hyatt Regency case) can alter critical load paths and must be re-analysed by the engineer of record", "Design changes do not require any sign-off"], "c": ["C"], "n": "Even a small change can alter load paths and needs re-analysis." }, { "q": "Which best summarises the purpose of an organisational complaint procedure in relation to professional practice?", "o": ["To provide a formal, protected channel for raising ethical or safety concerns and ensuring fair investigation", "To apply only to senior management complaints", "To discourage employees from ever raising concerns", "To replace external regulators entirely"], "c": ["A"], "n": "It is a protected formal channel with a fair investigation." }, { "q": "A maintenance team uses an unapproved shortcut to save time on an aircraft engine removal procedure. Applying the lessons of the DC-10 case, the most appropriate action would have been to:", "o": ["Wait until after the next flight to raise concerns", "Escalate the proposed shortcut for proper engineering review and approval before use", "Proceed without telling anyone since the shortcut saves time", "Use the shortcut only on older aircraft"], "c": ["B"], "n": "Send the shortcut for engineering review and approval first." }, { "q": "A construction team changes a connection design from one long rod to two shorter rods joined at a beam, similar to the Hyatt Regency case. The correct next step should be to:", "o": ["Ask the client for verbal approval only", "Proceed with construction since the change looks minor", "Have the engineer of record re-analyse and verify the load capacity of the new connection before building", "Use the original drawings without modification"], "c": ["C"], "n": "Have the engineer of record re-check the new connection." }, { "q": "An engineer identifies a rare, previously undocumented failure mode only after a structure is built despite diligent design review. Applying the 'limits of predictability' principle, this is best classified as:", "o": ["A genuinely unforeseeable event, provided diligent practice was followed during design", "Irrelevant to professional ethics", "An ethical failure equivalent to professional negligence", "Automatically the engineer's personal fault"], "c": ["A"], "n": "A truly unforeseeable event after diligent design is not an ethical failure." }, { "q": "A junior engineer is told 'just follow the existing process, don't ask questions' when she raises a safety concern. Applying the concept of central responsibility, she should:", "o": ["Wait for a customer complaint before acting", "Escalate the concern through proper channels, since public safety responsibility cannot be displaced by convenience", "Drop the concern immediately to avoid conflict", "Resign without raising the issue formally"], "c": ["B"], "n": "Escalate through proper channels; safety duty cannot be waved away." }, { "q": "A company's professional code of ethics does not explicitly address a brand-new AI-related conflict of interest. The engineer should:", "o": ["Assume no ethical principle applies since the code is silent", "Ignore the situation entirely", "Exercise moral autonomy, applying the code's underlying principles and broader ethical reasoning to the new situation", "Wait indefinitely for the code to be updated"], "c": ["C"], "n": "When the code is silent, use its principles and your own reasoning." }, { "q": "A reviewing engineer is asked to approve a redesigned bracket without performing fresh calculations, since 'it looks similar to the original.' The correct professional practice is to:", "o": ["Independently verify the load capacity of the redesigned bracket before approval, regardless of visual similarity", "Approve it only if the client insists", "Refuse to look at the design at all", "Approve it immediately to save time"], "c": ["A"], "n": "Verify the load capacity yourself; looking similar is not proof." }, { "q": "A team discovers that a past maintenance shortcut (similar to the DC-10 case) is still being used informally on current aircraft. The appropriate professional response is to:", "o": ["Formally report and discontinue the unapproved shortcut, given known risk from precedent", "Continue the practice since it has 'worked so far'", "Avoid mentioning it during safety audits", "Use the shortcut only during quiet periods"], "c": ["A"], "n": "Report and stop an unapproved shortcut with a known risk." }, { "q": "An organisation has a complaint procedure but employees report concerns are rarely acted upon. Applying the principles of professional practice, the organisation should:", "o": ["Disband the complaint procedure entirely", "Require all complaints to be approved by the accused party first", "Strengthen the procedure with transparent timelines, protection from retaliation, and documented outcomes", "Make the procedure secret so fewer people use it"], "c": ["C"], "n": "Add timelines, protection from retaliation and documented outcomes." }, { "q": "A bridge inspector identifies visible rust on key support bolts but management defers replacement for budget reasons. Applying central responsibility principles, the inspector should:", "o": ["Accept the deferral since management made the decision", "Document and escalate the safety concern, since visible, foreseeable risk to public safety overrides budget convenience", "Wait for a public complaint before raising it again", "Resign immediately without escalating"], "c": ["B"], "n": "Document and escalate; visible risk to the public beats budget." }, { "q": "A company asks an engineer to sign off on a project slightly outside her area of expertise because no one else is available. Applying norms of professional conduct, she should:", "o": ["Delay the entire project indefinitely without explanation", "Decline to sign off beyond her competence and recommend a qualified reviewer, per the competence norm", "Sign off regardless, since the company needs the approval urgently", "Sign off but tell no one about the limitation"], "c": ["B"], "n": "Decline beyond your competence and recommend a qualified reviewer." }, { "q": "Two engineers disagree on whether a redesigned support meets code; one wants to escalate for independent review. Applying lessons from Hyatt Regency, the organisation should:", "o": ["Suppress the disagreement to avoid delay", "Encourage and protect the escalation for independent technical review before construction proceeds", "Let the more senior engineer decide without documentation", "Postpone the decision indefinitely with no resolution"], "c": ["B"], "n": "Protect the escalation and get independent review before building." }, { "q": "An auditor reviewing a maintenance log notices repeated use of an unapproved procedure, similar to the DC-10 case, with no formal sign-off. The correct action is to:", "o": ["Flag it as a foreseeable risk requiring formal engineering review and approval before continued use", "Ignore it since no incident has occurred yet", "Wait for the next scheduled audit cycle", "Approve it retroactively without review"], "c": ["A"], "n": "Flag it as a foreseeable risk needing formal review." }, { "q": "A client asks an engineer to skip a peer-review step to meet a tight deadline, despite past similar changes causing failures (as in Hyatt Regency). The professional response is to:", "o": ["Perform the review secretly without telling the client", "Skip the review since the client is paying for the project", "Explain that peer review of any design change is a non-negotiable professional obligation, citing the precedent risk", "Delegate the entire decision to the client"], "c": ["C"], "n": "Peer review of design changes is non-negotiable." }, { "q": "A new team member is unaware that a particular shortcut method was historically linked to a major incident. Applying responsible professional practice, senior engineers should:", "o": ["Proactively train new members on documented historical risks and the reasons procedures exist", "Let the new member discover the risk independently", "Remove all records of the historical incident", "Avoid discussing past incidents to prevent concern"], "c": ["A"], "n": "Train new staff on past incidents and why procedures exist." }, { "q": "An engineer is asked to certify a structure as safe despite an unresolved disagreement among the review team about a key calculation. The correct action is to:", "o": ["Certify it based on majority vote without further analysis", "Ask the client to decide who is right", "Withhold certification until the disagreement is resolved through proper technical review, per central responsibility principles", "Certify it anyway to avoid conflict with colleagues"], "c": ["C"], "n": "Withhold certification until the disagreement is properly resolved." }, { "q": "Workplace rights and workplace responsibilities are best described as:", "o": ["Only relevant to management, not employees", "Two sides of the same relationship — every right is balanced by a corresponding responsibility", "Entirely unrelated concepts", "A topic unrelated to professional ethics"], "c": ["B"], "n": "Rights and responsibilities are two sides of one relationship." }, { "q": "Which best explains why research ethics must continuously adapt to changing domains?", "o": ["Because new technologies and practices (e.g., AI, big data) raise consent and safety questions older guidelines may not cover", "Because researchers no longer need ethical guidelines", "Because research never changes over time", "Because funding pressures have disappeared"], "c": ["A"], "n": "New tech like AI and big data raises questions old guidelines miss." }, { "q": "The relationship between engineers and managers is best described in this module as:", "o": ["Irrelevant to professional ethics", "Always identical in priorities and never in tension", "One where engineers have no accountability for outcomes", "A constructive tension where technical caution should inform, not be overridden by, commercial pressure"], "c": ["D"], "n": "Technical caution should inform managers, not be overridden by pressure." }, { "q": "An organisational complaint procedure is best defined as:", "o": ["The formal internal mechanism through which an employee can raise an ethical or safety concern and expect fair investigation", "An informal social custom with no formal steps", "A document with no role in protecting complainants", "A procedure used only for filing expense claims"], "c": ["A"], "n": "It is the formal internal route to raise a concern and get a fair investigation." }, { "q": "Which best explains the typical flow of an organisational complaint procedure?", "o": ["Report to supervisor -> escalate to ethics/compliance officer if unresolved -> formal investigation -> documented outcome", "File a complaint and wait indefinitely with no process", "Skip all internal steps and resign immediately", "Report directly to the press with no internal step"], "c": ["A"], "n": "Supervisor, then ethics officer, then investigation, then a documented outcome." }, { "q": "'Difference of professional judgment' within a regulatory body like the NRC refers to:", "o": ["A situation where only unqualified staff disagree", "A purely administrative paperwork issue", "A situation where qualified engineers/scientists within the same structure genuinely disagree about whether a practice is safe", "A disagreement unrelated to safety"], "c": ["C"], "n": "Qualified staff in the same body genuinely disagree about safety." }, { "q": "At the Hanford Nuclear Reservation, internal safety concerns were reportedly:", "o": ["Irrelevant to any real safety issue", "Resolved without any whistleblowing involved", "At times downplayed or suppressed by management seeking to avoid costly remediation", "Immediately acted upon with no delay"], "c": ["C"], "n": "At Hanford, concerns were sometimes downplayed to avoid costly cleanup." }, { "q": "The key lesson from the Hanford case regarding organisational safety culture is that:", "o": ["Regulatory bodies never need internal escalation paths", "An organisation is only as ethical as its tolerance for protecting internal disagreement from retaliation", "Official policy documents alone guarantee a safe culture", "Whistleblowing is never justified in any circumstance"], "c": ["B"], "n": "An organisation is only as ethical as its protection of dissent." }, { "q": "Research misconduct, per the U.S. government-wide definition, includes which three categories?", "o": ["Funding, publishing, and reviewing", "Citation, collaboration, and authorship", "Delay, denial, and deflection", "Fabrication, falsification, and plagiarism"], "c": ["D"], "n": "The three categories are fabrication, falsification and plagiarism." }, { "q": "Fabrication in research misconduct refers specifically to:", "o": ["Disagreeing with a previous study's conclusion", "Properly citing another researcher's work", "Submitting a paper for peer review", "Making up data or results and recording or reporting them as if real"], "c": ["D"], "n": "Fabrication means making up data and reporting it as real." }, { "q": "Falsification in research misconduct refers specifically to:", "o": ["Collecting real data using standard equipment", "Properly crediting a co-author", "Asking for a grant extension", "Manipulating research materials, equipment, or data so the research is not accurately represented"], "c": ["D"], "n": "Falsification means manipulating materials, equipment or data." }, { "q": "Plagiarism in research misconduct refers specifically to:", "o": ["Appropriating another person's ideas, processes, results, or words without giving appropriate credit", "Reviewing a manuscript for a journal", "Collaborating openly with co-authors", "Citing a source correctly with quotation marks"], "c": ["A"], "n": "Plagiarism means taking ideas or words without credit." }, { "q": "Which best distinguishes research misconduct from an honest mistake?", "o": ["Misconduct requires intent or reckless disregard; honest mistakes occur despite reasonable care", "There is no meaningful difference between them", "Honest mistakes always involve more data than misconduct", "Honest mistakes are always punished more severely"], "c": ["A"], "n": "Misconduct needs intent or reckless disregard; honest mistakes happen despite care." }, { "q": "The recent history of attention to research misconduct has shifted institutional focus toward:", "o": ["Punishing misconduct only, with no preventive training", "Eliminating peer review", "Proactively fostering a culture of Responsible Conduct of Research (RCR) through training and mentorship", "Removing all oversight of research entirely"], "c": ["C"], "n": "The focus moved to prevention through RCR training and mentoring." }, { "q": "Responsible authorship in research means:", "o": ["Listing as many names as possible regardless of contribution", "Only listing genuine contributors as authors, in a fair order, with all authors able to vouch for the work's integrity", "Authorship has no ethical dimension", "Allowing only the most senior person to be listed as author"], "c": ["B"], "n": "Only real contributors, in fair order, who can vouch for the work." }, { "q": "Responsible reviewing of a research submission means:", "o": ["Publicly discussing the submission before it is published", "Automatically rejecting all submissions from competitors", "Using insider knowledge from the submission for one's own benefit", "Reviewing fairly, confidentially, and without misusing insider knowledge from the work under review"], "c": ["D"], "n": "Review fairly and confidentially, never exploiting the manuscript." }, { "q": "Responsible editing of a research journal means:", "o": ["Accepting all papers regardless of quality", "Managing the review process impartially and disclosing any conflicts of interest with submitted work", "Ignoring conflicts of interest with submitted work", "Allowing reviewers to plagiarise freely"], "c": ["B"], "n": "Editors run an impartial process and disclose conflicts." }, { "q": "Which right is most directly balanced by the responsibility to 'follow safety procedures and report hazards'?", "o": ["Right to privacy", "Right to recognition", "Right to fair compensation", "Right to a safe working environment"], "c": ["D"], "n": "The right to a safe workplace goes with following safety rules and reporting hazards." }, { "q": "Which right is most directly balanced by the responsibility to 'treat colleagues fairly and without bias'?", "o": ["Right to reasonable privacy", "Right to fair compensation", "Right to raise ethical concerns", "Right to fair treatment & non-discrimination"], "c": ["D"], "n": "The right to fair treatment goes with treating colleagues fairly." }, { "q": "Which right is most directly balanced by the responsibility to 'raise concerns through proper channels, not maliciously'?", "o": ["Right to reasonable privacy", "Right to fair compensation", "Right to a safe working environment", "Right to raise ethical concerns without retaliation"], "c": ["D"], "n": "The right to raise concerns goes with using proper channels, not malice." }, { "q": "Cross-border, multi-institution research raises which specific ethical question, per this module?", "o": ["Whether funding should always come from a single source", "Whose ethical standards and regulations should apply across different jurisdictions", "Whether research should exist at all", "Whether engineers should ever collaborate with scientists"], "c": ["B"], "n": "Cross-border research asks whose rules apply in each jurisdiction." }, { "q": "Why does the 'publish or perish' culture create incentives relevant to research misconduct?", "o": ["It is unrelated to research integrity", "It can pressure researchers to cut ethical corners to produce more publishable results faster", "It removes all pressure related to publishing", "It guarantees ethical research practices automatically"], "c": ["B"], "n": "\"Publish or perish\" can push researchers to cut corners." }, { "q": "When an engineer's technical concern is dismissed by an immediate manager, professional ethics calls for:", "o": ["Silent compliance with no further action", "Ignoring the concern permanently", "Immediate resignation with no escalation", "Escalation through proper internal channels rather than silently complying"], "c": ["D"], "n": "Escalate through proper channels instead of complying silently." }, { "q": "Which statement best reflects shared accountability between engineers and managers?", "o": ["Only managers are ever accountable for outcomes", "Accountability does not apply to engineering decisions", "Both engineers and managers remain accountable for outcomes; 'I was just following orders' does not fully discharge an engineer's independent duty", "Engineers are fully discharged of responsibility once a manager makes a decision"], "c": ["C"], "n": "Engineers and managers are both accountable; \"following orders\" is not enough." }, { "q": "A good organisational complaint procedure should protect the complainant primarily from:", "o": ["Filing more than one complaint", "Ever receiving a response", "Having their identity publicised", "Retaliation, while also keeping the process confidential where appropriate"], "c": ["D"], "n": "A good procedure shields complainants from retaliation and keeps confidentiality where fitting." }, { "q": "When internal complaint procedures genuinely fail or are suppressed, this module suggests that:", "o": ["The employee should fabricate evidence to be heard", "The issue should be dropped permanently", "External escalation to regulators, the press, or professional bodies becomes an ethically defensible last resort", "No further action is ever appropriate"], "c": ["C"], "n": "External escalation is a defensible last resort when internal routes fail." }, { "q": "Which best reflects the purpose of having a clear, protected channel for differing professional judgment within a regulatory body?", "o": ["To slow down all safety reviews indefinitely", "To eliminate the need for any regulation", "To ensure all staff always agree with management", "To allow genuine safety disagreements to be heard without professional retaliation"], "c": ["D"], "n": "A protected channel lets safety disagreements be heard without retaliation." }, { "q": "Which best explains why engineers are said to have a corresponding duty to act on risks they identify?", "o": ["Because managers are legally barred from being told", "Because they are paid the most in the organisation", "Because they are often the only people with the technical knowledge to recognise a risk", "Because the law requires no one else to be informed"], "c": ["C"], "n": "Engineers are often the only ones who can spot the technical risk." }, { "q": "Which is the best example of an 'obligation' as distinct from a general 'responsibility' in this module's framework?", "o": ["A personal preference with no formal basis", "An unwritten cultural custom with no enforcement", "A binding commitment from a signed employment contract requiring confidentiality", "A vague sense of wanting to do good"], "c": ["C"], "n": "A signed contract's confidentiality clause is a binding obligation." }, { "q": "Which best reflects the right to reasonable privacy at the workplace, balanced by a responsibility?", "o": ["Employees may access any colleague's personal data freely", "Employees have a right to reasonable privacy, balanced by a responsibility to respect others' privacy and confidential data", "Privacy applies only to senior management", "Privacy rights do not exist in professional settings"], "c": ["B"], "n": "Privacy is a right balanced by respecting others' privacy and data." }, { "q": "An MNC operating in multiple countries applies the same strict safety standard everywhere instead of the weakest local regulation. This is an application of:", "o": ["Ethics dumping", "Casuist Theory", "Avoiding exploitation of weaker labour/environmental laws abroad", "Ozone depletion mitigation"], "c": ["C"], "n": "One strict standard everywhere avoids exploiting weak local laws." }, { "q": "A company sourcing materials globally chooses a slightly costlier supplier because it pays fair wages to producers in a developing country. This reflects:", "o": ["Research misconduct avoidance", "Ethical sourcing in international trade", "Moral Absolutism", "Ozone depletion mitigation"], "c": ["B"], "n": "Paying fair wages is ethical sourcing." }, { "q": "Engineers designing products to meet new emission targets agreed at a UN Climate Change Conference are responding to:", "o": ["A purely local company policy with no global link", "A research misconduct case", "A virtue ethics debate unrelated to summits", "A World Summit commitment translating into technical compliance requirements"], "c": ["D"], "n": "UN summit commitments become technical compliance requirements." }, { "q": "A board fails to provide independent oversight, allowing senior management to fabricate financial results for years, as in the Satyam case. This is best classified as a failure of:", "o": ["Ozone depletion policy", "Corporate governance", "War ethics", "Bioethics"], "c": ["B"], "n": "The board failed to provide independent oversight: a governance failure." }, { "q": "A construction firm balances economic growth, social equity, and environmental protection in a new housing project. This reflects:", "o": ["Research misconduct", "Moral Absolutism", "The three pillars of sustainable development", "Casuist precedent only"], "c": ["C"], "n": "Economy, society and environment are the three pillars." }, { "q": "A national energy policy promotes both expanding electricity access and transitioning to renewable sources. This tension reflects which global issue?", "o": ["Energy concerns balancing development needs with environmental harm", "Media ethics", "Plagiarism", "War ethics"], "c": ["A"], "n": "It is the tension between development needs and environmental harm." }, { "q": "An international agreement phasing out CFCs to protect the stratospheric ozone layer is best identified as:", "o": ["The Montreal Protocol", "The Hanford Agreement", "The DC-10 Convention", "The Satyam Reform Act"], "c": ["A"], "n": "The Montreal Protocol phases out CFCs." }, { "q": "A factory invests in emission-reduction technology beyond the bare legal minimum because pollution disproportionately affects a nearby low-income community. This reflects:", "o": ["Environmental justice considerations in pollution control", "Research misconduct", "Ethical Egoism", "Plagiarism"], "c": ["A"], "n": "Extra care for a low-income community is environmental justice." }, { "q": "A company exaggerates a product's environmental benefits in its advertising without real supporting evidence. This is best classified as:", "o": ["Responsible authorship", "Greenwashing — an ethical issue in marketing", "A World Summit violation", "Ozone depletion"], "c": ["B"], "n": "Overstating green benefits is greenwashing." }, { "q": "A subcontractor in a global supply chain is found using unsafe working conditions to cut costs. This is best classified as an ethical issue in:", "o": ["War ethics", "IPR", "Manufacturing ethics", "Bioethics"], "c": ["C"], "n": "Unsafe conditions in a supply chain are a manufacturing-ethics issue." }, { "q": "A social media platform's recommendation algorithm is found to amplify misinformation for engagement. Which global ethics domain is most directly implicated?", "o": ["IPR", "Bioethics", "Ozone depletion", "Media ethics"], "c": ["D"], "n": "Amplifying misinformation is a media-ethics problem." }, { "q": "An engineer is asked to help design an autonomous weapons targeting system and must weigh the conduct rules governing armed conflict. This relates most directly to:", "o": ["IPR", "War ethics (Jus in Bello)", "Media ethics", "Bioethics"], "c": ["B"], "n": "Weapons targeting relates to war ethics (jus in bello)." }, { "q": "A biomedical engineer ensures a new gene-editing trial obtains proper informed consent from participants. This reflects:", "o": ["Media ethics", "War ethics", "Bioethics, applying the principle of autonomy", "IPR enforcement"], "c": ["C"], "n": "Informed consent in trials applies bioethics and autonomy." }, { "q": "A software engineer credits an open-source library used in their project rather than presenting it as original work. This reflects responsible practice in:", "o": ["Bioethics", "War ethics", "Ozone depletion policy", "Intellectual Property Rights (IPR)"], "c": ["D"], "n": "Crediting open-source work respects IPR." }, { "q": "A patent is filed to protect a newly invented manufacturing process, while a separate registration protects the company's brand logo. These are examples of:", "o": ["War ethics and Bioethics respectively", "Patents and Trademarks respectively, both forms of IPR", "Copyright and Trade Secret respectively", "Media ethics and Casuist Theory respectively"], "c": ["B"], "n": "Patents protect inventions; trademarks protect brands." }, { "q": "A company publicly claims strong CSR performance but its annual report lacks any specific, measurable data. Applying the evaluation approach from this module, this report should be scored as:", "o": ["Weak on specificity, since vague claims without measurable data are less credible CSR disclosure", "Strong, since any CSR mention is sufficient", "Irrelevant to corporate governance", "Automatically fraudulent with no further review needed"], "c": ["A"], "n": "Vague claims without measurable data are weak CSR disclosure." }, { "q": "A government negotiates lower tariffs for imported goods while requiring labour-standard compliance from trading partners. This reflects balancing:", "o": ["National interest with global fairness in international trade", "Plagiarism with fabrication", "War ethics with bioethics", "Ozone depletion with research misconduct"], "c": ["A"], "n": "Trade deals balance national interest with global fairness." }, { "q": "A company is criticised for relocating manufacturing to a country with weaker environmental laws purely to avoid stricter regulation at home. This is an example of:", "o": ["Responsible authorship", "Bioethics", "War ethics", "Ethics dumping in technology globalization"], "c": ["D"], "n": "Moving to dodge stricter rules is ethics dumping." }, { "q": "A journalist platform issues a correction promptly after publishing an inaccurate claim, rather than leaving it uncorrected for engagement. This reflects responsible:", "o": ["Media ethics", "IPR", "War ethics", "Bioethics"], "c": ["A"], "n": "Prompt corrections show media ethics." }, { "q": "A pharmaceutical company prices a life-saving drug far beyond the reach of patients in lower-income countries. This raises a concern primarily under:", "o": ["War ethics", "IPR registration only", "Bioethics, specifically the principle of justice in access", "Media ethics"], "c": ["C"], "n": "Pricing beyond reach raises justice in access." }, { "q": "An engineer declines to work on a dual-use technology project after concluding it is highly likely to be used for unethical purposes in conflict. This reflects engagement with:", "o": ["Bioethics", "War ethics, weighing personal/professional responsibility for technology's use", "Media ethics", "IPR"], "c": ["B"], "n": "Declining dual-use work weighs responsibility under war ethics." }, { "q": "A company voluntarily exceeds the minimum pollution-control requirement after recognising nearby residents are especially vulnerable. This reflects applying which sustainability pillar most directly?", "o": ["No pillar applies", "Economic pillar only", "Social pillar only, unrelated to environment", "Environmental pillar of sustainable development"], "c": ["D"], "n": "Protecting vulnerable residents from pollution applies the environmental pillar." }, { "q": "A board introduces an independent audit committee after a major governance failure elsewhere in the industry, to prevent a Satyam-style fraud. This reflects applying lessons in:", "o": ["Corporate governance reform", "Ozone depletion mitigation", "Bioethics", "War ethics"], "c": ["A"], "n": "An independent audit committee is governance reform." }, { "q": "A multinational firm trains all global suppliers on a single, group-wide code of conduct rather than relying on the minimum local law in each country. This best reflects:", "o": ["War ethics", "Plagiarism", "Responsible technology globalization practice", "Ethics dumping"], "c": ["C"], "n": "One group-wide code beats the minimum local law." }, { "q": "A renewable-energy startup is evaluated on whether it can scale access to electricity without worsening environmental harm. This tension is best classified under:", "o": ["Research misconduct", "IPR", "Media ethics", "Energy concerns within global sustainability ethics"], "c": ["D"], "n": "Electricity access against environmental harm is an energy concern." }, { "q": "A country argues at a World Summit for differentiated emission targets based on its stage of development. This reflects negotiation around:", "o": ["Bioethics consent rules", "Plagiarism standards", "War ethics rules of engagement", "Global fairness in addressing climate-related global issues"], "c": ["D"], "n": "Differentiated targets are about global fairness on climate." }, { "q": "A firm is found copying a competitor's patented manufacturing process without a license. This is most directly a violation of:", "o": ["Bioethics", "Intellectual Property Rights", "War ethics", "Media ethics"], "c": ["B"], "n": "Copying a patented process breaks IPR." }, { "q": "A company markets a food product as 'healthy' despite high sugar content, misleading consumer choice. This is best classified as an ethical issue in:", "o": ["War ethics", "Marketing ethics", "Bioethics", "IPR"], "c": ["B"], "n": "Calling a sugary product \"healthy\" misleads consumers: marketing ethics." }, { "q": "An oil company's environmental impact report omits known data on groundwater contamination near a refinery. This raises a concern most directly under:", "o": ["War ethics", "Pollution and corporate transparency ethics", "Bioethics consent", "IPR registration"], "c": ["B"], "n": "Omitting known contamination data is a pollution and transparency issue." }, { "q": "A device manufacturer designs a medical implant ensuring it can be safely removed and that patients fully understand associated risks before surgery. This reflects:", "o": ["Bioethics, applying autonomy and non-maleficence together", "Media ethics", "IPR enforcement", "War ethics"], "c": ["A"], "n": "Safe removal and understood risks apply autonomy and non-maleficence together." }, { "q": "Value education mainly promotes___", "o": ["Wealth", "Competition", "Consumerism", "Moral development"], "c": ["D"], "n": "Value education promotes moral development." }];
+        const $ = s => document.querySelector(s), KEY = 'peq-v1', WKEY = 'pe_mcq_wrong_v1', TK = 'peq-theme', L = 'ABCD', reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+        let S = null, view = 'home', setSel = 'all', shuf = false, theme = 'light';
+        const wide = () => matchMedia('(min-width:900px)').matches;
+        const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+        const valid0 = i => Number.isInteger(i) && i >= 0 && i < D.length;
+        function loadWrongs() {
+            try {
+                const a = JSON.parse(localStorage.getItem(WKEY));
+                if (!Array.isArray(a)) return [];
+                const s = new Set();
+                return a.filter(i => valid0(i) && !s.has(i) && s.add(i));
+            } catch (e) { return []; }
+        }
+        let wrongIds = loadWrongs();
+        function saveW() { try { localStorage.setItem(WKEY, JSON.stringify(wrongIds)) } catch (e) { } }
+        function addWrong(i) { if (!wrongIds.includes(i)) { wrongIds.push(i); saveW() } }
+        function dropWrong(i) { const n = wrongIds.filter(x => x !== i); if (n.length !== wrongIds.length) { wrongIds = n; saveW() } }
+        function clearWrongs() { wrongIds = []; saveW() }
+        try {
+            const r = JSON.parse(localStorage.getItem(KEY));
+            if (r && Array.isArray(r.order) && r.order.length) {
+                S = { mode: r.mode === 'wrong' ? 'wrong' : 'test', order: r.order.filter(valid0), pos: r.pos || 0, ans: r.ans && typeof r.ans === 'object' ? r.ans : {}, name: r.name || ('All ' + D.length) };
+                if (!S.order.length) S = null;
+            }
+        } catch (e) { S = null }
+        try { if (localStorage.getItem(TK) === 'dark') theme = 'dark' } catch (e) { }
+        function save() { if (S && S.mode !== 'read') { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) { } } }
+        function setTheme(t) { theme = t; document.documentElement.dataset.theme = t; $('#sw').setAttribute('aria-checked', t === 'dark'); try { localStorage.setItem(TK, t) } catch (e) { } }
+        $('#sw').addEventListener('click', () => setTheme(theme === 'dark' ? 'light' : 'dark'));
+        setTheme(theme);
+        /* drafting scene: a truss bridge with a dimension line */
+        (function () {
+            let s = '<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g opacity=".55">';
+            s += '<path d="M200 760H1400M300 620H1300M200 760L300 620M1400 760L1300 620"/>';
+            for (let j = 0; j <= 10; j++) { const x = 300 + 100 * j; s += `<path d="M${x} 620V760"/>`; if (j < 10) s += `<path d="M${x} 620L${x + 100} 760"/>`; s += `<circle cx="${x}" cy="620" r="5" fill="var(--bg)"/>` }
+            s += '<path d="M200 760l-34 52h68zM1400 760l-34 52h68zM90 812H1510"/>';
+            s += '<path d="M200 858H1400M200 846v24M1400 846v24"/></g><text x="800" y="836" text-anchor="middle" fill="currentColor" stroke="none" font-size="22" font-family="Barlow,Arial,sans-serif" style="paint-order:stroke;stroke:var(--bg);stroke-width:8px">span L: carry every load you can foresee</text></svg>';
+            $('#scene').innerHTML = s
+        })();
+        const label = k => k === 'all' ? 'All ' + D.length : (k * 50 + 1) + ' to ' + Math.min(D.length, k * 50 + 50);
+        function stats() { let c = 0, a = 0; if (S) for (const i of S.order) { const x = S.ans[i]; if (x) { a++; if (D[i].c.includes(x)) c++ } } return { c, a, n: S ? S.order.length : 0 } }
+        function head() {
+            const fb = $('#bFin');
+            if (S && S.mode === 'read') {
+                const n = S.order.length;
+                $('#score').textContent = `Read · ${n}`;
+                $('#pb').style.width = (wide() ? 100 : (n ? (S.pos + 1) / n * 100 : 0)) + '%';
+                if (fb) fb.textContent = 'Take test';
+                return;
+            }
+            const t = stats(); $('#score').textContent = t.c + ' / ' + t.a; $('#pb').style.width = (t.n ? t.a / t.n * 100 : 0) + '%';
+            if (fb) fb.textContent = 'Finish';
+        }
+        function show(v) {
+            view = v; document.body.dataset.v = v; document.body.classList.remove('pn'); const m = $('#main'); m.style.animation = 'none'; m.offsetHeight; m.style.animation = '';
+            if (v === 'home') home(); else if (v === 'quiz') quiz(); else result();
+            head(); window.scrollTo(0, 0)
+        }
+        function home() {
+            if (S && S.mode === 'read') {
+                S = null;
+                try {
+                    const r = JSON.parse(localStorage.getItem(KEY));
+                    if (r && Array.isArray(r.order) && r.order.length) {
+                        S = { mode: r.mode === 'wrong' ? 'wrong' : 'test', order: r.order.filter(valid0), pos: r.pos || 0, ans: r.ans && typeof r.ans === 'object' ? r.ans : {}, name: r.name || ('All ' + D.length) };
+                        if (!S.order.length) S = null;
+                    }
+                } catch (e) { S = null }
+            }
+            const live = S && S.mode !== 'read', t = live ? stats() : { c: 0, a: 0, n: 0 }, r = live && t.a > 0;
+            const wc = wrongIds.length;
+            let h = '<div class="home"><h1>Professional Ethics</h1><p>' + D.length + ' questions, each with the reasoning behind the answer.</p>';
+            h += `<div class="home-acts"><button class="btn big" id="bRead" data-act="read">Read answers</button><button class="btn pri big" data-act="start">Take test</button><button class="btn big" id="bWrong" data-act="wrong"${wc ? '' : ' disabled'}>${wc ? `Test wrong answers (${wc})` : 'Test wrong answers'}</button></div>`;
+            h += `<p class="home-hint" id="hHint">${wc ? `${wc} wrong ${wc === 1 ? 'answer' : 'answers'} saved — re-test them until you get all right.` : 'Test wrong answers unlocks automatically after you miss any question in a test.'}</p>`;
+            if (r) h += `<div class="resume"><b>Resume: ${esc(S.name)}</b><br>${t.a} of ${t.n} answered, ${t.c} correct<div><button class="btn pri" data-act="cont">Continue</button><button class="btn" data-act="res">See results</button></div></div>`;
+            h += '<details><summary>Choose a set or shuffle</summary><div class="chips">';
+            const sets = ['all']; for (let k = 0; k < Math.ceil(D.length / 50); k++)sets.push(k);
+            for (const k of sets) h += `<button class="chip" data-act="chip" data-v="${k}" aria-pressed="${k === setSel}">${label(k)}</button>`;
+            h += `</div><label class="ck"><input type="checkbox" id="shuf" ${shuf ? 'checked' : ''}> Shuffle the question order</label></details></div>`;
+            $('#main').innerHTML = h
+        }
+        function startRead() {
+            S = { mode: 'read', order: D.map((_, i) => i), pos: 0, ans: {}, name: 'Read all ' + D.length };
+            show('quiz');
+        }
+        function start() {
+            if (setSel === 'all') clearWrongs();
+            let idx = D.map((_, i) => i); if (setSel !== 'all') idx = idx.slice(setSel * 50, setSel * 50 + 50);
+            if (shuf) for (let i = idx.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [idx[i], idx[j]] = [idx[j], idx[i]] }
+            S = { mode: 'test', order: idx, pos: 0, ans: {}, name: label(setSel) + (shuf ? ' (shuffled)' : '') }; save(); show('quiz')
+        }
+        function startFullAgain() {
+            setSel = 'all'; clearWrongs();
+            let idx = D.map((_, i) => i);
+            if (shuf) for (let i = idx.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [idx[i], idx[j]] = [idx[j], idx[i]] }
+            S = { mode: 'test', order: idx, pos: 0, ans: {}, name: label('all') + (shuf ? ' (shuffled)' : '') }; save(); show('quiz')
+        }
+        function startWrongTest() {
+            if (!wrongIds.length) return;
+            const idx = wrongIds.slice();
+            S = { mode: 'wrong', order: idx, pos: 0, ans: {}, name: `Wrong answers (${idx.length})` }; save(); show('quiz')
+        }
+        function card(k, fresh) {
+            const i = S.order[k], d = D[i], isR = S.mode === 'read', a = isR ? null : S.ans[i];
+            let h = `<article class="card${(isR || a) ? ' done' : ''}" id="c${k}" data-k="${k}"><h2 class="qt"><span class="qn">${k + 1}</span><span>${esc(d.q)}</span></h2><div class="opts">`;
+            d.o.forEach((t, n) => {
+                const l = L[n]; let c = 'opt';
+                if (isR) { c += d.c.includes(l) ? ' ok' : ' dim' }
+                else if (a) { if (d.c.includes(l)) c += ' ok'; else if (l === a) c += ' bad' + (fresh ? ' shake' : ''); else c += ' dim' }
+                h += `<button class="${c}" ${(isR || a) ? 'disabled' : 'data-act="opt"'} data-l="${l}"><span class="lt">${l}</span><span>${esc(t)}</span></button>`
+            });
+            h += '</div>';
+            if (isR || a) {
+                const ok = isR || d.c.includes(a), ansTxt = d.c.map(cl => `${cl}. ${esc(d.o[L.indexOf(cl)])}`).join(' / ');
+                h += `<div class="note${ok ? '' : ' bad'}"><p><b>${isR ? 'Answer &amp; reasoning' : (ok ? 'Correct' : 'Not quite')}</b></p><p>Answer: ${ansTxt}</p>${(!isR && !ok) ? `<p>You chose ${a}. ${esc(d.o[L.indexOf(a)])}</p>` : ''}<p>${esc(d.n)}</p></div>`
+            }
+            return h + '</article>'
+        }
+        function quiz() {
+            const n = S.order.length, isR = S.mode === 'read'; let h = '';
+            if (wide()) { for (let k = 0; k < n; k++)h += card(k); h += `<div class="end"><button class="btn pri big" data-act="fin">${isR ? 'Take test' : 'Finish and see marks'}</button></div>` }
+            else { const k = S.pos; h = card(k) + `<div class="nav"><button class="btn" data-act="prev" ${k ? '' : 'disabled'}>Previous</button><span>${k + 1} of ${n}</span>${k < n - 1 ? '<button class="btn pri" data-act="next">Next</button>' : `<button class="btn pri" data-act="fin">${isR ? 'Take test' : 'Finish'}</button>`}</div>` }
+            $('#main').innerHTML = h; head(); if (wide() && S.pos > 0) document.getElementById('c' + S.pos).scrollIntoView()
+        }
+        function answer(k, l) {
+            if (!S || S.mode === 'read') return;
+            const i = S.order[k]; if (S.ans[i]) return; S.ans[i] = l; S.pos = k;
+            if (D[i].c.includes(l)) dropWrong(i); else addWrong(i);
+            save();
+            const el = document.getElementById('c' + k); if (el) el.outerHTML = card(k, true); head(); grid()
+        }
+        function grid() {
+            if (!S) return;
+            const isR = S.mode === 'read';
+            let h = '';
+            S.order.forEach((i, k) => { const a = isR ? null : S.ans[i]; h += `<button data-act="jump" data-k="${k}" class="${a ? (D[i].c.includes(a) ? 'ok' : 'bad') : ''}${k === S.pos ? ' cur' : ''}" aria-label="Question ${k + 1}">${k + 1}</button>` });
+            $('#grid').innerHTML = h
+        }
+        function jump(k) { S.pos = k; save(); document.body.classList.remove('pn'); if (view !== 'quiz') show('quiz'); else if (wide()) document.getElementById('c' + k).scrollIntoView(); else quiz() }
+        function result() {
+            const t = stats(), n = t.n, w = t.a - t.c, sk = n - t.a, p = n ? Math.round(t.c / n * 100) : 0, wc = wrongIds.length;
+            let msg = p >= 85 ? 'Strong command of the material.' : p >= 70 ? 'Good work — test your wrong answers again to lock them in.' : p >= 50 ? 'Good foundation — test your wrong answers again to raise your score.' : 'A fair start — review below and test your wrong answers again.';
+            if (wc === 0 && p === 100) msg = S.mode === 'wrong' ? 'All wrong answers cleared! Take the full test again or return to the menu.' : 'Perfect score! Zero wrong answers.';
+            const miss = S.order.filter(i => !S.ans[i] || !D[i].c.includes(S.ans[i]));
+            let acts = '';
+            if (wc) acts += `<button class="btn ${sk ? '' : 'pri'}" data-act="wrong">Test wrong answers (${wc})</button>`;
+            if (sk) acts += '<button class="btn pri" data-act="contq">Continue test</button>';
+            acts += `<button class="btn ${(!wc && !sk) ? 'pri' : ''}" data-act="full">Take full test again</button>`;
+            acts += '<button class="btn" data-act="read">Read answers</button>';
+            acts += '<button class="btn" data-act="menu">Menu</button>';
+            let h = `<div class="res"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="rg" cx="60" cy="60" r="54" fill="none" stroke="var(--acc)" stroke-width="9" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3"/></svg><b id="pc">0%</b></div><h1>${t.c} out of ${n} marks</h1><p>${msg}</p>
+ <div class="counts"><div><b>${t.c}</b><span>Correct</span></div><div><b>${w}</b><span>Wrong</span></div><div><b>${sk}</b><span>Skipped</span></div><div><b>${n}</b><span>Total</span></div></div>
+ <div class="acts">${acts}</div></div>`;
+            if (miss.length) { h += '<div class="rv"><h2>Missed questions</h2>'; miss.forEach(i => { const d = D[i], a = S.ans[i], ansTxt = d.c.map(cl => `${cl}. ${esc(d.o[L.indexOf(cl)])}`).join(' / '); h += `<article class="card"><h3 class="qt"><span class="qn">${i + 1}</span><span>${esc(d.q)}</span></h3><div class="note"><p>Answer: ${ansTxt}</p>${a ? `<p>You chose ${a}. ${esc(d.o[L.indexOf(a)])}</p>` : '<p>Skipped</p>'}<p>${esc(d.n)}</p></div></article>` }); h += '</div>' }
+            $('#main').innerHTML = h;
+            const C = 339.3, T = reduce ? 0 : 1400, t0 = performance.now(); (function f(now) { const q = T ? Math.min(1, (now - t0) / T) : 1, v = p * q; const rg = $('#rg'), pc = $('#pc'); if (!rg || view !== 'result') return; rg.style.strokeDashoffset = C * (1 - v / 100); pc.textContent = Math.round(v) + '%'; if (q < 1) requestAnimationFrame(f) })(t0)
+        }
+        function go(act, b, e) {
+            switch (act) {
+                case 'read': startRead(); break;
+                case 'start': start(); break;
+                case 'wrong': startWrongTest(); break;
+                case 'full': startFullAgain(); break;
+                case 'chip': setSel = b.dataset.v === 'all' ? 'all' : +b.dataset.v; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b)); break;
+                case 'cont': if (S) show('quiz'); break;
+                case 'res': if (S) show('result'); break;
+                case 'fin': if (S && S.mode === 'read') startFullAgain(); else if (S) show('result'); break;
+                case 'menu': show('home'); break;
+                case 'qs': if (S) { grid(); document.body.classList.add('pn') } break;
+                case 'close': document.body.classList.remove('pn'); break;
+                case 'jump': jump(+b.dataset.k); break;
+                case 'opt': answer(+b.closest('.card').dataset.k, b.dataset.l); break;
+                case 'prev': if (S && S.pos > 0) { S.pos--; save(); quiz(); window.scrollTo(0, 0) } break;
+                case 'next': if (S && S.pos < S.order.length - 1) { S.pos++; save(); quiz(); window.scrollTo(0, 0) } break;
+                case 'contq': { if (S) { const k = S.order.findIndex(i => !S.ans[i]); S.pos = Math.max(0, k); save(); show('quiz'); if (wide()) document.getElementById('c' + S.pos).scrollIntoView() } break }
+            }
+        }
+        document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b || b.disabled) return; if (b.classList.contains('ov') && e.target !== b) return; go(b.dataset.act, b, e) });
+        document.addEventListener('change', e => { if (e.target.id === 'shuf') shuf = e.target.checked });
+        document.addEventListener('keydown', e => {
+            if (view !== 'quiz' || wide() || !S || e.ctrlKey || e.metaKey || e.altKey) return;
+            const k = e.key.toUpperCase();
+            if (S.mode !== 'read') {
+                if ('ABCD'.includes(k) && k.length === 1) { answer(S.pos, k); return }
+                if ('1234'.includes(e.key) && e.key.length === 1) { answer(S.pos, L[+e.key - 1]); return }
+            }
+            if (e.key === 'ArrowRight') go('next');
+            else if (e.key === 'ArrowLeft') go('prev');
+            else if (e.key === 'Escape') document.body.classList.remove('pn');
+        });
+        matchMedia('(min-width:900px)').addEventListener('change', () => { if (view === 'quiz') quiz() });
+        show('home');
+    </script>
+</body>
+
+</html>

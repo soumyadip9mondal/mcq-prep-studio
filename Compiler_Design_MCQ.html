@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compiler Design — MCQ Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8f5ee;          --bg2: #e7f6f5;
+  --surf: #ffffff;        --surf2: #f1f7f7;
+  --ink: #102a30;         --mut: #4b696e;
+  --line: #d4e6e4;        --line-strong: #9cc7c4;
+  --acc: #137479;         --acc-hover: #0e5c60;
+  --acc2: #e3f5f4;        --btn-ink: #ffffff;
+  --ok: #197c54;          --okbg: #eaf8f1;        --ok-line: #8fd4b2;
+  --bad: #c43f37;         --badbg: #fdf1ef;       --bad-line: #eba9a3;
+  --badge-fb-ink: #ffffff;
+  --prog: linear-gradient(90deg, #4ecfd3, var(--acc));
+  --bar-bg: rgba(255, 255, 255, 0.84);
+  --resume-bg: rgba(255, 255, 255, 0.78);
+  --overlay: rgba(16, 42, 48, 0.36);
+  --shadow-sm: 0 1px 2px rgba(16, 42, 48, 0.05);
+  --shadow-md: 0 10px 30px -14px rgba(16, 42, 48, 0.14);
+  --r1: #c2eaeb; --r2: #92d4d8; --r3: #5fb4ba; --r4: #30878e; --r5: #17545b;
+  --fog: #effbfb; --fogo: .65; --sun: #fffef2;
+  --sky1: #a4e3e6; --sky2: #effbfb;
+  --grain-op: .045; --grain-blend: multiply;
+}
+
+[data-theme="dark"] {
+  --bg: #080b0e;          --bg2: #0d1318;
+  --surf: #12171d;        --surf2: #192028;
+  --ink: #f1f5f7;         --mut: #95a4b0;
+  --line: #232c36;        --line-strong: #394857;
+  --acc: #5cd3d6;         --acc-hover: #7fe0e2;
+  --acc2: #15282c;        --btn-ink: #07191b;
+  --ok: #38d682;          --okbg: #0b2417;        --ok-line: #1d5c3b;
+  --bad: #ff6b66;         --badbg: #291213;       --bad-line: #6b2627;
+  --badge-fb-ink: #07191b;
+  --prog: #5cd3d6;
+  --bar-bg: rgba(18, 23, 29, 0.84);
+  --resume-bg: rgba(18, 23, 29, 0.78);
+  --overlay: rgba(0, 0, 0, 0.68);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 36px -14px rgba(0, 0, 0, 0.6);
+  --r1: #232e37; --r2: #1b242c; --r3: #141c23; --r4: #0e1419; --r5: #080b0e;
+  --fog: #94d2d6; --fogo: .08; --sun: #dff5f6;
+  --sky1: #070a0d; --sky2: #111920;
+  --grain-op: .04; --grain-blend: screen;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 52%, var(--bg) 100%);
+  color: var(--ink);
+  font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: transparent;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: var(--grain-op);
+  mix-blend-mode: var(--grain-blend);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.8s ease;
+}
+
+body[data-v="quiz"] .scene,
+body[data-v="result"] .scene {
+  opacity: 0.12;
+}
+
+.scene svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Sticky Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+body[data-v="home"] .topbar {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+
+.topbar-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+body[data-v="home"] .topbar-left {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.brand {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand:hover {
+  color: var(--acc);
+}
+
+.score-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--surf2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body[data-v="home"] .nav-actions,
+body[data-v="home"] .score-pill {
+  display: none;
+}
+
+body[data-v="result"] #btnQuestions,
+body[data-v="result"] #btnFinish {
+  display: none;
+}
+
+.ghost-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  white-space: nowrap;
+}
+
+.ghost-btn:hover {
+  background: var(--acc2);
+  border-color: var(--line-strong);
+}
+
+/* Theme Switch */
+.theme-switch {
+  appearance: none;
+  position: relative;
+  width: 56px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--surf2);
+  border: 1px solid var(--line-strong);
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7px;
+  color: var(--mut);
+  flex-shrink: 0;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.theme-switch:hover {
+  border-color: var(--acc);
+}
+
+.theme-switch svg {
+  width: 14px;
+  height: 14px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.theme-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--acc);
+  transition: transform 0.3s ease, background 0.25s ease;
+}
+
+[data-theme="dark"] .theme-knob {
+  transform: translateX(24px);
+}
+
+/* Integrated Progress Bar */
+.prog-track {
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  overflow: hidden;
+}
+
+body[data-v="home"] .prog-track,
+body[data-v="result"] .prog-track {
+  display: none;
+}
+
+.prog-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--prog);
+  transition: width 0.5s ease;
+}
+
+/* Views */
+.shell {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 20px 64px;
+}
+
+.view {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.view.active {
+  display: block;
+  opacity: 1;
+}
+
+/* Home View */
+.hero {
+  max-width: 560px;
+  padding-top: clamp(44px, 11vh, 108px);
+}
+
+.hero-title {
+  margin: 0 0 18px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(44px, 7.5vw, 76px);
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.hero-sub {
+  margin: 0 0 32px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink);
+  opacity: 0.84;
+}
+
+.resume-card {
+  margin-bottom: 20px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--resume-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+}
+
+.resume-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.resume-meta {
+  color: var(--mut);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-prog {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surf2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.mini-prog-fill {
+  height: 100%;
+  background: var(--prog);
+  border-radius: 999px;
+}
+
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.primary-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 12px;
+  border: none;
+  background: var(--acc);
+  color: var(--btn-ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.25s ease;
+}
+
+.primary-btn:hover {
+  background: var(--acc-hover);
+}
+
+.secondary-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surf);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.secondary-btn:hover {
+  background: var(--acc2);
+  border-color: var(--acc);
+}
+
+.options-disclosure {
+  margin-top: 22px;
+}
+
+.options-disclosure summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mut);
+  cursor: pointer;
+  padding: 6px 2px;
+  user-select: none;
+}
+
+.options-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.options-disclosure summary:hover {
+  color: var(--ink);
+}
+
+.options-disclosure summary svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.options-disclosure[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.set-panel {
+  margin-top: 12px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--surf);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+}
+
+.set-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mut);
+  margin-bottom: 10px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.set-chip {
+  appearance: none;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surf2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.set-chip:hover {
+  border-color: var(--line-strong);
+  background: var(--acc2);
+}
+
+.set-chip.active {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--btn-ink);
+}
+
+.shuffle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.shuffle-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--acc);
+  cursor: pointer;
+}
+
+/* Quiz View & Cards */
+.quiz-wrap {
+  padding-top: 28px;
+}
+
+.cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.q-card {
+  background: var(--surf);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+  scroll-margin-top: 84px;
+}
+
+.q-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.q-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+
+.verdict-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.verdict-pill.ok {
+  background: var(--okbg);
+  color: var(--ok);
+  border: 1px solid var(--ok-line);
+}
+
+.verdict-pill.bad {
+  background: var(--badbg);
+  color: var(--bad);
+  border: 1px solid var(--bad-line);
+}
+
+.q-stem {
+  margin: 0 0 20px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--surf2);
+  border: 1px solid var(--line);
+  color: inherit;
+}
+
+.opts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .opts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.opt-tile {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 58px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surf);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.opt-tile:not(:disabled):hover {
+  background: var(--acc2);
+  border-color: var(--line-strong);
+}
+
+.opt-tile:disabled {
+  cursor: default;
+}
+
+.opt-badge {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--surf2);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.opt-text {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.opt-tile.is-dim {
+  opacity: 0.48;
+}
+
+.opt-tile.is-correct {
+  opacity: 1;
+  background: var(--okbg);
+  border-color: var(--ok);
+}
+
+.opt-tile.is-correct .opt-badge {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: var(--badge-fb-ink);
+}
+
+.opt-tile.is-wrong {
+  opacity: 1;
+  background: var(--badbg);
+  border-color: var(--bad);
+  animation: wrongShake 0.4s ease;
+}
+
+.opt-tile.is-wrong .opt-badge {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: var(--badge-fb-ink);
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-5px); }
+  48% { transform: translateX(5px); }
+  74% { transform: translateX(-3px); }
+}
+
+.note-box {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.note-box.ok {
+  background: var(--okbg);
+  border: 1px solid var(--ok-line);
+  border-left: 4px solid var(--ok);
+}
+
+.note-box.bad {
+  background: var(--badbg);
+  border: 1px solid var(--bad-line);
+  border-left: 4px solid var(--bad);
+}
+
+.note-head {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.note-head.ok {
+  color: var(--ok);
+}
+
+.note-head.bad {
+  color: var(--bad);
+}
+
+.note-ans {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.note-body {
+  margin: 0;
+  color: var(--ink);
+}
+
+.mobile-pager {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pager-pos {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+
+.desktop-finish-wrap {
+  margin-top: 28px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Result View */
+.result-wrap {
+  padding-top: 28px;
+}
+
+.result-card {
+  background: var(--surf);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 36px 28px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.ring-box {
+  position: relative;
+  width: 164px;
+  height: 164px;
+  margin: 0 auto 20px;
+}
+
+.ring-box svg {
+  width: 164px;
+  height: 164px;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: var(--surf2);
+  stroke-width: 12;
+}
+
+.ring-fg {
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
+  font-size: 38px;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.marks-title {
+  margin: 0 0 8px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.band-line {
+  margin: 0 auto 28px;
+  max-width: 460px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--mut);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+@media (min-width: 640px) {
+  .stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stat-tile {
+  padding: 16px 12px;
+  border-radius: 12px;
+  background: var(--surf2);
+  border: 1px solid var(--line);
+}
+
+.stat-val {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.stat-tile.ok .stat-val {
+  color: var(--ok);
+}
+
+.stat-tile.bad .stat-val {
+  color: var(--bad);
+}
+
+.stat-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.missed-section {
+  margin-top: 32px;
+}
+
+.missed-heading {
+  margin: 0 0 16px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.missed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.missed-card {
+  background: var(--surf);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.missed-qnum {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 6px;
+}
+
+.missed-stem {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.missed-row {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+
+.missed-row.ok {
+  background: var(--okbg);
+  border: 1px solid var(--ok-line);
+  color: var(--ink);
+}
+
+.missed-row.bad {
+  background: var(--badbg);
+  border: 1px solid var(--bad-line);
+  color: var(--ink);
+}
+
+.missed-note {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--mut);
+}
+
+/* Questions Drawer */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--overlay);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.drawer-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  width: min(360px, 92vw);
+  background: var(--surf);
+  border-left: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s ease;
+}
+
+.drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-head {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.drawer-title {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.drawer-legend {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.leg-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.leg-dot.ok {
+  background: var(--ok);
+}
+
+.leg-dot.bad {
+  background: var(--bad);
+}
+
+.leg-dot.cur {
+  border: 2px solid var(--acc);
+  background: transparent;
+}
+
+.drawer-grid {
+  padding: 18px 20px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  align-content: start;
+}
+
+.q-tile {
+  appearance: none;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surf2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.q-tile:hover {
+  border-color: var(--acc);
+}
+
+.q-tile.ok {
+  background: var(--okbg);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.q-tile.bad {
+  background: var(--badbg);
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.q-tile.cur {
+  outline: 2px solid var(--acc);
+  outline-offset: 1px;
+}
+
+/* Phone Responsive Adjustments */
+@media (max-width: 640px) {
+  .topbar-inner {
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 8px;
+  }
+
+  .topbar-left {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .topbar-right {
+    display: contents;
+  }
+
+  .theme-switch {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .nav-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  body[data-v="quiz"] .topbar-left .score-pill {
+    display: none;
+  }
+
+  .mobile-score-slot {
+    display: inline-flex;
+  }
+
+  .ghost-btn {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .shell {
+    padding: 0 14px 48px;
+  }
+
+  .primary-btn {
+    width: 100%;
+  }
+
+  .q-card {
+    padding: 18px;
+  }
+
+  .q-stem {
+    font-size: 17px;
+  }
+
+  .result-card {
+    padding: 28px 18px;
+  }
+}
+
+@media (min-width: 641px) {
+  .mobile-score-slot {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Simple Flow Controls */
+.hero {
+  max-width: 720px;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.action-sec {
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.secondary-btn:disabled,
+.primary-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.secondary-btn:disabled:hover {
+  background: var(--surf);
+  border-color: var(--line-strong);
+}
+
+.primary-btn:disabled:hover {
+  background: var(--acc);
+}
+
+.home-hint {
+  margin: 0 0 22px;
+  font-size: 13.5px;
+  color: var(--mut);
+  min-height: 20px;
+}
+
+@media (max-width: 560px) {
+  .home-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .home-actions button {
+    width: 100%;
+  }
+}
+
+</style>
+</head>
+<body data-v="home">
+
+<div class="scene" id="scene" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <button type="button" class="brand" id="brandBtn">Compiler Design</button>
+      <span class="score-pill" id="desktopScore">0 / 0</span>
+    </div>
+    <div class="topbar-right">
+      <div class="nav-actions">
+        <span class="score-pill mobile-score-slot" id="mobileScore">0 / 0</span>
+        <button type="button" class="ghost-btn" id="btnQuestions">Questions</button>
+        <button type="button" class="ghost-btn" id="btnFinish">Finish</button>
+        <button type="button" class="ghost-btn" id="btnMenu">Menu</button>
+      </div>
+      <button type="button" class="theme-switch" id="themeSwitch" role="switch" aria-checked="false" aria-label="Toggle dark theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+        <span class="theme-knob"></span>
+      </button>
+    </div>
+  </div>
+  <div class="prog-track">
+    <div class="prog-fill" id="progFill"></div>
+  </div>
+</header>
+
+<main class="shell">
+  <!-- Home View -->
+  <section class="view active" id="viewHome" aria-labelledby="heroHeading">
+    <div class="hero">
+      <h1 class="hero-title" id="heroHeading">Compiler Design</h1>
+      <p class="hero-sub">155 questions, each with the reasoning behind the answer.</p>
+
+      <div class="home-actions">
+        <button type="button" class="secondary-btn action-sec" id="btnRead">Read answers</button>
+        <button type="button" class="primary-btn" id="btnStart">Take test</button>
+        <button type="button" class="secondary-btn action-sec" id="btnWrong" disabled>Test wrong answers</button>
+      </div>
+      <p class="home-hint" id="homeHint"></p>
+
+      <div class="resume-card" id="resumeCard" hidden>
+        <div class="resume-top">
+          <span id="resumeSetLabel">All 155</span>
+          <span class="resume-meta" id="resumeStats">0 of 155 answered, 0 correct</span>
+        </div>
+        <div class="mini-prog">
+          <div class="mini-prog-fill" id="resumeBar"></div>
+        </div>
+        <div class="resume-actions">
+          <button type="button" class="primary-btn" id="btnResumeContinue" style="min-height:44px;padding:0 20px;font-size:14px;">Continue</button>
+          <button type="button" class="secondary-btn" id="btnResumeResults">See results</button>
+        </div>
+      </div>
+
+
+      <details class="options-disclosure">
+        <summary>
+          <span>Choose a set or shuffle</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="set-panel">
+          <span class="set-label">Question set</span>
+          <div class="chip-row" id="setChips"></div>
+          <label class="shuffle-row">
+            <input type="checkbox" id="chkShuffle">
+            <span>Shuffle the question order</span>
+          </label>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Quiz View -->
+  <section class="view" id="viewQuiz" aria-label="Quiz questions">
+    <div class="quiz-wrap">
+      <div class="cards-stack" id="cardsHost"></div>
+      <div class="mobile-pager" id="mobilePager" hidden>
+        <button type="button" class="secondary-btn" id="btnPrev">Previous</button>
+        <span class="pager-pos" id="pagerPos">1 / 155</span>
+        <button type="button" class="primary-btn" id="btnNext" style="min-height:44px;padding:0 20px;font-size:14px;">Next</button>
+      </div>
+      <div class="desktop-finish-wrap" id="desktopFinishWrap">
+        <button type="button" class="primary-btn" id="btnFinishBottom">Finish and see marks</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result View -->
+  <section class="view" id="viewResult" aria-label="Quiz results">
+    <div class="result-wrap">
+      <div class="result-card">
+        <div class="ring-box">
+          <svg viewBox="0 0 164 164" aria-hidden="true">
+            <circle class="ring-bg" cx="82" cy="82" r="70"></circle>
+            <circle class="ring-fg" id="scoreRing" cx="82" cy="82" r="70" stroke-dasharray="439.82" stroke-dashoffset="439.82"></circle>
+          </svg>
+          <div class="ring-label" id="ringPct">0%</div>
+        </div>
+        <h2 class="marks-title" id="marksTitle">0 out of 155 marks</h2>
+        <p class="band-line" id="bandLine"></p>
+        <div class="stat-grid">
+          <div class="stat-tile ok">
+            <div class="stat-val" id="statCorrect">0</div>
+            <div class="stat-name">Correct</div>
+          </div>
+          <div class="stat-tile bad">
+            <div class="stat-val" id="statWrong">0</div>
+            <div class="stat-name">Wrong</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val" id="statSkipped">0</div>
+            <div class="stat-name">Skipped</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val" id="statTotal">0</div>
+            <div class="stat-name">Total</div>
+          </div>
+        </div>
+        <div class="result-actions" id="resultActions"></div>
+      </div>
+
+      <div class="missed-section" id="missedSection" hidden>
+        <h3 class="missed-heading">Review missed questions</h3>
+        <div class="missed-list" id="missedList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Questions Drawer -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer" aria-label="Questions navigator" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 class="drawer-title">Questions</h2>
+    <button type="button" class="ghost-btn" id="btnCloseDrawer">Close</button>
+  </div>
+  <div class="drawer-legend">
+    <span class="leg-item"><span class="leg-dot ok"></span>Correct</span>
+    <span class="leg-item"><span class="leg-dot bad"></span>Wrong</span>
+    <span class="leg-item"><span class="leg-dot cur"></span>Current</span>
+  </div>
+  <div class="drawer-grid" id="drawerGrid"></div>
+</aside>
+
+<script>
+const QUESTIONS = [{"q": "Select the pairs of regular expressions that are equivalent?", "o": ["`1(01)*` and `(10)*1`", "`x(xx)*` and `(xx)*x`", "`x+` and `x*x+`", "All of the mentioned"], "c": ["D"], "n": "Each pair denotes the exact same regular language (odd/alternating sequences and positive closure `x⁺ = x*x⁺`), so all three pairs are equivalent."}, {"q": "Identify the string that is NOT generated by the grammar `S → SaSbS | ε`.", "o": ["`aabb`", "`abab`", "`aabaab`", "`aaabbb`"], "c": ["C"], "n": "Treating `a` as `(` and `b` as `)`, the grammar generates only balanced strings with equal counts of `a` and `b`; `aabaab` has four `a`'s and two `b`'s, so it cannot be derived."}, {"q": "A cross-compiler is a compiler that describes:", "o": ["Which is written in a different language from the source language", "That generates object code for the machine it is running on", "Which is written in the same language as the source language", "That runs on one machine but produces object code for another machine"], "c": ["D"], "n": "By definition, a cross-compiler executes on one host platform while emitting executable object code for a different target architecture."}, {"q": "Identify the correct lexemes:", "o": ["Identifiers", "Constants", "Keywords", "All of the mentioned"], "c": ["D"], "n": "Identifiers, constants, and keywords are all source character sequences matched by token patterns, making each of them a valid lexeme."}, {"q": "The lexical analyzer takes ____ as input and produces a stream of ____ as output.", "o": ["Source program, tokens", "Token, source program", "Either of the two", "None of the mentioned"], "c": ["A"], "n": "The lexical analyzer (scanner) reads raw source program characters and emits a sequence of categorized tokens for the parser."}, {"q": "The system program that brings together separately compiled modules of a program into a form suitable for execution is the:", "o": ["Assembler", "Linking loader", "Cross compiler", "None of the mentioned"], "c": ["B"], "n": "A linking loader resolves external symbols across separately compiled object modules, relocates addresses, and loads the combined program into memory."}, {"q": "Identify the regular expression that denotes a language of strings of even length over `{0, 1}`.", "o": ["`1 + 0(1 + 0)*`", "`(0 + 1)(1 + 0)*`", "`(1 + 0)`", "`(00 + 0111 + 10)*`"], "c": ["D"], "n": "Only `(00 + 0111 + 10)*` is built exclusively from even-length blocks (lengths 2 and 4), though it omits strings like `01` and `11` compared to `((0 + 1)(0 + 1))*`; it is the only defensible option."}, {"q": "Identify the regular expression for all strings of `0`s and `1`s with no two consecutive `0`s.", "o": ["`(0 + 1)`", "`(0 + 1)*`", "`(0 + ε)(1 + 10)*`", "`(0 + 1)*011`"], "c": ["C"], "n": "Every `0` inside `(1 + 10)*` is preceded by a `1`, and `(0 + ε)` allows at most one leading `0`, guaranteeing `00` never appears."}, {"q": "Select the string that does NOT belong to `R = (ab + abb)*bbab`.", "o": ["`ababbbbab`", "`abbbab`", "`ababbabbbab`", "`abababab`"], "c": ["D"], "n": "Every string in `(ab + abb)*bbab` must end with the suffix `bbab`, whereas `abababab` ends with `abab`."}, {"q": "Identify the string generated by `S → aS | bA`, `A → d | ccA`.", "o": ["`aabccd`", "`adabcca`", "`abcca`", "`abababd`"], "c": ["A"], "n": "Applying `S ⇒ aS ⇒ aaS ⇒ aabA ⇒ aabccA ⇒ aabccd` derives `aabccd`; every valid string must end with a single `d`."}, {"q": "For the grammar `S → AA`, `A → aa`, `A → bb`, select the language generated.", "o": ["`L = {aaaa, aabb, bbaa, bbbb}`", "`L = {abab, abaa, aaab, baaa}`", "`L = {aaab, baba, bbaa, bbbb}`", "`L = {aaaa, abab, bbaa, aaab}`"], "c": ["A"], "n": "Each `A` independently expands to `aa` or `bb`, yielding all `2 × 2 = 4` combinations: `{aaaa, aabb, bbaa, bbbb}`."}, {"q": "The basic limitation of a finite state machine is:", "o": ["It cannot remember arbitrarily large amount of information", "It cannot remember state transitions", "It cannot remember grammar for a language", "It cannot remember language generated from a grammar"], "c": ["A"], "n": "With a fixed, finite number of states, an FSM has bounded memory and cannot count or store arbitrarily long input histories such as `aⁿbⁿ`."}, {"q": "Select the true statement regarding a dead state.", "o": ["It cannot be reached anytime", "There is no necessity of the state", "If control enters, there is no way to come out of the state", "If control enters, the FA dies"], "c": ["C"], "n": "A dead (trap) state is a non-accepting state whose outgoing transitions all loop back to itself, so computation cannot leave it once entered."}, {"q": "Select the type of string accepted by the following finite automaton.", "o": ["All string", "Null string", "No string", "None of the mentioned"], "c": ["B"], "n": "As per the sheet's key (the automaton diagram is omitted from the source PDF, so the original bank key is retained)."}, {"q": "Select the wrong statement.", "o": ["The languages accepted by finite automata are the languages denoted by regular expressions", "Every DFA has a regular expression denoting its language", "For a regular expression r, there does not exist an NDFA with L(r) that accepts it", "None of the mentioned"], "c": ["C"], "n": "By Kleene's theorem, every regular expression `r` can be converted via Thompson's construction into an NFA accepting `L(r)`, making statement (C) false."}, {"q": "Lexical analysis for a modern language such as Java needs the power of which machine model (necessary and sufficient)?", "o": ["Finite state automata", "Deterministic pushdown automata", "Non-deterministic pushdown automata", "Turing machine"], "c": ["A"], "n": "Programming language tokens (identifiers, literals, keywords, operators) form regular languages, so finite state automata are both necessary and sufficient."}, {"q": "`S → aSa | bSb | a | b`. The language generated is:", "o": ["All palindromes", "All odd length palindromes", "Strings beginning and ending with the same symbol", "All even length palindromes"], "c": ["B"], "n": "Each recursive rule adds matching outer symbols and terminates at a single character (`a` or `b`), generating only odd-length palindromes."}, {"q": "A grammar for a programming language is a formal description of:", "o": ["Syntax", "Semantics", "Structure", "Library"], "c": ["C"], "n": "A context-free grammar formally specifies the hierarchical syntactic structure of valid programs in the language."}, {"q": "Select the statement NOT true about the symbol table.", "o": ["All the labels of the instructions are symbols", "Table has entry for symbol name, address, value", "Perform the processing of the assembler directives", "Created during pass 1"], "c": ["C"], "n": "Processing assembler directives is a task of Pass 1 of the assembler itself, whereas the symbol table is a data structure holding symbol attributes."}, {"q": "The output file of Lex, given the input file `Myfile`, is:", "o": ["`Myfile.e`", "`Myfile.yy.c`", "`Myfile.lex`", "`Myfile.obj`"], "c": ["B"], "n": "Lex compiles a scanner specification into a C source file (`lex.yy.c` / `*.yy.c`)."}, {"q": "Grammars that can be translated directly to DFAs are:", "o": ["Left linear grammar", "Right linear grammar", "Generic grammar", "All of the mentioned"], "c": ["B"], "n": "Right-linear grammars have rules of the form `A → wB` or `A → w`, which map directly onto state transitions of an NFA/DFA."}, {"q": "The CFG `S → SS | 0S1 | 1S0 | ε` indicates:", "o": ["Equal number of 0's and 1's", "Unequal number of 0's and 1's", "Number of 0's followed by any number of 1's", "None of the mentioned"], "c": ["A"], "n": "Every recursive rule introduces one `0` and one `1`, and `S → SS` concatenates balanced strings, generating all strings with equal counts of `0`s and `1`s."}, {"q": "Select the false statement.", "o": ["Left as well as right most derivations can be in unambiguous grammar", "An LL(1) parser is a top-down parser", "LALR is more powerful than SLR", "Ambiguous grammar can't be LR(k)"], "c": ["A"], "n": "In an unambiguous grammar, every string has a unique leftmost derivation and a unique rightmost derivation; (B), (C), and (D) are all true."}, {"q": "What suffices to convert an arbitrary CFG to an `LL(1)` grammar?", "o": ["Removing left recursion only", "Factoring the grammar alone", "Factoring & left recursion removal", "None of the mentioned"], "c": ["D"], "n": "Removing left recursion and left-factoring help, but many CFGs (such as all ambiguous grammars) can never be converted into an `LL(1)` grammar."}, {"q": "The grammar `A → AA | (A) | ε` is not suitable for predictive parsing because the grammar is:", "o": ["Ambiguous", "Left recursive", "Right recursive", "An operator grammar"], "c": ["A"], "n": "In the official GATE 2005 key, ambiguity is the primary defect (e.g., `ε` and `()` have infinitely many parse trees), even though `A → AA` is also left-recursive."}, {"q": "Grammar `E → E + n | E × n | n`. For the sentence `n + n × n`, the handles in the right-sentential forms of the reduction are:", "o": ["`n`, `E + n` and `E + n × n`", "`n`, `E + n` and `E + n × n`", "`n`, `n + n` and `n + n × n`", "`n`, `E + n` and `E × n`"], "c": ["D"], "n": "Tracing the rightmost derivation in reverse gives `n + n × n → E + n × n` (handle `n`) `→ E × n` (handle `E + n`) `→ E` (handle `E × n`)."}, {"q": "Which rules violate the requirements of an operator grammar? (i) `P → QR` (ii) `P → QsR` (iii) `P → ε` (iv) `P → QtRr`", "o": ["(i) only", "(i) and (iii) only", "(ii) and (iii) only", "(iii) and (iv) only"], "c": ["B"], "n": "An operator grammar forbids `ε`-productions and two adjacent non-terminals on the right-hand side, so `P → QR` and `P → ε` both violate it."}, {"q": "In bottom-up evaluation of a syntax-directed definition, inherited attributes:", "o": ["Can always be evaluated", "Can be evaluated if the definition is L-attributed", "Can be evaluated if the definition has synthesized attributes", "Can never be evaluated"], "c": ["B"], "n": "During bottom-up parsing, inherited attributes can be evaluated using marker non-terminals on the parsing stack whenever the SDD is L-attributed."}, {"q": "The grammar `S → CC`, `C → cC | d` is:", "o": ["`LL(1)`", "`SLR(1)` but not `LL(1)`", "`LALR(1)` but not `SLR(1)`", "`LR(1)` but not `LALR(1)`"], "c": ["A"], "n": "For `C → cC | d`, `FIRST(cC) = {c}` and `FIRST(d) = {d}` are disjoint and `C` is not nullable, so the grammar is `LL(1)` (and hence also `SLR(1)`, `LALR(1)`, and `LR(1)`)."}, {"q": "Which is true at any valid state in shift-reduce parsing?", "o": ["At the bottom we find the prefixes", "None of the mentioned", "Stack contains only viable prefixes", "Stack consists of viable prefixes"], "c": ["C"], "n": "At any valid state of a shift-reduce parser, the stack holds a viable prefix of a right-sentential form that does not extend past the handle."}, {"q": "In the context of AST and control-flow graph (CFG), select the true statement.", "o": ["In both AST and CFG, if node N2 is the successor of N1, code of N2 is after N1", "For any input program, neither AST nor CFG will contain a cycle", "The max number of successors of a node in an AST and a CFG depends on the input program", "None of the mentioned"], "c": ["C"], "n": "In both an AST (such as parameter lists or blocks) and a CFG (such as `switch` statements), the maximum number of successors of a node depends on the input program."}, {"q": "The output of YACC is:", "o": ["SLR parsing table", "Canonical LR parsing table", "LALR parsing table", "None of the mentioned"], "c": ["C"], "n": "YACC generates an `LALR(1)` parsing table and C driver function (`yyparse()`) from a context-free grammar specification."}, {"q": "A parser with the valid prefix property is advantageous because it:", "o": ["Detects errors", "None of the mentioned", "Errors are passed to the next phase", "All of the mentioned"], "c": ["C"], "n": "As per the sheet's key (the valid-prefix property detects errors as early as possible so erroneous input is not passed forward; the source option text omits 'not')."}, {"q": "Parsing the source program into proper syntactic classes (tokens) is called:", "o": ["Syntax Analysis", "Lexical Analysis", "Interpretation analysis", "General Syntax Analysis"], "c": ["B"], "n": "Lexical analysis groups characters of the source program into syntactic classes called tokens."}, {"q": "A top-down parser generates:", "o": ["Rightmost derivation", "Right most derivation in reverse", "Left most derivation", "Left most derivation in reverse"], "c": ["C"], "n": "Top-down parsers expand the leftmost non-terminal first, constructing a leftmost derivation from root to leaves."}, {"q": "A bottom-up parser generates:", "o": ["Rightmost derivation", "Right most derivation in reverse", "Left most derivation", "Left most derivation in reverse"], "c": ["B"], "n": "Bottom-up (shift-reduce) parsers reduce handles back to the start symbol, tracing a rightmost derivation in reverse."}, {"q": "A grammar that produces more than one parse tree for some sentence is:", "o": ["Ambiguous", "Unambiguous", "Regular", "None of the mentioned"], "c": ["A"], "n": "By definition, a grammar is ambiguous if at least one string in its language admits two or more distinct parse trees."}, {"q": "A linker is:", "o": ["Similar to interpreter", "Uses source code as its input", "Required to create a load module", "None of the mentioned"], "c": ["C"], "n": "A linker combines separately compiled object modules and libraries into a single executable load module."}, {"q": "Shift-reduce parsers are a type of:", "o": ["Top down parser", "Bottom up parser", "May be top down or bottom up", "None of the mentioned"], "c": ["B"], "n": "Shift-reduce parsing shifts input symbols onto a stack and reduces handles to non-terminals, which is bottom-up parsing."}, {"q": "The output of the lexical analyzer is:", "o": ["A set of regular expression", "Syntax trees", "Set of tokens", "String of characters"], "c": ["C"], "n": "The lexical analyzer emits a stream of tokens to be parsed by the syntax analyzer."}, {"q": "An operator precedence parser may recover from an error by:", "o": ["Inserting symbols onto the stack", "Deleting symbols from the stack", "Inserting or deleting symbols from the input", "All of the mentioned"], "c": ["D"], "n": "Operator-precedence error recovery uses stack insertions/deletions and input symbol insertions/deletions to restore valid precedence relations."}, {"q": "The program used for grouping characters into tokens is:", "o": ["Parser", "Code optimization", "Code generator", "Lexical analyzer"], "c": ["D"], "n": "The lexical analyzer (scanner) reads raw characters and groups them into tokens."}, {"q": "Inherited attributes are a natural choice for:", "o": ["Tracking declaration of a variable", "Correct use of L and R values", "All of the mentioned", "None of the mentioned"], "c": ["C"], "n": "In the Dragon Book, inherited attributes naturally pass declared types down variable lists and propagate l-value/r-value context in assignments."}, {"q": "Intermediate code forms include:", "o": ["Postfix notation", "Syntax Trees", "Three Address code", "All of the mentioned"], "c": ["D"], "n": "Postfix notation, syntax trees, and three-address code (`TAC`) are all standard intermediate code representations."}, {"q": "The input to the code generator is:", "o": ["Source code", "Intermediate code", "Target code", "All of the mentioned"], "c": ["B"], "n": "The code generator takes the intermediate representation (along with symbol-table information) and produces target machine code."}, {"q": "A synthesized attribute at a parse-tree node depends on:", "o": ["Attributes at the siblings only", "Attributes at parent node only", "Attributes at children nodes only", "None of the mentioned"], "c": ["C"], "n": "A synthesized attribute is computed solely from the attribute values of the node's children (and the node itself), propagating bottom-up."}, {"q": "In bottom-up evaluation of a syntax-directed definition, inherited attributes:", "o": ["Can always be evaluated", "Can be evaluated only if the definition is L-attributed", "Can be evaluated only if the definition has synthesized attributes", "None of the mentioned"], "c": ["B"], "n": "Bottom-up parsers can evaluate inherited attributes during parsing only when the SDD is L-attributed."}, {"q": "The graph that shows basic blocks and their successor relationship is called:", "o": ["DAG", "Flow Chart", "Control Graph", "Hamilton graph"], "c": ["B"], "n": "A flow graph (written here as 'Flow Chart') represents basic blocks as nodes and directed control-flow transitions as edges."}, {"q": "A graph representation of a derivation is:", "o": ["The parse tree", "Oct tree", "Binary tree", "None of the mentioned"], "c": ["A"], "n": "A parse tree is the graphical tree representation of how a grammar derives a terminal string from the start symbol."}, {"q": "Which symbol-table implementation is based on the property of locality of reference?", "o": ["Hash Table", "Search tree", "Self organizing list", "Linear list"], "c": ["C"], "n": "A self-organizing list moves recently accessed entries to the front, exploiting temporal locality of reference in identifier lookups."}, {"q": "SLR parser for `G` has `n1` states and LALR parser has `n2` states. Then:", "o": ["`n1` is necessarily less than `n2`", "`n1` is necessarily equal to `n2`", "`n1` is necessarily greater than `n2`", "None of the mentioned"], "c": ["B"], "n": "Both `SLR(1)` and `LALR(1)` parsers have the exact same number of states because `LALR(1)` merges `LR(1)` states sharing the same `LR(0)` core."}, {"q": "The parser also known as look-ahead LR parser is:", "o": ["SLR", "LR", "LALR", "None of the mentioned"], "c": ["C"], "n": "`LALR` stands for Look-Ahead LR, combining `LR(0)` state cores with one-symbol lookahead sets."}, {"q": "Similarity between LR, LALR and SLR:", "o": ["Use same algorithm, but different parsing table", "Same parsing table, but different algorithm", "Parsing tables and algorithm are similar but use top down approach", "Both parsing tables and algorithm are different"], "c": ["A"], "n": "Canonical `LR`, `LALR`, and `SLR` all use the exact same shift-reduce driver algorithm and differ only in how their parsing tables are built."}, {"q": "An LR parser identifies a syntactic error as soon as:", "o": ["The parsing starts", "It is possible to do so in a left-to-right scan of the input", "It is possible to do so in a right-to-left scan of the input", "Parsing ends"], "c": ["B"], "n": "Because LR parsers maintain the viable-prefix property, they detect a syntax error on the very first invalid token during a left-to-right scan."}, {"q": "Select the true statement about LR parsing:", "o": ["Is most general non-backtracking shift-reduce parsing", "It is still efficient", "Is most general non-backtracking shift-reduce parsing & It is still efficient", "None of the mentioned"], "c": ["C"], "n": "LR parsing handles nearly all deterministic context-free programming constructs without backtracking while executing in linear `O(n)` time."}, {"q": "Actions of an LR parser are: i) shift `s` ii) reduce `A → β` iii) accept iv) reject (error). Select the correct complete option.", "o": ["Only i)", "i) and ii)", "i), ii) and iii)", "i), ii), iii) and iv)"], "c": ["D"], "n": "An LR parsing table defines four possible actions—shift, reduce, accept, and error—so all four (i–iv) belong to an LR parser."}, {"q": "If a state does not know whether to shift or reduce for a terminal, it is a:", "o": ["Shift/reduce conflict", "Reduce/shift conflict", "Shift conflict", "Reduce conflict"], "c": ["A"], "n": "When an LR state has both a shift transition and a completed reduce item on the same lookahead terminal, it is a shift/reduce conflict."}, {"q": "A reduce/reduce conflict occurs when:", "o": ["A state does not know whether it will make a shift operation using production rule i or j", "A state does not know whether it will make a shift or reduction using production i or j", "A state does not know whether it will make a reduction using production rule i or j for a terminal", "None of the mentioned"], "c": ["C"], "n": "A reduce/reduce conflict occurs when two or more distinct completed productions are eligible for reduction on the same lookahead terminal."}, {"q": "In the LR(1) item `A → α·β, a`, if `β` is not empty, the look-ahead:", "o": ["Will be affecting", "Does not have any effect", "Shift will take place", "Reduction will take place"], "c": ["B"], "n": "When `β ≠ ε` in `A → α·β, a`, the parser is still shifting symbols of `β`; the lookahead `a` only matters once the dot reaches the end (`β = ε`)."}, {"q": "In the LR(1) item `A → α·, a`, the reduction by `A → α` is done:", "o": ["If next symbol is a terminal", "Only if the next input symbol is a (as printed in source)", "Only if the next input symbol is A", "Only if the next input symbol is a"], "c": ["D"], "n": "A completed `LR(1)` item `A → α·, a` triggers a reduction by `A → α` if and only if the next input symbol equals the lookahead `a`."}, {"q": "Construction of `LR(1)` item sets is similar to `LR(0)` item sets, except:", "o": ["Closure and goto operations work a little bit different", "Closure and goto operations work similarly", "Closure and additive operations work a little bit different", "Closure and associatively operations work a little bit different"], "c": ["A"], "n": "Building canonical `LR(1)` item sets mirrors `LR(0)`, except `CLOSURE` and `GOTO` must compute and propagate lookahead terminals via `FIRST`."}, {"q": "System programs such as compilers are designed so that they are:", "o": ["Re-enterable", "Non reusable", "Serially usable", "None of the mentioned"], "c": ["A"], "n": "Compilers are designed as re-enterable (reentrant) pure code so multiple processes can execute one shared memory copy concurrently."}, {"q": "A loader is a program that:", "o": ["Places functions into memory and prepares them for execution", "Automates translation of assembly language into machine language", "Accepts a high-level program and produces an object program", "None of the mentioned"], "c": ["A"], "n": "A loader places executable object code into main memory, performs relocation if needed, and prepares the program to run."}, {"q": "The system program that sets up an executable program in main memory ready for execution is:", "o": ["Assembler", "Linker", "Loader", "Load and go"], "c": ["C"], "n": "The loader is responsible for loading an executable file into primary memory and preparing it for CPU execution."}, {"q": "A simple two-pass assembler does ____ in the first pass.", "o": ["It allocates space for the literals", "Calculates total length of the program", "Symbol table is built for the symbols and their value", "All of the mentioned"], "c": ["D"], "n": "During Pass 1, a two-pass assembler tracks the location counter for program length, allocates literal pools, and records label addresses in the symbol table."}, {"q": "The system program that sets up an executable program in main memory ready for execution is:", "o": ["Assembler", "Linker", "Loader", "Text editor"], "c": ["C"], "n": "The loader places the linked executable module into main memory so the processor can execute it."}, {"q": "A programmer mistakenly writes multiplication instead of division. Such an error is identified by:", "o": ["Compiler", "Interpreter", "Compiler or interpreter test", "None of the mentioned"], "c": ["D"], "n": "Writing `*` instead of `/` is a logical error that obeys all syntax and type rules, so neither a compiler nor an interpreter can detect it."}, {"q": "In operator precedence parsing, precedence relations are defined:", "o": ["For all pair of non-terminals", "For all pair of terminals", "To delimit the handle", "None of the mentioned"], "c": ["C"], "n": "Operator-precedence relations (`<`, `=`, `>`) are defined only between certain pairs of terminals—never non-terminals—specifically to delimit handles."}, {"q": "LR parsers are attractive because:", "o": ["Can recognize CFG of almost all programming constructs", "It does not backtrack", "Both of the above", "None of the mentioned"], "c": ["C"], "n": "LR parsers recognize virtually all deterministic context-free programming language constructs in linear time without backtracking."}, {"q": "The most powerful parser is:", "o": ["SLR", "LALR", "Canonical LR", "Operator Precedence"], "c": ["C"], "n": "Canonical `LR(1)` recognizes the largest class of deterministic context-free grammars among bottom-up parsers, strictly exceeding `LALR(1)` and `SLR(1)`."}, {"q": "Three address code involves:", "o": ["Exactly 3 address", "At most three address", "No unary operators", "None of the mentioned"], "c": ["B"], "n": "Each three-address instruction uses at most three operands (two sources and one destination, or fewer for unary assignments like `x = -y`)."}, {"q": "The method that merges the bodies of two loops is:", "o": ["Loop rolling", "Loop jamming", "Constant folding", "None of the mentioned"], "c": ["B"], "n": "Loop jamming (loop fusion) merges two adjacent loops with identical bounds into one loop to reduce loop overhead and improve cache locality."}, {"q": "Function of the syntax phase:", "o": ["Recognize the language and call the appropriate action routines that generate intermediate form", "Build a literal table and identifier table", "Build a uniform symbol table", "Parse the source program into basic elements or tokens"], "c": ["A"], "n": "The syntax analyzer verifies grammatical structure and invokes semantic action routines to generate intermediate representations, whereas (D) describes lexical analysis."}, {"q": "Dividing a project into segments and smaller units to simplify design and programming effort is called:", "o": ["Modular approach", "Top down approach", "Bottom up approach", "Left right approach"], "c": ["A"], "n": "Partitioning a system into independent, well-defined units to simplify design and maintenance is the modular approach."}, {"q": "False statement about an object module given to a linker:", "o": ["Object code", "Relocation bits", "Names and locations of all external symbols defined in the object module", "Absolute addresses of internal symbols"], "c": ["D"], "n": "Internal symbols in a relocatable object module carry relative offsets rather than fixed absolute addresses."}, {"q": "The table created by lexical analysis to describe all literals used in the source program is:", "o": ["Terminal table", "Literal table", "Identifier table", "Reductions"], "c": ["B"], "n": "The literal table stores constants and string/numeric literals encountered during lexical analysis."}, {"q": "Select the false statement about syntax and semantic parts of a computer language.", "o": ["Semantics is checked mechanically by a computer", "Semantics is the responsibility of the programmer", "All of the mentioned", "None of the mentioned"], "c": ["A"], "n": "As per the sheet's key, syntactic rules are checked mechanically by the compiler while intended program meaning (semantics) rests with the programmer."}, {"q": "Select the true statement.", "o": ["SLR powerful than LALR", "LALR powerful than Canonical LR", "Canonical LR powerful than LALR", "SLR = Canonical LR = LALR"], "c": ["C"], "n": "The grammar recognition power hierarchy is strictly `SLR(1) ⊂ LALR(1) ⊂ Canonical LR(1)`."}, {"q": "Features that CANNOT be captured by a CFG:", "o": ["Syntax of if-then-else statements", "Syntax of recursive procedures", "A variable is declared before its use", "Matching nested parenthesis"], "c": ["C"], "n": "Checking that every variable is declared before use is context-sensitive (requires symbol-table tracking) and cannot be captured by a context-free grammar."}, {"q": "Identification of common sub-expression and replacement of run-time computations by compile-time computations is:", "o": ["Local optimization", "Loop optimization", "Constant folding", "Data flow analysis"], "c": ["C"], "n": "Replacing constant expressions with their precomputed values at compile time rather than runtime is constant folding."}, {"q": "The graph that shows basic blocks and their successor relationship is:", "o": ["DAG", "Flow Graph", "Control Graph", "Hamilton Graph"], "c": ["B"], "n": "A flow graph represents basic blocks as nodes and directed edges indicating control-flow successors."}, {"q": "Specific task of the storage manager:", "o": ["Allocation/deallocation of programs", "Protection of storage area assigned to the program", "Both of the above", "None of the mentioned"], "c": ["C"], "n": "A storage manager handles both allocating/deallocating memory regions and protecting allocated areas from unauthorized access."}, {"q": "Function of storage assignment:", "o": ["Assign storage to all variables referenced in source", "Assign storage to all temporaries", "Assign storage to literals and initialise locations", "All of the mentioned"], "c": ["D"], "n": "Storage assignment allocates memory locations or stack offsets for source variables, compiler temporaries, and initialized literals."}, {"q": "A relocatable program form:", "o": ["Cannot execute in any area of storage other than the one designated", "Consists of a program and information for its relocation", "None of the mentioned", "All of the mentioned"], "c": ["B"], "n": "A relocatable object module pairs machine instructions with relocation metadata so the loader can place it anywhere in memory."}, {"q": "The transfer vector approach of linking can access:", "o": ["External data segments", "External sub-routines", "Data located in another procedure", "All of the mentioned"], "c": ["B"], "n": "A transfer vector holds jump instructions to external entry points, enabling calls to external subroutines only."}, {"q": "Relocation bits used by the relocating loader are specified by:", "o": ["Relocating loader itself", "Linker", "Assembler", "Macro processor"], "c": ["C"], "n": "The assembler identifies address-dependent instruction fields during translation and emits relocation bits in the object module for the loader."}, {"q": "Generation of intermediate code based on an abstract machine model is useful in compilers because:", "o": ["Implementation of lexical and syntax analysis is made easier", "Syntax directed translations can be written for it", "Portability of the front end of the compiler is enhanced", "None of the mentioned"], "c": ["C"], "n": "Using a machine-independent intermediate representation decouples the front end from target hardware, making the front end portable across architectures."}, {"q": "The best way to compare different implementations of the symbol table is to compare the time required to:", "o": ["Add a new name", "Make an enquiry", "Add a new name and make an enquiry", "All of the mentioned"], "c": ["D"], "n": "Symbol-table data structures are evaluated by the time complexity of both inserting new names and looking up existing entries."}, {"q": "The optimization that avoids testing at every iteration is:", "o": ["Loop unrolling", "Loop jamming", "Constant folding", "None of the mentioned"], "c": ["A"], "n": "Loop unrolling duplicates the loop body multiple times per iteration, reducing the number of loop-condition tests executed."}, {"q": "A DAG representation of a basic block allows:", "o": ["Automatic detection of local common sub-expressions", "Detection of induction variables", "Automatic detection of loop variant", "None of the mentioned"], "c": ["A"], "n": "In a basic-block Directed Acyclic Graph (`DAG`), identical sub-expressions share a single node, automatically revealing local common sub-expressions."}, {"q": "Which one describes a handle (LR parsing)?", "o": ["It is the position in a sentential form where the next shift or reduce operation will occur", "It is a non-terminal whose production will be used for reduction in the next step", "It is a production that may be used for reduction in a future step along with a position in the sentential form", "It is the production p that will be used for reduction in the next step along with a position in the sentential form where the right hand side of the production may be found"], "c": ["D"], "n": "Formally, a handle is the production `p` used for the next reduction together with the position in the right-sentential form where `p`'s right-hand side appears."}, {"q": "Some code optimizations are carried out on the intermediate code because:", "o": ["They enhance the portability of the compiler to other target processors", "Program analysis is more accurate on intermediate code than on machine code", "The information from data flow analysis cannot otherwise be used", "The information from the front end cannot otherwise be used"], "c": ["A", "B"], "n": "Both (A) and (B) are accepted per the sheet's key: target-independent IR optimizations enhance portability across processors and retain structured semantics for cleaner analysis."}, {"q": "Select the true statements about storage allocation. (i) No globals, no nesting, but recursion — can use static allocation (ii) Display/access links needed only if procedures can be nested (iii) Recursion cannot use dynamic allocation (iv) Nesting + recursion need heap, not stack (v) Functions returning functions cannot use stack allocation", "o": ["(ii) and (v) only", "(i), (iii) and (iv) only", "(i), (ii) and (v)", "(ii), (iii) and (v) only"], "c": ["A"], "n": "Access links/displays are needed only for nested procedures (ii), and functions returning functions outlive their stack frames so heap allocation is required (v); recursion requires a stack, ruling out (i) and (iii)."}, {"q": "An `LALR(1)` parser for `G` has shift-reduce conflicts if and only if:", "o": ["The SLR(1) parser for G has S-R conflicts", "The LR(1) parser for G has S-R conflicts", "The LR(0) parser for G has S-R conflicts", "The LALR(1) parser for G has reduce-reduce conflicts"], "c": ["B"], "n": "Merging `LR(1)` states with the same `LR(0)` core never introduces new shift-reduce conflicts (only reduce-reduce conflicts can arise), so `LALR(1)` has an S-R conflict iff `LR(1)` does."}, {"q": "Select the TRUE statements. I. Parsing algorithms exist with complexity less than `Θ(n³)`. II. Recursion can be implemented with static storage allocation. III. No L-attributed definition can be evaluated in bottom-up parsing. IV. Code-improving transformations can be performed at both source and intermediate level.", "o": ["I and II", "I and IV", "III and IV", "I, III and IV"], "c": ["B"], "n": "Statement I (`LL`/`LR` parsers run in `O(n)` < `Θ(n³)`) and IV are true; II is false because recursion requires dynamic stack frames, and III is false because L-attributed SDDs can be evaluated bottom-up."}, {"q": "The compiler data structure used to manage information about variables and their attributes:", "o": ["Abstract syntax tree", "Symbol table", "Semantic stack", "Parse table"], "c": ["B"], "n": "The symbol table records each variable's name along with attributes such as type, scope, size, and storage offset."}, {"q": "Languages that necessarily need heap allocation in the run-time environment:", "o": ["Those that support recursion", "Those that use dynamic scoping", "Allow dynamic data structure", "Those that use global variables"], "c": ["C"], "n": "Dynamic data structures whose size or lifetime is determined at runtime (e.g., linked lists, trees, `malloc`/`new`) outlive LIFO stack frames and require heap allocation."}, {"q": "In a two-pass assembler, object code generation is done during:", "o": ["Second pass", "First pass", "Zeroth pass", "Not done by assembler"], "c": ["A"], "n": "Pass 1 builds the symbol table with label addresses, allowing Pass 2 to resolve forward references and generate final object code."}, {"q": "Select the machine-independent phase of the compiler.", "o": ["Syntax analysis", "Code generation", "Lexical analysis", "All of the mentioned"], "c": ["A", "C"], "n": "Both lexical analysis and syntax analysis depend only on the source language rather than target hardware, whereas code generation is machine-dependent; both (A) and (C) are accepted per the sheet's key."}, {"q": "The output file of Lex, given the input file `Sam`, is:", "o": ["`sam`", "`sam.yy.c`", "`sam.lex`", "`sam.obj`"], "c": ["B"], "n": "Lex generates a C source file (`*.yy.c`) implementing the finite-automaton scanner."}, {"q": "Type checking is normally done during:", "o": ["Lexical analysis", "Syntax analysis", "Syntax directed translation", "Code generation"], "c": ["C"], "n": "Type checking is a semantic-analysis check typically executed through semantic actions in syntax-directed translation."}, {"q": "Yacc is available as a command on:", "o": ["MINIX", "UNIX", "DOS", "None of the mentioned"], "c": ["B"], "n": "Yacc was originally developed at Bell Labs as a standard parser-generator command on UNIX systems."}, {"q": "The loading process can be divided into two programs, namely binder and:", "o": ["Linkage editor", "Module Loader", "Relocate", "None of the mentioned"], "c": ["B"], "n": "Separating linking and loading splits the process into a binder (which links modules) and a module loader (which loads the bound module into memory)."}, {"q": "In Lex, a class is complemented by first placing:", "o": ["`^`", "`OR`", "`-`", "`NOT`"], "c": ["A"], "n": "Placing `^` immediately after `[` in a Lex character class (such as `[^a-z]`) negates the character set."}, {"q": "A language is to be designed for a machine without much memory. Best alternative:", "o": ["Prefer a 2 pass compiler", "Prefer an interpreter", "Not support recursion", "All of the mentioned"], "c": ["D"], "n": "A multi-pass compiler keeps each pass compact, an interpreter avoids storing generated machine code, and disallowing recursion avoids deep runtime call stacks."}, {"q": "The addressing mode in which the operand is given explicitly in the instruction:", "o": ["Absolute mode", "Immediate mode", "Indirect mode", "Index mode"], "c": ["B"], "n": "In immediate addressing mode, the constant operand value is embedded directly within the instruction itself."}, {"q": "The input of Lex is:", "o": ["Set of regular expression", "Statement", "Numeric data", "ASCII data"], "c": ["A"], "n": "A Lex input specification consists of regular-expression token patterns paired with C action code."}, {"q": "A Yacc semantic action is a sequence of:", "o": ["Tokens", "Expression", "Statement", "Rules"], "c": ["C"], "n": "In Yacc, each production rule's semantic action is a block of C statements enclosed in curly braces `{ ... }`."}, {"q": "The Lex compiler generates:", "o": ["Lex object code", "Transition tables", "Tokens", "None of the mentioned"], "c": ["B"], "n": "Lex compiles regular expressions into deterministic finite automaton state transition tables encoded in C."}, {"q": "The load instruction transfers memory contents to a processor register known as:", "o": ["Accumulator", "Instruction Register", "Program counter", "Memory address Register"], "c": ["A"], "n": "In accumulator-based CPU architectures, `LOAD` transfers a data word from memory into the Accumulator (`AC`)."}, {"q": "A group of bits that tells the computer to perform a specific operation is:", "o": ["Instruction code", "Micro-operation", "Accumulator", "Register"], "c": ["A"], "n": "An instruction code is a binary bit group specifying the operation to be executed and its operand references."}, {"q": "The register that keeps track of the instructions stored in memory:", "o": ["`AR`", "`XR`", "`PC`", "`AC`"], "c": ["C"], "n": "The Program Counter (`PC`) holds the memory address of the next instruction to be fetched and executed."}, {"q": "When the CPU executes part of the operating system, it is in:", "o": ["Interrupt mode", "System mode", "Half mode", "Simplex mode"], "c": ["B"], "n": "Operating system kernel code executes in privileged system (supervisor/kernel) mode."}, {"q": "A stack-organized computer uses instructions of:", "o": ["Indirect addressing", "Two-addressing", "Zero addressing", "Index addressing"], "c": ["C"], "n": "Stack machines implicitly operate on the top elements of the stack, requiring zero explicit operand addresses in arithmetic instructions."}, {"q": "In a program using a subroutine call instruction, it is necessary to:", "o": ["Initialize program counter", "Clear the accumulator", "Reset the microprocessor", "Clear the instruction register"], "c": ["D"], "n": "As per the sheet's key (in standard architecture textbooks, initializing the stack pointer is required, which is omitted from the options)."}, {"q": "The addressing mode used in `ADD X, Y` is:", "o": ["Absolute", "Indirect", "Index", "None of the mentioned"], "c": ["C"], "n": "In the official GATE 2000 key for this question, indexed addressing mode is designated."}, {"q": "The register that keeps track of the instructions stored in memory:", "o": ["`AR`", "`XR`", "`PC`", "`AC`"], "c": ["C"], "n": "The Program Counter (`PC`) tracks the address of the next instruction in memory."}, {"q": "Correct statement:", "o": ["CFG is not LR", "Ambiguous grammar can never be LR", "Both of the above", "None of the mentioned"], "c": ["C"], "n": "Not every context-free grammar is `LR(k)`, and an ambiguous grammar can never be `LR(k)` because `LR(k)` parsers are strictly deterministic."}, {"q": "Parsing precedence relations are defined:", "o": ["To delimit the handle", "Only for a certain pair of terminals", "All of the mentioned", "None of the mentioned"], "c": ["C"], "n": "Operator-precedence relations are defined only between pairs of terminals that can appear adjacent and serve to delimit handles."}, {"q": "The relation between `+` and `-` is `<` in case of:", "o": ["Unary minus", "Minus is right associative", "All of the mentioned", "None of the mentioned"], "c": ["C"], "n": "Both a higher-precedence unary minus and a right-associative minus give `-` higher priority than a preceding `+`, producing `+ < -`."}, {"q": "Primary purpose of attribute grammars:", "o": ["To define the syntax of a programming language", "To describe the structure and semantics of a programming language", "To generate code for a hardware platform", "To perform lexical analysis"], "c": ["B"], "n": "Attribute grammars attach attributes and semantic rules to context-free productions to specify both structure and static semantics."}, {"q": "In an SDD, synthesized attributes are:", "o": ["Attributes that can be computed during parsing", "Attributes inherited from the parent node", "Attributes that define the grammar rules", "Attributes associated with the symbol table"], "c": ["A"], "n": "Synthesized attributes depend only on child nodes and can be evaluated bottom-up directly during parsing."}, {"q": "In a syntax tree, attributes computed during bottom-up traversal and passed from child to parent are:", "o": ["Inherited attributes", "Synthesized attributes", "Semantic attributes", "Symbol table attributes"], "c": ["B"], "n": "Attributes flowing upward from child nodes to a parent node are synthesized attributes, whereas inherited attributes flow from parent or siblings."}, {"q": "Main purpose of a symbol table:", "o": ["To store intermediate code", "To manage program execution at runtime", "To manage program source code", "To store information about program symbols"], "c": ["D"], "n": "The symbol table records identifiers declared in a program along with their types, scopes, and storage attributes."}, {"q": "Information associated with a symbol:", "o": ["Assembly language instructions", "Memory addresses", "Data types, scope, and line numbers", "Syntax tree structure"], "c": ["C"], "n": "A symbol-table entry stores attributes of an identifier such as its data type, lexical scope, and line numbers."}, {"q": "Purpose of the run-time environment:", "o": ["To perform syntax analysis", "To optimize code", "To manage program execution at runtime", "To generate intermediate code"], "c": ["C"], "n": "The run-time environment manages activation records, heap memory, parameter passing, and execution state while a program runs."}, {"q": "The procedure activation record is responsible for:", "o": ["Storing source code", "Managing variable declarations", "Tracking procedure calls and parameters", "Generating machine code"], "c": ["C"], "n": "An activation record (stack frame) stores actual parameters, local variables, return address, and links for each active procedure call."}, {"q": "Purpose of intermediate code generation:", "o": ["Directly execute source code", "Convert source code to assembly", "Create a representation that simplifies code optimization", "Generate machine code"], "c": ["C"], "n": "Intermediate code provides a clean, target-independent representation that simplifies optimization and retargeting to multiple machines."}, {"q": "The analysis used in optimization to decide instruction order to maximise performance:", "o": ["Control-flow analysis", "Data-flow analysis", "Lexical analysis", "Syntax analysis"], "c": ["B"], "n": "Data-flow analysis tracks variable definitions and uses so instructions can be safely reordered without breaking data dependencies."}, {"q": "An example of a LOCAL code optimization technique:", "o": ["Loop unrolling", "Global common subexpression elimination", "Function inlining", "Dead code elimination"], "c": ["D"], "n": "Dead-code elimination can be performed locally within a single basic block, whereas loop unrolling targets loops, global CSE spans blocks, and inlining is interprocedural."}, {"q": "Global code optimization aims to:", "o": ["Optimize individual basic blocks", "Improve code within a specific function", "Optimize code across the entire program", "Minimize the size of the symbol table"], "c": ["C"], "n": "Global optimization extends beyond individual basic blocks to optimize code across broader control-flow regions."}, {"q": "Optimization focusing on loop performance:", "o": ["Peep-hole", "Global", "Loop optimization", "Local"], "c": ["C"], "n": "Loop optimization techniques (such as code motion, strength reduction, and unrolling) specifically accelerate loop execution."}, {"q": "Peephole optimization primarily involves:", "o": ["Optimizing code within a function", "Identifying and replacing small sequences of code with more efficient sequences", "Optimizing across the entire program", "Performing data-flow analysis"], "c": ["B"], "n": "Peephole optimization inspects a small sliding window of instructions and replaces inefficient patterns with shorter or faster sequences."}, {"q": "Transferring parameters to a function is called:", "o": ["Memory allocation", "Scope resolution", "Parameter passing", "Procedure activation"], "c": ["C"], "n": "Transmitting arguments from a caller to a callee (such as call-by-value or call-by-reference) is parameter passing."}, {"q": "A function's returned value is typically stored in:", "o": ["The symbol table", "The intermediate code", "The procedure activation record", "The syntax tree"], "c": ["C"], "n": "In the activation record model, a dedicated return-value slot passes the function's result back to its caller."}, {"q": "Primary goal of instruction scheduling in a pipeline:", "o": ["Reduce power consumption", "Improve program portability", "Optimize CPU utilization", "Enhance code readability"], "c": ["C"], "n": "Instruction scheduling reorders independent instructions to avoid pipeline hazards and stalls, maximizing CPU utilization."}, {"q": "Loop unrolling relates to:", "o": ["Reversing the loop iteration order", "Increasing the loop's iteration count", "Expanding the loop's body by duplicating its contents", "Reducing the loop's iteration count"], "c": ["C"], "n": "Loop unrolling duplicates the loop body multiple times per iteration to cut loop-control and branch overhead."}, {"q": "Register allocation is primarily concerned with:", "o": ["Reducing code size", "Enhancing readability", "Efficient usage of CPU registers", "Minimizing compile time"], "c": ["C"], "n": "Register allocation assigns active variables and temporaries to fast CPU registers to minimize expensive memory traffic."}, {"q": "Target code generation refers to:", "o": ["Generating code for the source language", "Generating machine code for the target architecture", "Creating an intermediate representation", "Optimizing code for speed"], "c": ["B"], "n": "Target code generation translates intermediate code into native assembly or machine code for the target processor."}, {"q": "An example of a high-level type system:", "o": ["x86 Assembly", "C++", "Java Bytecode", "Binary machine code"], "c": ["B"], "n": "`C++` features a rich high-level static type system with classes, templates, and user-defined types, unlike assembly or machine code."}, {"q": "Data abstraction allows:", "o": ["Hiding implementation details and exposing the interface", "Optimizing code execution", "Eliminating all data types", "Reducing memory consumption"], "c": ["A"], "n": "Data abstraction conceals internal representation details behind a clean public interface."}, {"q": "Encapsulation in OOP refers to:", "o": ["Inheritance", "Ability to create new objects", "Bundling data and methods into a single unit", "Using interfaces to define class behavior"], "c": ["C"], "n": "Encapsulation bundles data fields and the methods operating on them inside a single cohesive class or module."}, {"q": "Example of a non-imperative programming language:", "o": ["C", "Python", "Haskell", "Assembly language"], "c": ["C"], "n": "`Haskell` is a purely functional (declarative) language, whereas `C`, `Python`, and Assembly are imperative."}, {"q": "Which phase handles inheritance and polymorphism?", "o": ["Lexical analysis", "Syntax analysis", "Semantic analysis", "Code generation"], "c": ["C"], "n": "Semantic analysis checks class hierarchies, method overriding, subtype compatibility, and polymorphic dispatch rules."}, {"q": "Which is NOT a step in compiling high-level languages?", "o": ["Code optimization", "Error handling", "Code generation", "Memory allocation"], "c": ["D"], "n": "Dynamic runtime memory allocation is managed by the operating system and run-time environment rather than as a static compilation phase."}, {"q": "Tool commonly used for generating lexical analyzers:", "o": ["`yacc`", "`bison`", "`lex`", "`flex`"], "c": ["C", "D"], "n": "Both `lex` and `flex` generate C/C++ lexical analyzers from regular expressions, whereas `yacc` and `bison` generate parsers."}, {"q": "In `flex` lexers, the primary purpose of a regular expression:", "o": ["Define syntax of programming languages", "Specify semantic analysis", "Recognize and tokenize input strings", "Generate ASTs"], "c": ["C"], "n": "Regular expressions in `flex` define token patterns used to recognize lexemes in the input stream."}, {"q": "Primary role of a parser generator like Yacc/Bison:", "o": ["Generating code for lexical analysis", "Constructing abstract syntax trees", "Optimizing code", "Handling input validation"], "c": ["B"], "n": "Yacc and Bison generate `LALR(1)` parsers whose grammar actions construct parse trees or abstract syntax trees (`AST`s)."}, {"q": "In `yacc`/`bison`, 'grammar' is:", "o": ["A set of regular expressions for lexing", "A specification of valid input tokens", "A set of rules that define the language's syntax", "A table of token occurrences"], "c": ["C"], "n": "The rules section of a `yacc`/`bison` file consists of context-free productions specifying the language's syntax."}, {"q": "Primary output of a lexical analyzer produced by `lex`/`flex`:", "o": ["ASTs", "Tokens", "Machine code", "Error messages"], "c": ["B"], "n": "A scanner built with `lex` or `flex` outputs a sequence of tokens to the parser."}, {"q": "'Action code' in a `lex`/`flex` specification:", "o": ["Specifies the input alphabet", "Contains code executed upon recognizing a token", "Defines grammar rules", "Indicates the start symbol"], "c": ["B"], "n": "Action code is the C snippet attached to a regex rule that executes whenever the lexer matches that token."}, {"q": "Which is NOT typically part of a `yacc`/`bison` grammar specification?", "o": ["Production rules", "Operator precedence", "Lexical token definitions", "Error recovery mechanisms"], "c": ["C"], "n": "Regular-expression token definitions live in the `lex`/`flex` scanner file, whereas `yacc`/`bison` only declares token names."}, {"q": "A parser generator like `bison` typically builds this kind of tree:", "o": ["Abstract Syntax Tree (AST)", "Binary Search Tree", "Fibonacci Heap", "Red-Black Tree"], "c": ["A"], "n": "Bison parsers construct an Abstract Syntax Tree (`AST`) capturing the hierarchical structure of the input program."}, {"q": "Purpose of the 'reduce' action in a parsing table:", "o": ["To shift the input to the stack", "To push symbols onto the stack", "To pop symbols from the stack and apply a production rule", "To perform error recovery"], "c": ["C"], "n": "A reduce action pops `|β|` symbols matching the right-hand side of `A → β` from the stack and pushes the non-terminal `A`."}, {"q": "Which is true about LALR parsers generated by `yacc`/`bison`?", "o": ["They can handle any context-free grammar", "They are less powerful than LL parsers", "They cannot produce abstract syntax trees", "They use regular expressions for lexing"], "c": ["D"], "n": "As per the sheet's key (`LALR(1)` cannot parse arbitrary/ambiguous CFGs, is more powerful than `LL(1)`, and can build ASTs; `yacc`/`bison` parsers pair with regex-based `lex`/`flex` scanners)."}];
+
+(function() {
+  const LETTERS = ["A", "B", "C", "D"];
+  const STORE_THEME = "cd_mcq_theme_v2";
+  const STORE_STATE = "cd_mcq_progress_v2";
+
+  // 1. Seeded Misty-Mountain SVG
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function() {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function buildMountainScene() {
+    const rand = mulberry32(11);
+    const ridges = [
+      { y0: 420, amp: 70, rough: 3, fill: "--r1" },
+      { y0: 520, amp: 60, rough: 4, fill: "--r2" },
+      { y0: 620, amp: 55, rough: 5, fill: "--r3" },
+      { y0: 720, amp: 45, rough: 6, fill: "--r4" },
+      { y0: 810, amp: 35, rough: 6, fill: "--r5" }
+    ];
+
+    let svg = '<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">';
+    svg += '<defs>';
+    svg += '<linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">';
+    svg += '<stop offset="0%" style="stop-color:var(--sky1)"/>';
+    svg += '<stop offset="62%" style="stop-color:var(--sky2)"/>';
+    svg += '<stop offset="100%" style="stop-color:var(--sky2)"/>';
+    svg += '</linearGradient>';
+    svg += '<radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">';
+    svg += '<stop offset="0%" style="stop-color:var(--sun);stop-opacity:0.75"/>';
+    svg += '<stop offset="55%" style="stop-color:var(--sun);stop-opacity:0.22"/>';
+    svg += '<stop offset="100%" style="stop-color:var(--sun);stop-opacity:0"/>';
+    svg += '</radialGradient>';
+    svg += '<linearGradient id="hazeGrad" x1="0" y1="0" x2="0" y2="1">';
+    svg += '<stop offset="0%" style="stop-color:var(--fog);stop-opacity:0"/>';
+    svg += '<stop offset="55%" style="stop-color:var(--fog);stop-opacity:var(--fogo)"/>';
+    svg += '<stop offset="100%" style="stop-color:var(--fog);stop-opacity:0"/>';
+    svg += '</linearGradient>';
+    svg += '</defs>';
+
+    svg += '<rect x="0" y="0" width="1600" height="900" fill="url(#skyGrad)"/>';
+    svg += '<circle cx="1180" cy="300" r="260" fill="url(#sunGlow)"/>';
+    svg += '<circle cx="1180" cy="300" r="46" style="fill:var(--sun)"/>';
+
+    ridges.forEach((r, idx) => {
+      if (idx >= 1) {
+        svg += `<rect x="0" y="${r.y0 - 150}" width="1600" height="230" fill="url(#hazeGrad)"/>`;
+      }
+      const p1 = rand() * Math.PI * 2;
+      const p2 = rand() * Math.PI * 2;
+      const p3 = rand() * Math.PI * 2;
+      let d = `M 0 900 L 0 ${r.y0}`;
+      for (let x = 0; x <= 1600; x += 8) {
+        const nx = x / 1600;
+        const wave =
+          Math.sin(nx * Math.PI * 2.2 + p1) * r.amp * 0.58 +
+          Math.sin(nx * Math.PI * (3.5 + r.rough * 0.7) + p2) * r.amp * 0.28 +
+          Math.cos(nx * Math.PI * (7.0 + r.rough * 1.4) + p3) * r.amp * 0.14 +
+          (rand() - 0.5) * (r.rough * 1.3);
+        const y = Math.round((r.y0 - wave) * 10) / 10;
+        d += ` L ${x} ${y}`;
+      }
+      d += ' L 1600 900 Z';
+      svg += `<path d="${d}" style="fill:var(${r.fill})"/>`;
+    });
+
+    svg += '</svg>';
+    document.getElementById("scene").innerHTML = svg;
+  }
+
+  // 2. Theme Management (single state variable, defaults to light)
+  let theme = "light";
+  try {
+    const savedTheme = localStorage.getItem(STORE_THEME);
+    if (savedTheme === "dark" || savedTheme === "light") {
+      theme = savedTheme;
+    }
+  } catch (e) {}
+
+  function applyTheme(nextTheme) {
+    theme = nextTheme;
+    document.documentElement.dataset.theme = theme;
+    const sw = document.getElementById("themeSwitch");
+    if (sw) {
+      sw.setAttribute("aria-checked", theme === "dark" ? "true" : "false");
+    }
+    try {
+      localStorage.setItem(STORE_THEME, theme);
+    } catch (e) {}
+  }
+
+  applyTheme(theme);
+
+  document.getElementById("themeSwitch").addEventListener("click", () => {
+    applyTheme(theme === "light" ? "dark" : "light");
+  });
+
+  // 3. Text formatting with inline backtick code pills
+  function formatRichText(raw) {
+    const escaped = String(raw)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+    return escaped.replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+
+  // 4. Sets & State
+  const SETS = [
+    { id: "all", label: `All ${QUESTIONS.length}`, start: 0, end: QUESTIONS.length },
+    { id: "1-50", label: "1–50", start: 0, end: 50 },
+    { id: "51-100", label: "51–100", start: 50, end: 100 },
+    { id: "101-155", label: "101–155", start: 100, end: QUESTIONS.length }
+  ];
+
+  let selectedSetId = "all";
+  let state = {
+    order: [],
+    pos: 0,
+    answers: {},
+    setName: `All ${QUESTIONS.length}`
+  };
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORE_STATE, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(STORE_STATE);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (
+        parsed &&
+        Array.isArray(parsed.order) &&
+        parsed.order.length > 0 &&
+        parsed.order.every(idx => Number.isInteger(idx) && idx >= 0 && idx < QUESTIONS.length) &&
+        parsed.answers &&
+        typeof parsed.answers === "object"
+      ) {
+        return parsed;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+
+  // 4B. Wrong Answers Persistence & Mode Helpers
+  const WRONG_KEY = "cd_mcq_wrong_v1";
+
+  function loadWrongIds() {
+    try {
+      const raw = localStorage.getItem(WRONG_KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      const seen = new Set();
+      return arr.filter(i => Number.isInteger(i) && i >= 0 && i < QUESTIONS.length && !seen.has(i) && seen.add(i));
+    } catch (e) {
+      return [];
+    }
+  }
+
+  let wrongIds = loadWrongIds();
+
+  function saveWrongIds() {
+    try {
+      localStorage.setItem(WRONG_KEY, JSON.stringify(wrongIds));
+    } catch (e) {}
+  }
+
+  function recordWrong(qIdx) {
+    if (!wrongIds.includes(qIdx)) {
+      wrongIds.push(qIdx);
+      saveWrongIds();
+    }
+  }
+
+  function removeWrong(qIdx) {
+    const next = wrongIds.filter(i => i !== qIdx);
+    if (next.length !== wrongIds.length) {
+      wrongIds = next;
+      saveWrongIds();
+    }
+  }
+
+  function clearWrongIds() {
+    wrongIds = [];
+    saveWrongIds();
+  }
+
+  function updateHomeWrongUI() {
+    const btnWrong = document.getElementById("btnWrong");
+    const hint = document.getElementById("homeHint");
+    if (!btnWrong) return;
+    const count = wrongIds.length;
+    btnWrong.disabled = count === 0;
+    btnWrong.textContent = count > 0 ? `Test wrong answers (${count})` : "Test wrong answers";
+    if (hint) {
+      hint.textContent = count > 0
+        ? `${count} wrong ${count === 1 ? "answer" : "answers"} saved — re-test them until you get all right.`
+        : "Test wrong answers unlocks automatically after you miss any question in a test.";
+    }
+  }
+
+  // 5. Render Set Chips & Resume Card
+  function renderSetChips() {
+    const host = document.getElementById("setChips");
+    host.innerHTML = "";
+    SETS.forEach(s => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "set-chip" + (s.id === selectedSetId ? " active" : "");
+      btn.textContent = s.label;
+      btn.addEventListener("click", () => {
+        selectedSetId = s.id;
+        renderSetChips();
+      });
+      host.appendChild(btn);
+    });
+  }
+
+  function refreshResumeCard() {
+    const saved = loadSavedState();
+    const card = document.getElementById("resumeCard");
+    if (!saved) {
+      card.hidden = true;
+      return;
+    }
+    const total = saved.order.length;
+    let answered = 0;
+    let correct = 0;
+    saved.order.forEach(qIdx => {
+      const pick = saved.answers[qIdx];
+      if (pick) {
+        answered++;
+        if (QUESTIONS[qIdx].c.includes(pick)) correct++;
+      }
+    });
+    if (answered === 0 && saved.pos === 0) {
+      card.hidden = true;
+      return;
+    }
+    document.getElementById("resumeSetLabel").textContent = saved.setName || `All ${total}`;
+    document.getElementById("resumeStats").textContent = `${answered} of ${total} answered, ${correct} correct`;
+    document.getElementById("resumeBar").style.width = `${Math.round((answered / total) * 100)}%`;
+    card.hidden = false;
+  }
+
+  // 6. View Switching
+  const views = {
+    home: document.getElementById("viewHome"),
+    quiz: document.getElementById("viewQuiz"),
+    result: document.getElementById("viewResult")
+  };
+
+  function setView(name) {
+    document.body.dataset.v = name;
+    Object.keys(views).forEach(k => {
+      views[k].classList.toggle("active", k === name);
+    });
+    if (name === "home") {
+      updateHomeWrongUI();
+      refreshResumeCard();
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  // 7. Layout Mode (Desktop list >= 900px vs Mobile/Tablet single card < 900px)
+  const desktopMQ = window.matchMedia("(min-width: 900px)");
+  function isDesktop() {
+    return desktopMQ.matches;
+  }
+
+  // 8. Quiz Score & Progress Bar
+  function computeStats() {
+    const total = state.order.length;
+    let answered = 0;
+    let correct = 0;
+    let wrong = 0;
+    state.order.forEach(qIdx => {
+      const pick = state.answers[qIdx];
+      if (pick) {
+        answered++;
+        if (QUESTIONS[qIdx].c.includes(pick)) {
+          correct++;
+        } else {
+          wrong++;
+        }
+      }
+    });
+    return { total, answered, correct, wrong, skipped: total - answered };
+  }
+
+  function updateHeaderMetrics() {
+    if (state.mode === "read") {
+      const total = state.order.length;
+      const readText = `Read · ${total}`;
+      document.getElementById("desktopScore").textContent = readText;
+      document.getElementById("mobileScore").textContent = readText;
+      const pct = isDesktop() ? 100 : (total > 0 ? ((state.pos + 1) / total) * 100 : 0);
+      document.getElementById("progFill").style.width = `${pct}%`;
+      return;
+    }
+    const { total, answered, correct } = computeStats();
+    const scoreText = `${correct} / ${total}`;
+    document.getElementById("desktopScore").textContent = scoreText;
+    document.getElementById("mobileScore").textContent = scoreText;
+    const pct = total > 0 ? (answered / total) * 100 : 0;
+    document.getElementById("progFill").style.width = `${pct}%`;
+  }
+
+  // 9. Build a Single Question Card
+  function buildQuestionCard(orderPos) {
+    const qIdx = state.order[orderPos];
+    const item = QUESTIONS[qIdx];
+    const isRead = state.mode === "read";
+    const picked = state.answers[qIdx] || null;
+    const isAnswered = Boolean(picked);
+    const isRight = isAnswered && item.c.includes(picked);
+
+    const card = document.createElement("article");
+    card.className = "q-card";
+    card.id = `q-card-${orderPos}`;
+
+    const meta = document.createElement("div");
+    meta.className = "q-meta";
+
+    const numSpan = document.createElement("span");
+    numSpan.className = "q-num";
+    numSpan.textContent = `Question ${orderPos + 1} of ${state.order.length}`;
+    meta.appendChild(numSpan);
+
+    if (isRead) {
+      const badge = document.createElement("span");
+      badge.className = "verdict-pill ok";
+      badge.textContent = `Answer: ${item.c.join(", ")}`;
+      meta.appendChild(badge);
+    } else if (isAnswered) {
+      const badge = document.createElement("span");
+      badge.className = "verdict-pill " + (isRight ? "ok" : "bad");
+      badge.textContent = isRight ? "Correct" : "Not quite";
+      meta.appendChild(badge);
+    }
+    card.appendChild(meta);
+
+    const stem = document.createElement("h2");
+    stem.className = "q-stem";
+    stem.innerHTML = formatRichText(item.q);
+    card.appendChild(stem);
+
+    const grid = document.createElement("div");
+    grid.className = "opts-grid";
+
+    item.o.forEach((optText, optIdx) => {
+      const letter = LETTERS[optIdx];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-tile";
+
+      if (isRead || isAnswered) {
+        btn.disabled = true;
+        const isCorrectOpt = item.c.includes(letter);
+        const isPickedOpt = !isRead && picked === letter;
+        if (isCorrectOpt) {
+          btn.classList.add("is-correct");
+        } else if (isPickedOpt) {
+          btn.classList.add("is-wrong");
+        } else {
+          btn.classList.add("is-dim");
+        }
+      } else {
+        btn.addEventListener("click", () => handleAnswer(orderPos, letter));
+      }
+
+      const badge = document.createElement("span");
+      badge.className = "opt-badge";
+      badge.textContent = letter;
+
+      const text = document.createElement("span");
+      text.className = "opt-text";
+      text.innerHTML = formatRichText(optText);
+
+      btn.appendChild(badge);
+      btn.appendChild(text);
+      grid.appendChild(btn);
+    });
+
+    card.appendChild(grid);
+
+    if (isRead || isAnswered) {
+      const noteBox = document.createElement("div");
+      noteBox.className = "note-box " + (isRead || isRight ? "ok" : "bad");
+
+      const head = document.createElement("div");
+      head.className = "note-head " + (isRead || isRight ? "ok" : "bad");
+      head.textContent = isRead ? "Answer & explanation" : (isRight ? "Correct" : "Not quite");
+      noteBox.appendChild(head);
+
+      const ansLine = document.createElement("div");
+      ansLine.className = "note-ans";
+      const ansFormatted = item.c
+        .map(ltr => `${ltr}. ${formatRichText(item.o[LETTERS.indexOf(ltr)])}`)
+        .join(" or ");
+      if (isRead || isRight) {
+        ansLine.innerHTML = `Answer: ${ansFormatted}`;
+      } else {
+        const pickedText = formatRichText(item.o[LETTERS.indexOf(picked)]);
+        ansLine.innerHTML = `Answer: ${ansFormatted} · You chose ${picked}. ${pickedText}`;
+      }
+      noteBox.appendChild(ansLine);
+
+      const body = document.createElement("p");
+      body.className = "note-body";
+      body.innerHTML = formatRichText(item.n);
+      noteBox.appendChild(body);
+
+      card.appendChild(noteBox);
+    }
+
+    return card;
+  }
+
+  function handleAnswer(orderPos, letter) {
+    if (state.mode === "read") return;
+    const qIdx = state.order[orderPos];
+    if (state.answers[qIdx]) return; // Locked answer never changes
+    state.answers[qIdx] = letter;
+    state.pos = orderPos;
+    if (QUESTIONS[qIdx].c.includes(letter)) {
+      removeWrong(qIdx);
+    } else {
+      recordWrong(qIdx);
+    }
+    saveState();
+    updateHeaderMetrics();
+
+    if (isDesktop()) {
+      const existing = document.getElementById(`q-card-${orderPos}`);
+      if (existing) {
+        existing.replaceWith(buildQuestionCard(orderPos));
+      }
+    } else {
+      renderQuizView();
+    }
+  }
+
+  // 10. Render Quiz View
+  function renderQuizView() {
+    const isRead = state.mode === "read";
+    const fTop = document.getElementById("btnFinish");
+    if (fTop) fTop.textContent = isRead ? "Take test" : "Finish";
+    const fBot = document.getElementById("btnFinishBottom");
+    if (fBot) fBot.textContent = isRead ? "Take test" : "Finish and see marks";
+
+    const host = document.getElementById("cardsHost");
+    const pager = document.getElementById("mobilePager");
+    const finishWrap = document.getElementById("desktopFinishWrap");
+
+    updateHeaderMetrics();
+    host.innerHTML = "";
+
+    if (isDesktop()) {
+      pager.hidden = true;
+      finishWrap.style.display = "flex";
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < state.order.length; i++) {
+        frag.appendChild(buildQuestionCard(i));
+      }
+      host.appendChild(frag);
+    } else {
+      pager.hidden = false;
+      finishWrap.style.display = "none";
+      if (state.pos < 0) state.pos = 0;
+      if (state.pos >= state.order.length) state.pos = state.order.length - 1;
+      host.appendChild(buildQuestionCard(state.pos));
+
+      const btnPrev = document.getElementById("btnPrev");
+      const btnNext = document.getElementById("btnNext");
+      btnPrev.disabled = state.pos === 0;
+      btnPrev.style.opacity = state.pos === 0 ? "0.45" : "1";
+      document.getElementById("pagerPos").textContent = `${state.pos + 1} / ${state.order.length}`;
+      btnNext.textContent = state.pos === state.order.length - 1 ? (isRead ? "Take test" : "Finish") : "Next";
+    }
+  }
+
+  desktopMQ.addEventListener("change", () => {
+    if (document.body.dataset.v === "quiz") {
+      renderQuizView();
+    }
+  });
+
+  // 11. Read / Test / Wrong-Only Flows
+  function startReadMode() {
+    const order = [];
+    for (let i = 0; i < QUESTIONS.length; i++) {
+      order.push(i);
+    }
+    state = {
+      mode: "read",
+      order,
+      pos: 0,
+      answers: {},
+      setName: `Read all ${QUESTIONS.length}`
+    };
+    setView("quiz");
+    renderQuizView();
+  }
+
+  function startNewQuiz(customOrder, customName, opts) {
+    const options = opts || {};
+    const setObj = SETS.find(s => s.id === selectedSetId) || SETS[0];
+    let order = customOrder;
+    let name = customName;
+    let mode = options.mode || "test";
+    const isFullReset = Boolean(options.resetWrongs) || (!order && setObj.id === SETS[0].id && mode === "test");
+
+    if (isFullReset) {
+      clearWrongIds();
+    }
+
+    if (!order) {
+      order = [];
+      for (let i = setObj.start; i < setObj.end; i++) {
+        order.push(i);
+      }
+      if (document.getElementById("chkShuffle").checked) {
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+        name = `${setObj.label} (Shuffled)`;
+      } else {
+        name = setObj.label;
+      }
+    }
+
+    state = {
+      mode,
+      order,
+      pos: 0,
+      answers: {},
+      setName: name
+    };
+    saveState();
+    setView("quiz");
+    renderQuizView();
+  }
+
+  function startFullTestAgain() {
+    selectedSetId = SETS[0].id;
+    renderSetChips();
+    const order = [];
+    for (let i = 0; i < QUESTIONS.length; i++) {
+      order.push(i);
+    }
+    const shuffled = document.getElementById("chkShuffle").checked;
+    if (shuffled) {
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+    }
+    startNewQuiz(order, shuffled ? `${SETS[0].label} (Shuffled)` : SETS[0].label, { mode: "test", resetWrongs: true });
+  }
+
+  function startWrongTest() {
+    if (wrongIds.length === 0) return;
+    const order = wrongIds.slice();
+    startNewQuiz(order, `Wrong answers (${order.length})`, { mode: "wrong", resetWrongs: false });
+  }
+
+  document.getElementById("btnRead").addEventListener("click", startReadMode);
+  document.getElementById("btnStart").addEventListener("click", () => startNewQuiz());
+  document.getElementById("btnWrong").addEventListener("click", startWrongTest);
+
+  document.getElementById("btnResumeContinue").addEventListener("click", () => {
+    const saved = loadSavedState();
+    if (!saved) return startNewQuiz();
+    state = saved;
+    if (!state.mode || state.mode === "read") state.mode = "test";
+    setView("quiz");
+    renderQuizView();
+    if (isDesktop() && state.pos > 0) {
+      const target = document.getElementById(`q-card-${state.pos}`);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  document.getElementById("btnResumeResults").addEventListener("click", () => {
+    const saved = loadSavedState();
+    if (!saved) return;
+    state = saved;
+    if (!state.mode || state.mode === "read") state.mode = "test";
+    showResults();
+  });
+
+  document.getElementById("btnPrev").addEventListener("click", () => {
+    if (state.pos > 0) {
+      state.pos--;
+      if (state.mode !== "read") saveState();
+      renderQuizView();
+    }
+  });
+
+  document.getElementById("btnNext").addEventListener("click", () => {
+    if (state.pos < state.order.length - 1) {
+      state.pos++;
+      if (state.mode !== "read") saveState();
+      renderQuizView();
+    } else if (state.mode === "read") {
+      startFullTestAgain();
+    } else {
+      showResults();
+    }
+  });
+
+  function handleFinishClick() {
+    if (state.mode === "read") {
+      startFullTestAgain();
+    } else {
+      showResults();
+    }
+  }
+
+  document.getElementById("btnFinish").addEventListener("click", handleFinishClick);
+  document.getElementById("btnFinishBottom").addEventListener("click", handleFinishClick);
+  document.getElementById("btnMenu").addEventListener("click", () => setView("home"));
+  document.getElementById("brandBtn").addEventListener("click", () => setView("home"));
+
+  // 12. Result Screen
+  function showResults() {
+    closeDrawer();
+    const { total, correct, wrong, skipped } = computeStats();
+    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+    setView("result");
+    document.getElementById("marksTitle").textContent = `${correct} out of ${total} marks`;
+    document.getElementById("statCorrect").textContent = correct;
+    document.getElementById("statWrong").textContent = wrong;
+    document.getElementById("statSkipped").textContent = skipped;
+    document.getElementById("statTotal").textContent = total;
+
+    let band = "Use the review cards below or test your wrong answers again to lock them in.";
+    if (wrongIds.length === 0 && pct === 100) {
+      band = state.mode === "wrong"
+        ? "All wrong answers cleared! You can take the full test again or return to the menu."
+        : "Perfect score! Zero wrong answers.";
+    } else if (pct >= 85) {
+      band = "Strong command of the material.";
+    } else if (pct >= 70) {
+      band = "Solid work — re-test your wrong answers below to lock them in.";
+    } else if (pct >= 50) {
+      band = "Good foundation — test your wrong answers again to raise your score.";
+    }
+    document.getElementById("bandLine").textContent = band;
+
+    // Score Ring Animation
+    const ring = document.getElementById("scoreRing");
+    const pctEl = document.getElementById("ringPct");
+    const circumference = 2 * Math.PI * 70; // 439.82
+    const targetOffset = circumference * (1 - pct / 100);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reducedMotion) {
+      ring.style.strokeDashoffset = String(targetOffset);
+      pctEl.textContent = `${pct}%`;
+    } else {
+      ring.style.strokeDashoffset = String(circumference);
+      pctEl.textContent = "0%";
+      requestAnimationFrame(() => {
+        ring.style.strokeDashoffset = String(targetOffset);
+      });
+      const startTs = performance.now();
+      const duration = 1400;
+      function tick(now) {
+        const t = Math.min(1, (now - startTs) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        pctEl.textContent = `${Math.round(eased * pct)}%`;
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // Action Buttons
+    const actionsHost = document.getElementById("resultActions");
+    actionsHost.innerHTML = "";
+
+    const wrongCount = wrongIds.length;
+
+    if (wrongCount > 0) {
+      const btnWrongRes = document.createElement("button");
+      btnWrongRes.type = "button";
+      btnWrongRes.className = skipped === 0 ? "primary-btn" : "secondary-btn";
+      btnWrongRes.textContent = `Test wrong answers (${wrongCount})`;
+      btnWrongRes.addEventListener("click", startWrongTest);
+      actionsHost.appendChild(btnWrongRes);
+    }
+
+    if (skipped > 0) {
+      const btnCont = document.createElement("button");
+      btnCont.type = "button";
+      btnCont.className = "primary-btn";
+      btnCont.textContent = "Continue test";
+      btnCont.addEventListener("click", () => {
+        const firstUnanswered = state.order.findIndex(qIdx => !state.answers[qIdx]);
+        if (firstUnanswered !== -1) state.pos = firstUnanswered;
+        setView("quiz");
+        renderQuizView();
+        if (isDesktop() && firstUnanswered !== -1) {
+          const el = document.getElementById(`q-card-${firstUnanswered}`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+      actionsHost.appendChild(btnCont);
+    }
+
+    const btnFull = document.createElement("button");
+    btnFull.type = "button";
+    btnFull.className = wrongCount === 0 && skipped === 0 ? "primary-btn" : "secondary-btn";
+    btnFull.textContent = "Take full test again";
+    btnFull.addEventListener("click", startFullTestAgain);
+    actionsHost.appendChild(btnFull);
+
+    const btnReadRes = document.createElement("button");
+    btnReadRes.type = "button";
+    btnReadRes.className = "secondary-btn";
+    btnReadRes.textContent = "Read answers";
+    btnReadRes.addEventListener("click", startReadMode);
+    actionsHost.appendChild(btnReadRes);
+
+    const btnMenuRes = document.createElement("button");
+    btnMenuRes.type = "button";
+    btnMenuRes.className = "secondary-btn";
+    btnMenuRes.textContent = "Menu";
+    btnMenuRes.addEventListener("click", () => setView("home"));
+    actionsHost.appendChild(btnMenuRes);
+
+    // Missed Review Cards
+    const missedOrder = state.order.filter(qIdx => {
+      const pick = state.answers[qIdx];
+      return pick && !QUESTIONS[qIdx].c.includes(pick);
+    });
+
+    const missedSection = document.getElementById("missedSection");
+    const missedList = document.getElementById("missedList");
+    missedList.innerHTML = "";
+
+    if (missedOrder.length === 0) {
+      missedSection.hidden = true;
+    } else {
+      missedSection.hidden = false;
+      const frag = document.createDocumentFragment();
+      missedOrder.forEach(qIdx => {
+        const item = QUESTIONS[qIdx];
+        const pick = state.answers[qIdx];
+        const card = document.createElement("article");
+        card.className = "missed-card";
+
+        const qNum = document.createElement("div");
+        qNum.className = "missed-qnum";
+        qNum.textContent = `Question ${qIdx + 1}`;
+        card.appendChild(qNum);
+
+        const stem = document.createElement("h4");
+        stem.className = "missed-stem";
+        stem.innerHTML = formatRichText(item.q);
+        card.appendChild(stem);
+
+        const okRow = document.createElement("div");
+        okRow.className = "missed-row ok";
+        const ansFormatted = item.c
+          .map(ltr => `${ltr}. ${formatRichText(item.o[LETTERS.indexOf(ltr)])}`)
+          .join(" or ");
+        okRow.innerHTML = `<strong>Correct answer:</strong> ${ansFormatted}`;
+        card.appendChild(okRow);
+
+        const badRow = document.createElement("div");
+        badRow.className = "missed-row bad";
+        const pickFormatted = `${pick}. ${formatRichText(item.o[LETTERS.indexOf(pick)])}`;
+        badRow.innerHTML = `<strong>Your choice:</strong> ${pickFormatted}`;
+        card.appendChild(badRow);
+
+        const note = document.createElement("p");
+        note.className = "missed-note";
+        note.innerHTML = formatRichText(item.n);
+        card.appendChild(note);
+
+        frag.appendChild(card);
+      });
+      missedList.appendChild(frag);
+    }
+  }
+
+  // 13. Questions Drawer
+  const drawer = document.getElementById("drawer");
+  const overlay = document.getElementById("drawerOverlay");
+
+  function openDrawer() {
+    const grid = document.getElementById("drawerGrid");
+    grid.innerHTML = "";
+    const frag = document.createDocumentFragment();
+    const isRead = state.mode === "read";
+
+    state.order.forEach((qIdx, orderPos) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "q-tile";
+      if (!isRead) {
+        const pick = state.answers[qIdx];
+        if (pick) {
+          btn.classList.add(QUESTIONS[qIdx].c.includes(pick) ? "ok" : "bad");
+        }
+      }
+      if (!isDesktop() && orderPos === state.pos) {
+        btn.classList.add("cur");
+      }
+      btn.textContent = String(orderPos + 1);
+      btn.addEventListener("click", () => {
+        state.pos = orderPos;
+        if (!isRead) saveState();
+        closeDrawer();
+        if (isDesktop()) {
+          const card = document.getElementById(`q-card-${orderPos}`);
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          renderQuizView();
+        }
+      });
+      frag.appendChild(btn);
+    });
+    grid.appendChild(frag);
+
+    overlay.classList.add("open");
+    drawer.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+  }
+
+  function closeDrawer() {
+    overlay.classList.remove("open");
+    drawer.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+  }
+
+  document.getElementById("btnQuestions").addEventListener("click", openDrawer);
+  document.getElementById("btnCloseDrawer").addEventListener("click", closeDrawer);
+  overlay.addEventListener("click", closeDrawer);
+
+  // 14. Keyboard Shortcuts
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && drawer.classList.contains("open")) {
+      closeDrawer();
+      return;
+    }
+    if (document.body.dataset.v !== "quiz" || drawer.classList.contains("open")) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+    if (!isDesktop()) {
+      const key = e.key.toUpperCase();
+      const map = { "1": "A", "2": "B", "3": "C", "4": "D", "A": "A", "B": "B", "C": "C", "D": "D" };
+      if (map[key] && state.mode !== "read") {
+        e.preventDefault();
+        handleAnswer(state.pos, map[key]);
+      } else if (e.key === "ArrowLeft" && state.pos > 0) {
+        e.preventDefault();
+        state.pos--;
+        if (state.mode !== "read") saveState();
+        renderQuizView();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        if (state.pos < state.order.length - 1) {
+          state.pos++;
+          if (state.mode !== "read") saveState();
+          renderQuizView();
+        }
+      }
+    }
+  });
+
+  // Init
+  buildMountainScene();
+  updateHomeWrongUI();
+  renderSetChips();
+  refreshResumeCard();
+})();
+</script>
+</body>
+</html>
